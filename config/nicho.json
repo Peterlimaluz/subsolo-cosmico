@@ -1,0 +1,94 @@
+{
+  "canal": {
+    "nome": "Subsolo Cósmico",
+    "nicho": "astronomia_e_universo",
+    "categoria_youtube": "28",
+    "idioma": "pt-BR",
+    "privacidade_padrao": "public"
+  },
+  "limites": {
+    "max_longos_dia": 1,
+    "max_shorts_dia": 2,
+    "max_uploads_por_execucao": 1
+  },
+  "captura": {
+    "fontes": [
+      "pixabay"
+    ],
+    "queries_longo": [
+      "milky way night sky",
+      "galaxy stars space",
+      "nebula deep space",
+      "planet earth from space",
+      "astronaut spacewalk",
+      "night sky stars timelapse",
+      "observatory telescope night",
+      "solar system planets"
+    ],
+    "queries_short": [
+      "night sky stars",
+      "milky way timelapse",
+      "galaxy space dark",
+      "moon craters night",
+      "aurora borealis night",
+      "astronaut space",
+      "planet earth space",
+      "stars universe dark"
+    ],
+    "duracao_min_clipe_seg": 5,
+    "largura_min_px": 720
+  },
+  "edicao": {
+    "fps": 30,
+    "duracao_corte_longo_seg": 5,
+    "qtd_clipes_longo": 18,
+    "duracao_corte_short_seg": 4,
+    "qtd_clipes_short": 8,
+    "filtro_cor": "eq=contrast=1.14:brightness=-0.02:saturation=1.15",
+    "aplicar_vinheta": true,
+    "fator_velocidade": 1.03,
+    "marca_dagua": "assets/logo.png",
+    "pasta_musicas": "assets/musicas",
+    "volume_musica_com_voz": 0.14,
+    "volume_musica_sem_voz": 0.45
+  },
+  "narracao": {
+    "ativar_edge_tts": true,
+    "voz_edge_tts": "pt-BR-AntonioNeural",
+    "pasta_roteiros": "content/roteiros"
+  },
+  "legendas": {
+    "ativar": true,
+    "fonte": "DejaVu Sans",
+    "tamanho_short": 62,
+    "tamanho_longo": 48,
+    "max_palavras_short": 4,
+    "max_palavras_longo": 6,
+    "caixa_alta_short": true,
+    "cor_primaria": "&H00FFFFFF",
+    "cor_contorno": "&H00000000",
+    "margem_inferior_short": 280,
+    "margem_inferior_longo": 70
+  },
+  "metadados": {
+    "titulo_padrao_longo": "Os Segredos Mais Perturbadores Que o Universo Esconde",
+    "titulo_padrao_short": "O Mistério no Espaço Que a Ciência Ainda Não Explica",
+    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar os segredos do universo, mistérios da astronomia e as descobertas mais extremas do espaço profundo.",
+    "tags_base": [
+      "astronomia",
+      "universo",
+      "espaço",
+      "segredos do universo",
+      "buraco negro",
+      "cosmos",
+      "subsolo cósmico",
+      "ciência"
+    ],
+    "hashtags_shorts": [
+      "#Shorts",
+      "#astronomia",
+      "#universo",
+      "#espaco"
+    ]
+  }
+}
