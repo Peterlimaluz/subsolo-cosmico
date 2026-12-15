@@ -7,10 +7,6 @@ on:
         description: "Tipo de vídeo para gerar agora (auto, longo, short)"
         required: false
         default: "auto"
-  schedule:
-    # 3 execuções diárias espaçadas (horário de Brasília: 10h, 15h e 20h -> UTC 13h, 18h, 23h)
-    # Cadência configurada em config/nicho.json: 1 vídeo longo + 2 Shorts por dia
-    - cron: "0 13,18,23 * * *"
 
 permissions:
   contents: write
@@ -26,6 +22,7 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YT_PRIVACY_STATUS: "public"
 
     steps:

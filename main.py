@@ -1,4 +1,5 @@
 import argparse
+import math
 import os
 import shutil
 from datetime import datetime
@@ -7,13 +8,15 @@ from dotenv import load_dotenv
 from src.config_loader import carregar_config
 from src.database import (
     contar_uploads_hoje,
+    listar_titulos_recentes,
     registrar_clipes_usados,
     registrar_roteiro_usado,
     registrar_upload,
     roteiro_ja_usado,
 )
 from src.capturador_midia import capturar_clipes
-from src.legendador import gerar_narracao_e_legenda
+from src.gerador_roteiro import gerar_roteiro_automatico
+from src.legendador import _obter_duracao_audio, gerar_narracao_e_legenda
 from src.transformador_video import montar_video_unico
 from src.analisador_video import analisar_video
 from src.youtube_uploader import fazer_upload_youtube
@@ -37,13 +40,8 @@ def limpar_pasta_temp():
             print(f"[AVISO] Não foi possível remover {caminho}: {e}")
 
 
-def _selecionar_roteiro(cfg: dict, formato: str) -> tuple[str | None, str | None, str | None]:
-    """
-    Procura um roteiro .txt ainda não usado na pasta configurada.
-    Formato do arquivo:
-      Linha 1: Título do vídeo
-      Demais linhas: Texto da narração
-    """
+def _selecionar_roteiro_local(cfg: dict, formato: str) -> tuple[str | None, str | None, str | None]:
+    """Procura um roteiro .txt ainda não usado em content/roteiros/."""
     pasta = cfg.get("narracao", {}).get("pasta_roteiros", "")
     if not pasta or not os.path.isdir(pasta):
         return None, None, None
@@ -97,32 +95,60 @@ def executar_agente(modo: str = "auto", dry_run: bool = False):
         return
 
     try:
-        # 1. Captura de clipes livres de direitos comerciais (Pexels / Pixabay)
-        clipes = capturar_clipes(cfg, formato=formato)
-        if not clipes:
-            print("[ERRO] Nenhum clipe encontrado. Verifique PEXELS_API_KEY / PIXABAY_API_KEY.")
-            return
-
-        # 2. Roteiro, narração original e legenda sincronizada (.ass)
-        nome_roteiro, titulo_roteiro, texto_narracao = _selecionar_roteiro(cfg, formato)
-        caminho_narracao = None
-        caminho_legenda = None
-
-        if texto_narracao and cfg.get("narracao", {}).get("ativar_edge_tts", True):
-            os.makedirs(TEMP_DIR, exist_ok=True)
-            audio_tmp = os.path.join(TEMP_DIR, "narracao.mp3")
-            ass_tmp = os.path.join(TEMP_DIR, "legenda.ass")
-            voz = cfg["narracao"].get("voz_edge_tts", "pt-BR-AntonioNeural")
-            print(f" -> Gerando narração ({voz}) e legenda sincronizada de {nome_roteiro}...")
-            caminho_narracao, caminho_legenda = gerar_narracao_e_legenda(
-                texto=texto_narracao,
-                caminho_audio=audio_tmp,
-                caminho_ass=ass_tmp,
-                cfg=cfg,
-                formato=formato,
+        # 1. Obtém roteiro: primeiro tenta .txt local; se acabou, gera automaticamente via Gemini API
+        nome_roteiro, titulo, texto_narracao = _selecionar_roteiro_local(cfg, formato)
+        if not texto_narracao:
+            print(" -> Sem roteiro .txt pendente; gerando roteiro e título únicos via Gemini API...")
+            titulos_recentes = listar_titulos_recentes(limite=20)
+            titulo, texto_narracao = gerar_roteiro_automatico(
+                cfg, formato=formato, titulos_ja_usados=titulos_recentes
             )
 
-        # 3. Montagem, transformação única e queima de legendas com FFmpeg
+        # Trava de segurança: nunca sobe vídeo mudo, sem legenda e com título repetido
+        if not texto_narracao or not titulo:
+            print(
+                "[BLOQUEADO] Nenhum roteiro disponível (nem .txt novo em content/roteiros/ "
+                "nem GEMINI_API_KEY configurada). Upload cancelado para evitar vídeo mudo/repetido."
+            )
+            return
+
+        print(f" -> Título definido: {titulo}")
+
+        # 2. Gera narração e legenda .ass PRIMEIRO para saber a duração exata do áudio
+        os.makedirs(TEMP_DIR, exist_ok=True)
+        audio_tmp = os.path.join(TEMP_DIR, "narracao.mp3")
+        ass_tmp = os.path.join(TEMP_DIR, "legenda.ass")
+        voz = cfg.get("narracao", {}).get("voz_edge_tts", "pt-BR-AntonioNeural")
+        print(f" -> Gerando narração ({voz}) e legenda sincronizada...")
+        caminho_narracao, caminho_legenda = gerar_narracao_e_legenda(
+            texto=texto_narracao,
+            caminho_audio=audio_tmp,
+            caminho_ass=ass_tmp,
+            cfg=cfg,
+            formato=formato,
+        )
+        if not caminho_narracao:
+            print("[ERRO] Falha ao gerar áudio da narração. Upload cancelado.")
+            return
+
+        duracao_audio = _obter_duracao_audio(caminho_narracao)
+        edicao = cfg["edicao"]
+        duracao_corte = float(
+            edicao["duracao_corte_short_seg"]
+            if formato == "shorts"
+            else edicao["duracao_corte_longo_seg"]
+        )
+        # Calcula clipes exatos para cobrir toda a narração sem cortar a fala no final
+        qtd_clipes_necessarios = max(4, math.ceil(duracao_audio / duracao_corte) + 1)
+        print(f" -> Duração da narração: {duracao_audio:.1f}s | Clipes necessários: {qtd_clipes_necessarios}")
+
+        # 3. Captura clipes livres de direitos suficientes para a duração real do áudio
+        clipes = capturar_clipes(cfg, formato=formato, qtd_desejada=qtd_clipes_necessarios)
+        if not clipes:
+            print("[ERRO] Nenhum clipe encontrado. Verifique PIXABAY_API_KEY / PEXELS_API_KEY.")
+            return
+
+        # 4. Montagem, transformação única e queima de legendas com FFmpeg
         producao_id = f"{formato}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         saida_final = os.path.join(TEMP_DIR, f"{producao_id}.mp4")
         print(f" -> Montando vídeo único ({formato.upper()}) com {len(clipes)} clipes...")
@@ -142,13 +168,8 @@ def executar_agente(modo: str = "auto", dry_run: bool = False):
             f"Formato detectado: {info_video['formato'].upper()}"
         )
 
-        # 4. Metadados dinâmicos do nicho
+        # 5. Metadados dinâmicos do nicho
         meta_cfg = cfg["metadados"]
-        titulo = titulo_roteiro or (
-            meta_cfg["titulo_padrao_short"]
-            if formato == "shorts"
-            else meta_cfg["titulo_padrao_longo"]
-        )
         descricao = f"{titulo}\n\n{meta_cfg.get('descricao_rodape', '')}".strip()
         tags = list(meta_cfg.get("tags_base", []))
 
@@ -156,7 +177,7 @@ def executar_agente(modo: str = "auto", dry_run: bool = False):
             print(f"[DRY-RUN] Vídeo gerado em {saida_final}. Upload no YouTube ignorado.")
             return
 
-        # 5. Upload no YouTube
+        # 6. Upload no YouTube
         yt_id = fazer_upload_youtube(
             caminho_arquivo=saida_final,
             titulo=titulo,

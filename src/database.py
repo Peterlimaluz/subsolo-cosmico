@@ -25,7 +25,6 @@ def carregar_historico(db_path: str = DB_PATH) -> dict:
     with open(db_path, "r", encoding="utf-8") as f:
         dados = json.load(f)
 
-    # Compatibilidade com formato antigo {"videos": {}}
     if "uploads" not in dados:
         dados["uploads"] = dados.get("videos", {})
     dados.setdefault("clipes_usados", {})
@@ -46,7 +45,6 @@ def clipe_ja_usado(fonte: str, clipe_id: str, db_path: str = DB_PATH) -> bool:
 
 
 def registrar_clipes_usados(clipes: list[dict], db_path: str = DB_PATH):
-    """Salva IDs e URLs dos clipes licenciados usados para evitar repetição e manter comprovante de origem."""
     dados = carregar_historico(db_path)
     agora = datetime.now().isoformat()
     for clipe in clipes:
@@ -73,6 +71,17 @@ def registrar_roteiro_usado(nome_arquivo: str, db_path: str = DB_PATH):
         salvar_historico(dados, db_path)
 
 
+def listar_titulos_recentes(limite: int = 20, db_path: str = DB_PATH) -> list[str]:
+    """Retorna os últimos títulos publicados para evitar repetição na geração automática."""
+    dados = carregar_historico(db_path)
+    itens = sorted(
+        dados.get("uploads", {}).values(),
+        key=lambda x: x.get("atualizado_em", ""),
+    )
+    titulos = [item.get("titulo", "").strip() for item in itens if item.get("titulo")]
+    return titulos[-limite:]
+
+
 def registrar_upload(
     producao_id: str,
     formato: str,
@@ -96,7 +105,6 @@ def registrar_upload(
 
 
 def contar_uploads_hoje(formato: str | None = None, db_path: str = DB_PATH) -> int:
-    """Conta uploads concluídos hoje, opcionalmente filtrados por formato ('longo' ou 'shorts')."""
     dados = carregar_historico(db_path)
     hoje = datetime.now().strftime("%Y-%m-%d")
     total = 0
