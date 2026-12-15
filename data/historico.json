@@ -55,6 +55,24 @@
         "pixabay_227007"
       ],
       "atualizado_em": "2026-12-15T01:08:24.551000"
+    },
+    "shorts_20261215_090549": {
+      "formato": "shorts",
+      "titulo": "O Mistério no Espaço Que a Ciência Ainda Não Explica",
+      "status": "postado",
+      "youtube_id": "aS7DCKDKs6s",
+      "url_youtube": "https://youtu.be/aS7DCKDKs6s",
+      "clipes_ids": [
+        "pixabay_285663",
+        "pixabay_250395",
+        "pixabay_283431",
+        "pixabay_141415",
+        "pixabay_377430",
+        "pixabay_209892",
+        "pixabay_201404",
+        "pixabay_211517"
+      ],
+      "atualizado_em": "2026-12-15T09:06:29.662202"
     }
   },
   "clipes_usados": {
@@ -309,6 +327,62 @@
       "query": "milky way night sky",
       "pagina_origem": "https://pixabay.com/videos/id-227007/",
       "usado_em": "2026-12-15T01:08:24.548966"
+    },
+    "pixabay_285663": {
+      "fonte": "pixabay",
+      "id": "285663",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-285663/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_250395": {
+      "fonte": "pixabay",
+      "id": "250395",
+      "query": "aurora borealis night",
+      "pagina_origem": "https://pixabay.com/videos/id-250395/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_283431": {
+      "fonte": "pixabay",
+      "id": "283431",
+      "query": "night sky stars",
+      "pagina_origem": "https://pixabay.com/videos/id-283431/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_141415": {
+      "fonte": "pixabay",
+      "id": "141415",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-141415/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_377430": {
+      "fonte": "pixabay",
+      "id": "377430",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-377430/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_209892": {
+      "fonte": "pixabay",
+      "id": "209892",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-209892/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_201404": {
+      "fonte": "pixabay",
+      "id": "201404",
+      "query": "planet earth space",
+      "pagina_origem": "https://pixabay.com/videos/id-201404/",
+      "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_211517": {
+      "fonte": "pixabay",
+      "id": "211517",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-211517/",
+      "usado_em": "2026-12-15T09:06:29.660311"
     }
   },
   "roteiros_usados": [
