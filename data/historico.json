@@ -92,6 +92,39 @@
         "pixabay_114184"
       ],
       "atualizado_em": "2026-12-15T21:06:56.755860"
+    },
+    "longo_20261216_090614": {
+      "formato": "longo",
+      "titulo": "O Ponto Exato Onde o Tempo Simplesmente Para de Passar",
+      "status": "postado",
+      "youtube_id": "_CwNHDMscwc",
+      "url_youtube": "https://youtu.be/_CwNHDMscwc",
+      "clipes_ids": [
+        "pixabay_127428",
+        "pixabay_275593",
+        "pixabay_296294",
+        "pixabay_13771",
+        "pixabay_90877",
+        "pixabay_27981",
+        "pixabay_26968",
+        "pixabay_127432",
+        "pixabay_338880",
+        "pixabay_26967",
+        "pixabay_48563",
+        "pixabay_6367",
+        "pixabay_235",
+        "pixabay_40102",
+        "pixabay_9741",
+        "pixabay_238",
+        "pixabay_9825",
+        "pixabay_296296",
+        "pixabay_106311",
+        "pixabay_138891",
+        "pixabay_14",
+        "pixabay_40040",
+        "pixabay_19627"
+      ],
+      "atualizado_em": "2026-12-16T09:08:32.885387"
     }
   },
   "clipes_usados": {
@@ -465,6 +498,167 @@
       "query": "moon craters night",
       "pagina_origem": "https://pixabay.com/videos/id-114184/",
       "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_127428": {
+      "fonte": "pixabay",
+      "id": "127428",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-127428/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_275593": {
+      "fonte": "pixabay",
+      "id": "275593",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-275593/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_296294": {
+      "fonte": "pixabay",
+      "id": "296294",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-296294/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_13771": {
+      "fonte": "pixabay",
+      "id": "13771",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-13771/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_90877": {
+      "fonte": "pixabay",
+      "id": "90877",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-90877/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_27981": {
+      "fonte": "pixabay",
+      "id": "27981",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-27981/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_26968": {
+      "fonte": "pixabay",
+      "id": "26968",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-26968/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_127432": {
+      "fonte": "pixabay",
+      "id": "127432",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-127432/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_338880": {
+      "fonte": "pixabay",
+      "id": "338880",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-338880/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_26967": {
+      "fonte": "pixabay",
+      "id": "26967",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-26967/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_48563": {
+      "fonte": "pixabay",
+      "id": "48563",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-48563/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_6367": {
+      "fonte": "pixabay",
+      "id": "6367",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-6367/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_235": {
+      "fonte": "pixabay",
+      "id": "235",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-235/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_40102": {
+      "fonte": "pixabay",
+      "id": "40102",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-40102/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_9741": {
+      "fonte": "pixabay",
+      "id": "9741",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-9741/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_238": {
+      "fonte": "pixabay",
+      "id": "238",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-238/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_9825": {
+      "fonte": "pixabay",
+      "id": "9825",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-9825/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_296296": {
+      "fonte": "pixabay",
+      "id": "296296",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-296296/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_106311": {
+      "fonte": "pixabay",
+      "id": "106311",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-106311/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_138891": {
+      "fonte": "pixabay",
+      "id": "138891",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-138891/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_14": {
+      "fonte": "pixabay",
+      "id": "14",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-14/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_40040": {
+      "fonte": "pixabay",
+      "id": "40040",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-40040/",
+      "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_19627": {
+      "fonte": "pixabay",
+      "id": "19627",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-19627/",
+      "usado_em": "2026-12-16T09:08:32.884541"
     }
   },
   "roteiros_usados": [
