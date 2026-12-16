@@ -125,6 +125,28 @@
         "pixabay_19627"
       ],
       "atualizado_em": "2026-12-16T09:08:32.885387"
+    },
+    "shorts_20261216_150705": {
+      "formato": "shorts",
+      "titulo": "Existe uma escuridao no universo que apavora os astronomos",
+      "status": "postado",
+      "youtube_id": "AOCQWDL7k8c",
+      "url_youtube": "https://youtu.be/AOCQWDL7k8c",
+      "clipes_ids": [
+        "pixabay_98693",
+        "pixabay_390505",
+        "pixabay_314385",
+        "pixabay_303004",
+        "pixabay_232040",
+        "pixabay_198295",
+        "pixabay_354845",
+        "pixabay_337911",
+        "pixabay_209264",
+        "pixabay_209140",
+        "pixabay_211988",
+        "pixabay_57528"
+      ],
+      "atualizado_em": "2026-12-16T15:07:55.004044"
     }
   },
   "clipes_usados": {
@@ -659,6 +681,90 @@
       "query": "observatory telescope night",
       "pagina_origem": "https://pixabay.com/videos/id-19627/",
       "usado_em": "2026-12-16T09:08:32.884541"
+    },
+    "pixabay_98693": {
+      "fonte": "pixabay",
+      "id": "98693",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-98693/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_390505": {
+      "fonte": "pixabay",
+      "id": "390505",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-390505/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_314385": {
+      "fonte": "pixabay",
+      "id": "314385",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-314385/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_303004": {
+      "fonte": "pixabay",
+      "id": "303004",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-303004/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_232040": {
+      "fonte": "pixabay",
+      "id": "232040",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-232040/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_198295": {
+      "fonte": "pixabay",
+      "id": "198295",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-198295/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_354845": {
+      "fonte": "pixabay",
+      "id": "354845",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-354845/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_337911": {
+      "fonte": "pixabay",
+      "id": "337911",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-337911/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_209264": {
+      "fonte": "pixabay",
+      "id": "209264",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-209264/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_209140": {
+      "fonte": "pixabay",
+      "id": "209140",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-209140/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_211988": {
+      "fonte": "pixabay",
+      "id": "211988",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-211988/",
+      "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_57528": {
+      "fonte": "pixabay",
+      "id": "57528",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-57528/",
+      "usado_em": "2026-12-16T15:07:55.002012"
     }
   },
   "roteiros_usados": [
