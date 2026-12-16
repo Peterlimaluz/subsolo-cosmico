@@ -73,6 +73,25 @@
         "pixabay_211517"
       ],
       "atualizado_em": "2026-12-15T09:06:29.662202"
+    },
+    "shorts_20261215_210555": {
+      "formato": "shorts",
+      "titulo": "O som que a Terra emite e você nunca ouviu",
+      "status": "postado",
+      "youtube_id": "_FwN_IVbsh4",
+      "url_youtube": "https://youtu.be/_FwN_IVbsh4",
+      "clipes_ids": [
+        "pixabay_210934",
+        "pixabay_213804",
+        "pixabay_34260",
+        "pixabay_316767",
+        "pixabay_265376",
+        "pixabay_170888",
+        "pixabay_210933",
+        "pixabay_38900",
+        "pixabay_114184"
+      ],
+      "atualizado_em": "2026-12-15T21:06:56.755860"
     }
   },
   "clipes_usados": {
@@ -383,6 +402,69 @@
       "query": "galaxy space dark",
       "pagina_origem": "https://pixabay.com/videos/id-211517/",
       "usado_em": "2026-12-15T09:06:29.660311"
+    },
+    "pixabay_210934": {
+      "fonte": "pixabay",
+      "id": "210934",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-210934/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_213804": {
+      "fonte": "pixabay",
+      "id": "213804",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-213804/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_34260": {
+      "fonte": "pixabay",
+      "id": "34260",
+      "query": "night sky stars",
+      "pagina_origem": "https://pixabay.com/videos/id-34260/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_316767": {
+      "fonte": "pixabay",
+      "id": "316767",
+      "query": "night sky stars",
+      "pagina_origem": "https://pixabay.com/videos/id-316767/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_265376": {
+      "fonte": "pixabay",
+      "id": "265376",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-265376/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_170888": {
+      "fonte": "pixabay",
+      "id": "170888",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-170888/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_210933": {
+      "fonte": "pixabay",
+      "id": "210933",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-210933/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_38900": {
+      "fonte": "pixabay",
+      "id": "38900",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-38900/",
+      "usado_em": "2026-12-15T21:06:56.754798"
+    },
+    "pixabay_114184": {
+      "fonte": "pixabay",
+      "id": "114184",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-114184/",
+      "usado_em": "2026-12-15T21:06:56.754798"
     }
   },
   "roteiros_usados": [
