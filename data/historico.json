@@ -169,6 +169,44 @@
         "pixabay_32585"
       ],
       "atualizado_em": "2026-12-16T21:07:51.759385"
+    },
+    "longo_20261217_090619": {
+      "formato": "longo",
+      "titulo": "O silêncio mortal que a NASA escondeu de você",
+      "status": "postado",
+      "youtube_id": "HhRix3rLMus",
+      "url_youtube": "https://youtu.be/HhRix3rLMus",
+      "clipes_ids": [
+        "pixabay_236893",
+        "pixabay_90675",
+        "pixabay_32158",
+        "pixabay_385077",
+        "pixabay_19798",
+        "pixabay_9536",
+        "pixabay_55990",
+        "pixabay_24072",
+        "pixabay_30091",
+        "pixabay_204736",
+        "pixabay_204738",
+        "pixabay_732",
+        "pixabay_29722",
+        "pixabay_204739",
+        "pixabay_43341",
+        "pixabay_204735",
+        "pixabay_20763",
+        "pixabay_212404",
+        "pixabay_358352",
+        "pixabay_21985",
+        "pixabay_147339",
+        "pixabay_336755",
+        "pixabay_6815",
+        "pixabay_44702",
+        "pixabay_230783",
+        "pixabay_15138",
+        "pixabay_6962",
+        "pixabay_370344"
+      ],
+      "atualizado_em": "2026-12-17T09:08:56.421927"
     }
   },
   "clipes_usados": {
@@ -871,6 +909,202 @@
       "query": "moon craters night",
       "pagina_origem": "https://pixabay.com/videos/id-32585/",
       "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_236893": {
+      "fonte": "pixabay",
+      "id": "236893",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-236893/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_90675": {
+      "fonte": "pixabay",
+      "id": "90675",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-90675/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_32158": {
+      "fonte": "pixabay",
+      "id": "32158",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-32158/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_385077": {
+      "fonte": "pixabay",
+      "id": "385077",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-385077/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_19798": {
+      "fonte": "pixabay",
+      "id": "19798",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-19798/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_9536": {
+      "fonte": "pixabay",
+      "id": "9536",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-9536/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_55990": {
+      "fonte": "pixabay",
+      "id": "55990",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-55990/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_24072": {
+      "fonte": "pixabay",
+      "id": "24072",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-24072/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_30091": {
+      "fonte": "pixabay",
+      "id": "30091",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-30091/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_204736": {
+      "fonte": "pixabay",
+      "id": "204736",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-204736/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_204738": {
+      "fonte": "pixabay",
+      "id": "204738",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-204738/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_732": {
+      "fonte": "pixabay",
+      "id": "732",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-732/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_29722": {
+      "fonte": "pixabay",
+      "id": "29722",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-29722/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_204739": {
+      "fonte": "pixabay",
+      "id": "204739",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-204739/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_43341": {
+      "fonte": "pixabay",
+      "id": "43341",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-43341/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_204735": {
+      "fonte": "pixabay",
+      "id": "204735",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-204735/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_20763": {
+      "fonte": "pixabay",
+      "id": "20763",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-20763/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_212404": {
+      "fonte": "pixabay",
+      "id": "212404",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-212404/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_358352": {
+      "fonte": "pixabay",
+      "id": "358352",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-358352/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_21985": {
+      "fonte": "pixabay",
+      "id": "21985",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-21985/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_147339": {
+      "fonte": "pixabay",
+      "id": "147339",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-147339/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_336755": {
+      "fonte": "pixabay",
+      "id": "336755",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-336755/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_6815": {
+      "fonte": "pixabay",
+      "id": "6815",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-6815/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_44702": {
+      "fonte": "pixabay",
+      "id": "44702",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-44702/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_230783": {
+      "fonte": "pixabay",
+      "id": "230783",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-230783/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_15138": {
+      "fonte": "pixabay",
+      "id": "15138",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-15138/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_6962": {
+      "fonte": "pixabay",
+      "id": "6962",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-6962/",
+      "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_370344": {
+      "fonte": "pixabay",
+      "id": "370344",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-370344/",
+      "usado_em": "2026-12-17T09:08:56.420914"
     }
   },
   "roteiros_usados": [
