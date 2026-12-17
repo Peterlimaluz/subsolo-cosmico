@@ -147,6 +147,28 @@
         "pixabay_57528"
       ],
       "atualizado_em": "2026-12-16T15:07:55.004044"
+    },
+    "shorts_20261216_210616": {
+      "formato": "shorts",
+      "titulo": "O buraco negro que vaga silenciosamente pela nossa galáxia",
+      "status": "postado",
+      "youtube_id": "hX_RO5oF5OU",
+      "url_youtube": "https://youtu.be/hX_RO5oF5OU",
+      "clipes_ids": [
+        "pixabay_389441",
+        "pixabay_205561",
+        "pixabay_258132",
+        "pixabay_174891",
+        "pixabay_128118",
+        "pixabay_303274",
+        "pixabay_11103",
+        "pixabay_7093",
+        "pixabay_264448",
+        "pixabay_278285",
+        "pixabay_44703",
+        "pixabay_32585"
+      ],
+      "atualizado_em": "2026-12-16T21:07:51.759385"
     }
   },
   "clipes_usados": {
@@ -765,6 +787,90 @@
       "query": "moon craters night",
       "pagina_origem": "https://pixabay.com/videos/id-57528/",
       "usado_em": "2026-12-16T15:07:55.002012"
+    },
+    "pixabay_389441": {
+      "fonte": "pixabay",
+      "id": "389441",
+      "query": "aurora borealis night",
+      "pagina_origem": "https://pixabay.com/videos/id-389441/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_205561": {
+      "fonte": "pixabay",
+      "id": "205561",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-205561/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_258132": {
+      "fonte": "pixabay",
+      "id": "258132",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-258132/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_174891": {
+      "fonte": "pixabay",
+      "id": "174891",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-174891/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_128118": {
+      "fonte": "pixabay",
+      "id": "128118",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-128118/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_303274": {
+      "fonte": "pixabay",
+      "id": "303274",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-303274/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_11103": {
+      "fonte": "pixabay",
+      "id": "11103",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-11103/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_7093": {
+      "fonte": "pixabay",
+      "id": "7093",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-7093/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_264448": {
+      "fonte": "pixabay",
+      "id": "264448",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-264448/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_278285": {
+      "fonte": "pixabay",
+      "id": "278285",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-278285/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_44703": {
+      "fonte": "pixabay",
+      "id": "44703",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-44703/",
+      "usado_em": "2026-12-16T21:07:51.756603"
+    },
+    "pixabay_32585": {
+      "fonte": "pixabay",
+      "id": "32585",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-32585/",
+      "usado_em": "2026-12-16T21:07:51.756603"
     }
   },
   "roteiros_usados": [
