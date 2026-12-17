@@ -207,6 +207,26 @@
         "pixabay_370344"
       ],
       "atualizado_em": "2026-12-17T09:08:56.421927"
+    },
+    "shorts_20261217_150629": {
+      "formato": "shorts",
+      "titulo": "O oceano invisivel que engole galaxias inteiras",
+      "status": "postado",
+      "youtube_id": "Dqj6yzjXq00",
+      "url_youtube": "https://youtu.be/Dqj6yzjXq00",
+      "clipes_ids": [
+        "pixabay_261413",
+        "pixabay_380415",
+        "pixabay_372041",
+        "pixabay_206140",
+        "pixabay_251601",
+        "pixabay_16802",
+        "pixabay_19289",
+        "pixabay_109821",
+        "pixabay_218677",
+        "pixabay_30128"
+      ],
+      "atualizado_em": "2026-12-17T15:07:28.907064"
     }
   },
   "clipes_usados": {
@@ -1105,6 +1125,76 @@
       "query": "night sky stars timelapse",
       "pagina_origem": "https://pixabay.com/videos/id-370344/",
       "usado_em": "2026-12-17T09:08:56.420914"
+    },
+    "pixabay_261413": {
+      "fonte": "pixabay",
+      "id": "261413",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-261413/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_380415": {
+      "fonte": "pixabay",
+      "id": "380415",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-380415/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_372041": {
+      "fonte": "pixabay",
+      "id": "372041",
+      "query": "night sky stars",
+      "pagina_origem": "https://pixabay.com/videos/id-372041/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_206140": {
+      "fonte": "pixabay",
+      "id": "206140",
+      "query": "planet earth space",
+      "pagina_origem": "https://pixabay.com/videos/id-206140/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_251601": {
+      "fonte": "pixabay",
+      "id": "251601",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-251601/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_16802": {
+      "fonte": "pixabay",
+      "id": "16802",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-16802/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_19289": {
+      "fonte": "pixabay",
+      "id": "19289",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-19289/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_109821": {
+      "fonte": "pixabay",
+      "id": "109821",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-109821/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_218677": {
+      "fonte": "pixabay",
+      "id": "218677",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-218677/",
+      "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_30128": {
+      "fonte": "pixabay",
+      "id": "30128",
+      "query": "galaxy space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-30128/",
+      "usado_em": "2026-12-17T15:07:28.905831"
     }
   },
   "roteiros_usados": [
