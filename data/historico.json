@@ -227,6 +227,28 @@
         "pixabay_30128"
       ],
       "atualizado_em": "2026-12-17T15:07:28.907064"
+    },
+    "shorts_20261217_210558": {
+      "formato": "shorts",
+      "titulo": "O dia em que a Terra parou de girar e ninguém percebeu",
+      "status": "postado",
+      "youtube_id": "Gqay3J8mTJo",
+      "url_youtube": "https://youtu.be/Gqay3J8mTJo",
+      "clipes_ids": [
+        "pixabay_128010",
+        "pixabay_13950",
+        "pixabay_93839",
+        "pixabay_132338",
+        "pixabay_223",
+        "pixabay_115427",
+        "pixabay_204740",
+        "pixabay_37027",
+        "pixabay_107129",
+        "pixabay_107303",
+        "pixabay_27980",
+        "pixabay_367134"
+      ],
+      "atualizado_em": "2026-12-17T21:07:26.694500"
     }
   },
   "clipes_usados": {
@@ -1195,6 +1217,90 @@
       "query": "galaxy space dark",
       "pagina_origem": "https://pixabay.com/videos/id-30128/",
       "usado_em": "2026-12-17T15:07:28.905831"
+    },
+    "pixabay_128010": {
+      "fonte": "pixabay",
+      "id": "128010",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-128010/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_13950": {
+      "fonte": "pixabay",
+      "id": "13950",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-13950/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_93839": {
+      "fonte": "pixabay",
+      "id": "93839",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-93839/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_132338": {
+      "fonte": "pixabay",
+      "id": "132338",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-132338/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_223": {
+      "fonte": "pixabay",
+      "id": "223",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-223/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_115427": {
+      "fonte": "pixabay",
+      "id": "115427",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-115427/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_204740": {
+      "fonte": "pixabay",
+      "id": "204740",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-204740/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_37027": {
+      "fonte": "pixabay",
+      "id": "37027",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-37027/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_107129": {
+      "fonte": "pixabay",
+      "id": "107129",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-107129/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_107303": {
+      "fonte": "pixabay",
+      "id": "107303",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-107303/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_27980": {
+      "fonte": "pixabay",
+      "id": "27980",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-27980/",
+      "usado_em": "2026-12-17T21:07:26.693118"
+    },
+    "pixabay_367134": {
+      "fonte": "pixabay",
+      "id": "367134",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-367134/",
+      "usado_em": "2026-12-17T21:07:26.693118"
     }
   },
   "roteiros_usados": [
