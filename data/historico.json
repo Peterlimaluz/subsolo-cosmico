@@ -288,6 +288,27 @@
         "pixabay_208896"
       ],
       "atualizado_em": "2026-12-18T09:11:34.632072"
+    },
+    "shorts_20261218_150635": {
+      "formato": "shorts",
+      "titulo": "James Webb Revela a Verdadeira Cor da Estrela Eärendel",
+      "status": "postado",
+      "youtube_id": "3oVIHpRi7To",
+      "url_youtube": "https://youtu.be/3oVIHpRi7To",
+      "clipes_ids": [
+        "pixabay_31182",
+        "pixabay_116577",
+        "pixabay_131091",
+        "pixabay_338887",
+        "pixabay_264480",
+        "pixabay_125696",
+        "pixabay_321752",
+        "pixabay_249994",
+        "pixabay_191102",
+        "pixabay_174190",
+        "pixabay_175531"
+      ],
+      "atualizado_em": "2026-12-18T15:07:40.895196"
     }
   },
   "clipes_usados": {
@@ -1543,6 +1564,83 @@
       "query": "milky way night sky",
       "pagina_origem": "https://pixabay.com/videos/id-208896/",
       "usado_em": "2026-12-18T09:11:34.630157"
+    },
+    "pixabay_31182": {
+      "fonte": "pixabay",
+      "id": "31182",
+      "query": "planet earth space",
+      "pagina_origem": "https://pixabay.com/videos/id-31182/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_116577": {
+      "fonte": "pixabay",
+      "id": "116577",
+      "query": "planet earth space",
+      "pagina_origem": "https://pixabay.com/videos/id-116577/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_131091": {
+      "fonte": "pixabay",
+      "id": "131091",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-131091/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_338887": {
+      "fonte": "pixabay",
+      "id": "338887",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-338887/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_264480": {
+      "fonte": "pixabay",
+      "id": "264480",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-264480/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_125696": {
+      "fonte": "pixabay",
+      "id": "125696",
+      "query": "planet earth space",
+      "pagina_origem": "https://pixabay.com/videos/id-125696/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_321752": {
+      "fonte": "pixabay",
+      "id": "321752",
+      "query": "moon craters night",
+      "pagina_origem": "https://pixabay.com/videos/id-321752/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_249994": {
+      "fonte": "pixabay",
+      "id": "249994",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-249994/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_191102": {
+      "fonte": "pixabay",
+      "id": "191102",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-191102/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_174190": {
+      "fonte": "pixabay",
+      "id": "174190",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-174190/",
+      "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_175531": {
+      "fonte": "pixabay",
+      "id": "175531",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-175531/",
+      "usado_em": "2026-12-18T15:07:40.893509"
     }
   },
   "roteiros_usados": [
