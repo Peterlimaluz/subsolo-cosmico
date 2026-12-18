@@ -1,18 +1,18 @@
 {
   "canal": {
     "nome": "Subsolo Cósmico",
-    "nicho": "astronomia_e_universo",
+    "nicho": "astronomia_real_fenomenos_extremos_do_universo_e_exploracao_espacial",
     "categoria_youtube": "28",
     "idioma": "pt-BR",
     "privacidade_padrao": "public"
   },
   "limites": {
     "max_longos_dia": 1,
-    "max_shorts_dia": 2,
-    "max_uploads_por_execucao": 1
+    "max_shorts_dia": 2
   },
   "captura": {
     "fontes": [
+      "pexels",
       "pixabay"
     ],
     "queries_longo": [
@@ -35,15 +35,35 @@
       "planet earth space",
       "stars universe dark"
     ],
+    "tags_obrigatorias": [
+      "space",
+      "galaxy",
+      "stars",
+      "universe",
+      "planet",
+      "earth",
+      "moon",
+      "nebula",
+      "cosmos",
+      "astronaut",
+      "milky way",
+      "aurora",
+      "telescope",
+      "sky"
+    ],
+    "tags_bloqueadas_extras": [
+      "alien cartoon",
+      "ufo fake"
+    ],
     "duracao_min_clipe_seg": 5,
     "largura_min_px": 720
   },
   "edicao": {
     "fps": 30,
-    "duracao_corte_longo_seg": 5,
+    "duracao_corte_longo_seg": 5.0,
     "qtd_clipes_longo": 18,
-    "duracao_corte_short_seg": 4,
-    "qtd_clipes_short": 8,
+    "duracao_corte_short_seg": 3.5,
+    "qtd_clipes_short": 9,
     "filtro_cor": "eq=contrast=1.14:brightness=-0.02:saturation=1.15",
     "aplicar_vinheta": true,
     "fator_velocidade": 1.03,
@@ -60,35 +80,53 @@
   "legendas": {
     "ativar": true,
     "fonte": "DejaVu Sans",
-    "tamanho_short": 62,
-    "tamanho_longo": 48,
-    "max_palavras_short": 4,
+    "tamanho_short": 84,
+    "tamanho_longo": 56,
+    "max_palavras_short": 3,
     "max_palavras_longo": 6,
     "caixa_alta_short": true,
+    "karaoke_short": true,
     "cor_primaria": "&H00FFFFFF",
+    "cor_destaque": "&H00FFE047",
     "cor_contorno": "&H00000000",
-    "margem_inferior_short": 280,
-    "margem_inferior_longo": 70
+    "margem_inferior_short": 620,
+    "margem_inferior_longo": 90
+  },
+  "thumbnail": {
+    "cor_destaque": "#47D7FF",
+    "selo": "SUBSOLO CÓSMICO"
+  },
+  "roteiro": {
+    "diretrizes": "Fale de astronomia REAL, fascinante e cientificamente correta. OBRIGATÓRIO citar nomes reais de planetas, estrelas, sondas, telescópios ou fenômenos (ex: Voyager 1, James Webb, TON 618, Europa, Titã, Sagitário A*, Estrela de Nêutrons, Vênus). Nunca invente fake news sensacionalistas ('a Terra parou de girar ontem', 'NASA escondeu'). O universo real já é impressionante o suficiente quando explicado com comparações visuais.",
+    "exemplos_titulo": [
+      "TON 618: O Buraco Negro Onde Cabem 40 Sistemas Solares",
+      "O Que Acontece Com Seu Corpo em 1 Segundo na Superfície de Vênus",
+      "Voyager 1: A Mensagem Humana Que Ainda Viaja Fora do Sistema Solar"
+    ],
+    "palavras_evitar_titulo": [
+      "oculto",
+      "oculta",
+      "secreto",
+      "secreta",
+      "nasa escondeu",
+      "misterioso"
+    ]
   },
   "metadados": {
-    "titulo_padrao_longo": "Os Segredos Mais Perturbadores Que o Universo Esconde",
-    "titulo_padrao_short": "O Mistério no Espaço Que a Ciência Ainda Não Explica",
-    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar os segredos do universo, mistérios da astronomia e as descobertas mais extremas do espaço profundo.",
-    "tags_base": [
-      "astronomia",
-      "universo",
-      "espaço",
-      "segredos do universo",
-      "buraco negro",
-      "cosmos",
-      "subsolo cósmico",
-      "ciência"
-    ],
+    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar fenômenos reais do universo, astronomia e as maiores descobertas da ciência espacial.",
     "hashtags_shorts": [
       "#Shorts",
       "#astronomia",
       "#universo",
       "#espaco"
+    ],
+    "tags_base": [
+      "subsolo cosmico",
+      "astronomia",
+      "universo",
+      "espaco",
+      "ciencia",
+      "buraco negro"
     ]
   }
 }
