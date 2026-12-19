@@ -328,6 +328,44 @@
         "pixabay_210344"
       ],
       "atualizado_em": "2026-12-18T21:06:40.864864"
+    },
+    "longo_20261219_090704": {
+      "formato": "longo",
+      "titulo": "Onde o Tempo Congela no Coração de Sagitário A",
+      "status": "postado",
+      "youtube_id": "WdyLrhE55kg",
+      "url_youtube": "https://youtu.be/WdyLrhE55kg",
+      "clipes_ids": [
+        "pixabay_242406",
+        "pixabay_216485",
+        "pixabay_50588",
+        "pixabay_50040",
+        "pixabay_274024",
+        "pixabay_8",
+        "pixabay_278197",
+        "pixabay_46637",
+        "pixabay_14235",
+        "pixabay_264490",
+        "pixabay_384849",
+        "pixabay_354880",
+        "pixabay_318540",
+        "pixabay_389196",
+        "pixabay_139697",
+        "pixabay_202877",
+        "pixabay_304330",
+        "pixabay_11721",
+        "pixabay_253205",
+        "pixabay_228",
+        "pixabay_1072",
+        "pixabay_5858",
+        "pixabay_227",
+        "pixabay_49",
+        "pixabay_104598",
+        "pixabay_164014",
+        "pixabay_85066",
+        "pixabay_291400"
+      ],
+      "atualizado_em": "2026-12-19T09:11:22.996331"
     }
   },
   "clipes_usados": {
@@ -1723,6 +1761,202 @@
       "query": "stars universe dark",
       "pagina_origem": "https://pixabay.com/videos/id-210344/",
       "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_242406": {
+      "fonte": "pixabay",
+      "id": "242406",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-242406/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_216485": {
+      "fonte": "pixabay",
+      "id": "216485",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-216485/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_50588": {
+      "fonte": "pixabay",
+      "id": "50588",
+      "query": "nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-50588/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_50040": {
+      "fonte": "pixabay",
+      "id": "50040",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-50040/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_274024": {
+      "fonte": "pixabay",
+      "id": "274024",
+      "query": "milky way night sky",
+      "pagina_origem": "https://pixabay.com/videos/id-274024/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_8": {
+      "fonte": "pixabay",
+      "id": "8",
+      "query": "nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-8/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_278197": {
+      "fonte": "pixabay",
+      "id": "278197",
+      "query": "milky way night sky",
+      "pagina_origem": "https://pixabay.com/videos/id-278197/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_46637": {
+      "fonte": "pixabay",
+      "id": "46637",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-46637/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_14235": {
+      "fonte": "pixabay",
+      "id": "14235",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-14235/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_264490": {
+      "fonte": "pixabay",
+      "id": "264490",
+      "query": "milky way night sky",
+      "pagina_origem": "https://pixabay.com/videos/id-264490/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_384849": {
+      "fonte": "pixabay",
+      "id": "384849",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-384849/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_354880": {
+      "fonte": "pixabay",
+      "id": "354880",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-354880/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_318540": {
+      "fonte": "pixabay",
+      "id": "318540",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-318540/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_389196": {
+      "fonte": "pixabay",
+      "id": "389196",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-389196/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_139697": {
+      "fonte": "pixabay",
+      "id": "139697",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-139697/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_202877": {
+      "fonte": "pixabay",
+      "id": "202877",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-202877/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_304330": {
+      "fonte": "pixabay",
+      "id": "304330",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-304330/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_11721": {
+      "fonte": "pixabay",
+      "id": "11721",
+      "query": "observatory telescope night",
+      "pagina_origem": "https://pixabay.com/videos/id-11721/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_253205": {
+      "fonte": "pixabay",
+      "id": "253205",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-253205/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_228": {
+      "fonte": "pixabay",
+      "id": "228",
+      "query": "nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-228/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_1072": {
+      "fonte": "pixabay",
+      "id": "1072",
+      "query": "galaxy stars space",
+      "pagina_origem": "https://pixabay.com/videos/id-1072/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_5858": {
+      "fonte": "pixabay",
+      "id": "5858",
+      "query": "solar system planets",
+      "pagina_origem": "https://pixabay.com/videos/id-5858/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_227": {
+      "fonte": "pixabay",
+      "id": "227",
+      "query": "nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-227/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_49": {
+      "fonte": "pixabay",
+      "id": "49",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-49/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_104598": {
+      "fonte": "pixabay",
+      "id": "104598",
+      "query": "milky way night sky",
+      "pagina_origem": "https://pixabay.com/videos/id-104598/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_164014": {
+      "fonte": "pixabay",
+      "id": "164014",
+      "query": "nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-164014/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_85066": {
+      "fonte": "pixabay",
+      "id": "85066",
+      "query": "night sky stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-85066/",
+      "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_291400": {
+      "fonte": "pixabay",
+      "id": "291400",
+      "query": "planet earth from space",
+      "pagina_origem": "https://pixabay.com/videos/id-291400/",
+      "usado_em": "2026-12-19T09:11:22.994003"
     }
   },
   "roteiros_usados": [
