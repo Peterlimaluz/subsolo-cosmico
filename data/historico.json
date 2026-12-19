@@ -366,6 +366,27 @@
         "pixabay_291400"
       ],
       "atualizado_em": "2026-12-19T09:11:22.996331"
+    },
+    "shorts_20261219_150632": {
+      "formato": "shorts",
+      "titulo": "HD 189733b: O Planeta Onde Chove Vidro Lateralmente",
+      "status": "postado",
+      "youtube_id": "uSrm7SmF7yg",
+      "url_youtube": "https://youtu.be/uSrm7SmF7yg",
+      "clipes_ids": [
+        "pixabay_137087",
+        "pixabay_385592",
+        "pixabay_15866",
+        "pixabay_232",
+        "pixabay_35551",
+        "pixabay_54073",
+        "pixabay_19691",
+        "pixabay_15185",
+        "pixabay_137232",
+        "pixabay_224",
+        "pixabay_266206"
+      ],
+      "atualizado_em": "2026-12-19T15:07:23.932386"
     }
   },
   "clipes_usados": {
@@ -1957,6 +1978,83 @@
       "query": "planet earth from space",
       "pagina_origem": "https://pixabay.com/videos/id-291400/",
       "usado_em": "2026-12-19T09:11:22.994003"
+    },
+    "pixabay_137087": {
+      "fonte": "pixabay",
+      "id": "137087",
+      "query": "galaxy nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-137087/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_385592": {
+      "fonte": "pixabay",
+      "id": "385592",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-385592/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_15866": {
+      "fonte": "pixabay",
+      "id": "15866",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-15866/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_232": {
+      "fonte": "pixabay",
+      "id": "232",
+      "query": "rocket launch space",
+      "pagina_origem": "https://pixabay.com/videos/id-232/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_35551": {
+      "fonte": "pixabay",
+      "id": "35551",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-35551/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_54073": {
+      "fonte": "pixabay",
+      "id": "54073",
+      "query": "galaxy nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-54073/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_19691": {
+      "fonte": "pixabay",
+      "id": "19691",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-19691/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_15185": {
+      "fonte": "pixabay",
+      "id": "15185",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-15185/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_137232": {
+      "fonte": "pixabay",
+      "id": "137232",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-137232/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_224": {
+      "fonte": "pixabay",
+      "id": "224",
+      "query": "rocket launch space",
+      "pagina_origem": "https://pixabay.com/videos/id-224/",
+      "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_266206": {
+      "fonte": "pixabay",
+      "id": "266206",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-266206/",
+      "usado_em": "2026-12-19T15:07:23.930618"
     }
   },
   "roteiros_usados": [
