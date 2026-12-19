@@ -16,24 +16,26 @@
       "pixabay"
     ],
     "queries_longo": [
-      "milky way night sky",
-      "galaxy stars space",
-      "nebula deep space",
-      "planet earth from space",
-      "astronaut spacewalk",
-      "night sky stars timelapse",
-      "observatory telescope night",
-      "solar system planets"
+      "milky way stars night space",
+      "deep space galaxy nebula",
+      "planet earth from space orbit",
+      "astronaut spacewalk space",
+      "solar system planets space",
+      "rocket launch space shuttle",
+      "moon surface craters space",
+      "aurora borealis stars night",
+      "black hole cosmos stars",
+      "telescope observatory stars"
     ],
     "queries_short": [
-      "night sky stars",
-      "milky way timelapse",
-      "galaxy space dark",
-      "moon craters night",
-      "aurora borealis night",
-      "astronaut space",
-      "planet earth space",
-      "stars universe dark"
+      "galaxy nebula deep space",
+      "milky way stars timelapse",
+      "planet earth space orbit",
+      "moon craters space dark",
+      "aurora borealis night stars",
+      "astronaut floating space",
+      "stars cosmos universe dark",
+      "rocket launch space"
     ],
     "tags_obrigatorias": [
       "space",
@@ -49,27 +51,41 @@
       "milky way",
       "aurora",
       "telescope",
-      "sky"
+      "rocket",
+      "solar system",
+      "astronomy"
     ],
     "tags_bloqueadas_extras": [
+      "city",
+      "skyline",
+      "building",
+      "skyscraper",
+      "tower",
+      "street",
+      "bridge",
+      "mosque",
+      "minaret",
+      "bubbles",
+      "paint",
       "alien cartoon",
-      "ufo fake"
+      "ufo fake",
+      "traffic"
     ],
     "duracao_min_clipe_seg": 5,
     "largura_min_px": 720
   },
   "edicao": {
     "fps": 30,
-    "duracao_corte_longo_seg": 5.0,
-    "qtd_clipes_longo": 18,
+    "duracao_corte_longo_seg": 4.5,
+    "qtd_clipes_longo": 20,
     "duracao_corte_short_seg": 3.5,
     "qtd_clipes_short": 9,
-    "filtro_cor": "eq=contrast=1.14:brightness=-0.02:saturation=1.15",
+    "filtro_cor": "eq=contrast=1.16:brightness=-0.03:saturation=1.18",
     "aplicar_vinheta": true,
-    "fator_velocidade": 1.03,
+    "fator_velocidade": 1.01,
     "marca_dagua": "assets/logo.png",
     "pasta_musicas": "assets/musicas",
-    "volume_musica_com_voz": 0.14,
+    "volume_musica_com_voz": 0.12,
     "volume_musica_sem_voz": 0.45
   },
   "narracao": {
@@ -97,19 +113,24 @@
     "selo": "SUBSOLO CÓSMICO"
   },
   "roteiro": {
-    "diretrizes": "Fale de astronomia REAL, fascinante e cientificamente correta. OBRIGATÓRIO citar nomes reais de planetas, estrelas, sondas, telescópios ou fenômenos (ex: Voyager 1, James Webb, TON 618, Europa, Titã, Sagitário A*, Estrela de Nêutrons, Vênus). Nunca invente fake news sensacionalistas ('a Terra parou de girar ontem', 'NASA escondeu'). O universo real já é impressionante o suficiente quando explicado com comparações visuais.",
+    "diretrizes": "Fale de astronomia REAL, fascinante e cientificamente correta, usando comparações visuais fáceis de imaginar. Alterne entre 5 formatos sem repetir seguido: (1) sobrevivência extrema ('O que acontece com seu corpo em 1 segundo em...'), (2) escalas absurdas do cosmos (TON 618, UY Scuti, superaglomerados), (3) planetas reais bizarros (chuva de vidro em HD 189733b, oceanos de metano em Titã, diamantes em Netuno), (4) descobertas reais do James Webb, Voyager ou Hubble, (5) destino cósmico (colisão com Andrômeda, morte do Sol, estrelas de nêutrons). Nunca invente fake news ('NASA escondeu', 'Terra parou de girar'). Encerre com uma pergunta curta de curiosidade para gerar comentários (ex: 'Você teria coragem de viajar até lá? Comente').",
     "exemplos_titulo": [
+      "Quanto Tempo Você Sobreviveria Sem Traje em Cada Planeta",
+      "HD 189733b: O Planeta Onde Chove Vidro a 8.700 km/h",
       "TON 618: O Buraco Negro Onde Cabem 40 Sistemas Solares",
-      "O Que Acontece Com Seu Corpo em 1 Segundo na Superfície de Vênus",
-      "Voyager 1: A Mensagem Humana Que Ainda Viaja Fora do Sistema Solar"
+      "O Que Acontece Quando a Via Láctea Colidir Com Andrômeda",
+      "A Foto Mais Assustadora Que a Sonda Voyager 1 Já Tirou"
     ],
     "palavras_evitar_titulo": [
       "oculto",
       "oculta",
       "secreto",
       "secreta",
+      "segredo",
       "nasa escondeu",
-      "misterioso"
+      "misterioso",
+      "silencioso",
+      "silenciosa"
     ]
   },
   "metadados": {
@@ -126,7 +147,8 @@
       "universo",
       "espaco",
       "ciencia",
-      "buraco negro"
+      "buraco negro",
+      "sistema solar"
     ]
   }
 }
