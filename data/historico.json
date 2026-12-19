@@ -309,6 +309,25 @@
         "pixabay_175531"
       ],
       "atualizado_em": "2026-12-18T15:07:40.895196"
+    },
+    "shorts_20261218_210559": {
+      "formato": "shorts",
+      "titulo": "O que acontece com você na pressão esmagadora de Vênus",
+      "status": "postado",
+      "youtube_id": "7sZdl3iHp4c",
+      "url_youtube": "https://youtu.be/7sZdl3iHp4c",
+      "clipes_ids": [
+        "pixabay_172836",
+        "pixabay_65543",
+        "pixabay_160343",
+        "pixabay_229",
+        "pixabay_230",
+        "pixabay_239",
+        "pixabay_372885",
+        "pixabay_234",
+        "pixabay_210344"
+      ],
+      "atualizado_em": "2026-12-18T21:06:40.864864"
     }
   },
   "clipes_usados": {
@@ -1641,6 +1660,69 @@
       "query": "stars universe dark",
       "pagina_origem": "https://pixabay.com/videos/id-175531/",
       "usado_em": "2026-12-18T15:07:40.893509"
+    },
+    "pixabay_172836": {
+      "fonte": "pixabay",
+      "id": "172836",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-172836/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_65543": {
+      "fonte": "pixabay",
+      "id": "65543",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-65543/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_160343": {
+      "fonte": "pixabay",
+      "id": "160343",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-160343/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_229": {
+      "fonte": "pixabay",
+      "id": "229",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-229/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_230": {
+      "fonte": "pixabay",
+      "id": "230",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-230/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_239": {
+      "fonte": "pixabay",
+      "id": "239",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-239/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_372885": {
+      "fonte": "pixabay",
+      "id": "372885",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-372885/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_234": {
+      "fonte": "pixabay",
+      "id": "234",
+      "query": "astronaut space",
+      "pagina_origem": "https://pixabay.com/videos/id-234/",
+      "usado_em": "2026-12-18T21:06:40.851647"
+    },
+    "pixabay_210344": {
+      "fonte": "pixabay",
+      "id": "210344",
+      "query": "stars universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-210344/",
+      "usado_em": "2026-12-18T21:06:40.851647"
     }
   },
   "roteiros_usados": [
