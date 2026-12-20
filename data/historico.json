@@ -441,6 +441,24 @@
         "pixabay_22555"
       ],
       "atualizado_em": "2026-12-20T09:08:15.462229"
+    },
+    "shorts_20261220_152949": {
+      "formato": "shorts",
+      "titulo": "O que acontece com seu corpo na gravidade extrema de uma estrela de nêutrons",
+      "status": "postado",
+      "youtube_id": "SuP4Azq2YRQ",
+      "url_youtube": "https://youtu.be/SuP4Azq2YRQ",
+      "clipes_ids": [
+        "pixabay_343349",
+        "pixabay_252894",
+        "pixabay_10",
+        "pixabay_258130",
+        "pixabay_98799",
+        "pixabay_291398",
+        "pixabay_63120",
+        "pixabay_201891"
+      ],
+      "atualizado_em": "2026-12-20T15:30:48.221133"
     }
   },
   "clipes_usados": {
@@ -2347,6 +2365,62 @@
       "query": "aurora borealis stars night",
       "pagina_origem": "https://pixabay.com/videos/id-22555/",
       "usado_em": "2026-12-20T09:08:15.460589"
+    },
+    "pixabay_343349": {
+      "fonte": "pixabay",
+      "id": "343349",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-343349/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_252894": {
+      "fonte": "pixabay",
+      "id": "252894",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-252894/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_10": {
+      "fonte": "pixabay",
+      "id": "10",
+      "query": "rocket launch space",
+      "pagina_origem": "https://pixabay.com/videos/id-10/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_258130": {
+      "fonte": "pixabay",
+      "id": "258130",
+      "query": "planet earth space orbit",
+      "pagina_origem": "https://pixabay.com/videos/id-258130/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_98799": {
+      "fonte": "pixabay",
+      "id": "98799",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-98799/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_291398": {
+      "fonte": "pixabay",
+      "id": "291398",
+      "query": "planet earth space orbit",
+      "pagina_origem": "https://pixabay.com/videos/id-291398/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_63120": {
+      "fonte": "pixabay",
+      "id": "63120",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-63120/",
+      "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_201891": {
+      "fonte": "pixabay",
+      "id": "201891",
+      "query": "stars cosmos universe dark",
+      "pagina_origem": "https://pixabay.com/videos/id-201891/",
+      "usado_em": "2026-12-20T15:30:48.218361"
     }
   },
   "roteiros_usados": [
