@@ -387,6 +387,26 @@
         "pixabay_266206"
       ],
       "atualizado_em": "2026-12-19T15:07:23.932386"
+    },
+    "shorts_20261219_210558": {
+      "formato": "shorts",
+      "titulo": "O Gigantesco Buraco Negro TON 618 Que Engole Galaxias",
+      "status": "postado",
+      "youtube_id": "-HfxxXrF-UE",
+      "url_youtube": "https://youtu.be/-HfxxXrF-UE",
+      "clipes_ids": [
+        "pixabay_264488",
+        "pixabay_368458",
+        "pixabay_366051",
+        "pixabay_315602",
+        "pixabay_236537",
+        "pixabay_166292",
+        "pixabay_226",
+        "pixabay_366447",
+        "pixabay_90875",
+        "pixabay_17246"
+      ],
+      "atualizado_em": "2026-12-19T21:06:46.033048"
     }
   },
   "clipes_usados": {
@@ -2055,6 +2075,76 @@
       "query": "stars cosmos universe dark",
       "pagina_origem": "https://pixabay.com/videos/id-266206/",
       "usado_em": "2026-12-19T15:07:23.930618"
+    },
+    "pixabay_264488": {
+      "fonte": "pixabay",
+      "id": "264488",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-264488/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_368458": {
+      "fonte": "pixabay",
+      "id": "368458",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-368458/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_366051": {
+      "fonte": "pixabay",
+      "id": "366051",
+      "query": "galaxy nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-366051/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_315602": {
+      "fonte": "pixabay",
+      "id": "315602",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-315602/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_236537": {
+      "fonte": "pixabay",
+      "id": "236537",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-236537/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_166292": {
+      "fonte": "pixabay",
+      "id": "166292",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-166292/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_226": {
+      "fonte": "pixabay",
+      "id": "226",
+      "query": "rocket launch space",
+      "pagina_origem": "https://pixabay.com/videos/id-226/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_366447": {
+      "fonte": "pixabay",
+      "id": "366447",
+      "query": "galaxy nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-366447/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_90875": {
+      "fonte": "pixabay",
+      "id": "90875",
+      "query": "aurora borealis night stars",
+      "pagina_origem": "https://pixabay.com/videos/id-90875/",
+      "usado_em": "2026-12-19T21:06:46.031389"
+    },
+    "pixabay_17246": {
+      "fonte": "pixabay",
+      "id": "17246",
+      "query": "galaxy nebula deep space",
+      "pagina_origem": "https://pixabay.com/videos/id-17246/",
+      "usado_em": "2026-12-19T21:06:46.031389"
     }
   },
   "roteiros_usados": [
