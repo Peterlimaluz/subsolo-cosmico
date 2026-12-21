@@ -480,6 +480,42 @@
         "pixabay_6960"
       ],
       "atualizado_em": "2026-12-20T21:07:18.701234"
+    },
+    "longo_20261221_090631": {
+      "formato": "longo",
+      "titulo": "O Que Acontece Quando a Via Láctea Engolir a Galáxia de Andrômeda",
+      "status": "postado",
+      "youtube_id": "FaxgmGU3oPQ",
+      "url_youtube": "https://youtu.be/FaxgmGU3oPQ",
+      "clipes_ids": [
+        "pixabay_1096",
+        "pixabay_35366",
+        "pixabay_328595",
+        "pixabay_90998",
+        "pixabay_138933",
+        "pixabay_50034",
+        "pixabay_92145",
+        "pixabay_225",
+        "pixabay_23567",
+        "pixabay_21964",
+        "pixabay_12380",
+        "pixabay_137617",
+        "pixabay_218646",
+        "pixabay_12050",
+        "pixabay_50",
+        "pixabay_2194",
+        "pixabay_128421",
+        "pixabay_237574",
+        "pixabay_134913",
+        "pixabay_398",
+        "pixabay_292842",
+        "pixabay_205427",
+        "pixabay_142476",
+        "pixabay_119213",
+        "pixabay_261415",
+        "pixabay_1099"
+      ],
+      "atualizado_em": "2026-12-21T09:10:02.178801"
     }
   },
   "clipes_usados": {
@@ -2519,6 +2555,188 @@
       "query": "milky way stars timelapse",
       "pagina_origem": "https://pixabay.com/videos/id-6960/",
       "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_1096": {
+      "fonte": "pixabay",
+      "id": "1096",
+      "query": "milky way stars night space",
+      "pagina_origem": "https://pixabay.com/videos/id-1096/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_35366": {
+      "fonte": "pixabay",
+      "id": "35366",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-35366/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_328595": {
+      "fonte": "pixabay",
+      "id": "328595",
+      "query": "solar system planets space",
+      "pagina_origem": "https://pixabay.com/videos/id-328595/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_90998": {
+      "fonte": "pixabay",
+      "id": "90998",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-90998/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_138933": {
+      "fonte": "pixabay",
+      "id": "138933",
+      "query": "moon surface craters space",
+      "pagina_origem": "https://pixabay.com/videos/id-138933/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_50034": {
+      "fonte": "pixabay",
+      "id": "50034",
+      "query": "solar system planets space",
+      "pagina_origem": "https://pixabay.com/videos/id-50034/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_92145": {
+      "fonte": "pixabay",
+      "id": "92145",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-92145/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_225": {
+      "fonte": "pixabay",
+      "id": "225",
+      "query": "astronaut spacewalk space",
+      "pagina_origem": "https://pixabay.com/videos/id-225/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_23567": {
+      "fonte": "pixabay",
+      "id": "23567",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-23567/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_21964": {
+      "fonte": "pixabay",
+      "id": "21964",
+      "query": "black hole cosmos stars",
+      "pagina_origem": "https://pixabay.com/videos/id-21964/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_12380": {
+      "fonte": "pixabay",
+      "id": "12380",
+      "query": "telescope observatory stars",
+      "pagina_origem": "https://pixabay.com/videos/id-12380/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_137617": {
+      "fonte": "pixabay",
+      "id": "137617",
+      "query": "astronaut spacewalk space",
+      "pagina_origem": "https://pixabay.com/videos/id-137617/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_218646": {
+      "fonte": "pixabay",
+      "id": "218646",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-218646/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_12050": {
+      "fonte": "pixabay",
+      "id": "12050",
+      "query": "moon surface craters space",
+      "pagina_origem": "https://pixabay.com/videos/id-12050/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_50": {
+      "fonte": "pixabay",
+      "id": "50",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-50/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_2194": {
+      "fonte": "pixabay",
+      "id": "2194",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-2194/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_128421": {
+      "fonte": "pixabay",
+      "id": "128421",
+      "query": "deep space galaxy nebula",
+      "pagina_origem": "https://pixabay.com/videos/id-128421/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_237574": {
+      "fonte": "pixabay",
+      "id": "237574",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-237574/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_134913": {
+      "fonte": "pixabay",
+      "id": "134913",
+      "query": "deep space galaxy nebula",
+      "pagina_origem": "https://pixabay.com/videos/id-134913/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_398": {
+      "fonte": "pixabay",
+      "id": "398",
+      "query": "solar system planets space",
+      "pagina_origem": "https://pixabay.com/videos/id-398/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_292842": {
+      "fonte": "pixabay",
+      "id": "292842",
+      "query": "aurora borealis stars night",
+      "pagina_origem": "https://pixabay.com/videos/id-292842/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_205427": {
+      "fonte": "pixabay",
+      "id": "205427",
+      "query": "telescope observatory stars",
+      "pagina_origem": "https://pixabay.com/videos/id-205427/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_142476": {
+      "fonte": "pixabay",
+      "id": "142476",
+      "query": "moon surface craters space",
+      "pagina_origem": "https://pixabay.com/videos/id-142476/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_119213": {
+      "fonte": "pixabay",
+      "id": "119213",
+      "query": "milky way stars night space",
+      "pagina_origem": "https://pixabay.com/videos/id-119213/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_261415": {
+      "fonte": "pixabay",
+      "id": "261415",
+      "query": "deep space galaxy nebula",
+      "pagina_origem": "https://pixabay.com/videos/id-261415/",
+      "usado_em": "2026-12-21T09:10:02.175782"
+    },
+    "pixabay_1099": {
+      "fonte": "pixabay",
+      "id": "1099",
+      "query": "astronaut spacewalk space",
+      "pagina_origem": "https://pixabay.com/videos/id-1099/",
+      "usado_em": "2026-12-21T09:10:02.175782"
     }
   },
   "roteiros_usados": [
