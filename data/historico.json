@@ -459,6 +459,27 @@
         "pixabay_201891"
       ],
       "atualizado_em": "2026-12-20T15:30:48.221133"
+    },
+    "shorts_20261220_210617": {
+      "formato": "shorts",
+      "titulo": "O que acontece com seu corpo nos oceanos de metano de Titã",
+      "status": "postado",
+      "youtube_id": "pYGC496fRwA",
+      "url_youtube": "https://youtu.be/pYGC496fRwA",
+      "clipes_ids": [
+        "pixabay_3741",
+        "pixabay_337910",
+        "pixabay_211405",
+        "pixabay_192875",
+        "pixabay_169951",
+        "pixabay_297500",
+        "pixabay_133081",
+        "pixabay_166505",
+        "pixabay_218861",
+        "pixabay_325510",
+        "pixabay_6960"
+      ],
+      "atualizado_em": "2026-12-20T21:07:18.701234"
     }
   },
   "clipes_usados": {
@@ -2421,6 +2442,83 @@
       "query": "stars cosmos universe dark",
       "pagina_origem": "https://pixabay.com/videos/id-201891/",
       "usado_em": "2026-12-20T15:30:48.218361"
+    },
+    "pixabay_3741": {
+      "fonte": "pixabay",
+      "id": "3741",
+      "query": "planet earth space orbit",
+      "pagina_origem": "https://pixabay.com/videos/id-3741/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_337910": {
+      "fonte": "pixabay",
+      "id": "337910",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-337910/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_211405": {
+      "fonte": "pixabay",
+      "id": "211405",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-211405/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_192875": {
+      "fonte": "pixabay",
+      "id": "192875",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-192875/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_169951": {
+      "fonte": "pixabay",
+      "id": "169951",
+      "query": "milky way stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-169951/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_297500": {
+      "fonte": "pixabay",
+      "id": "297500",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-297500/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_133081": {
+      "fonte": "pixabay",
+      "id": "133081",
+      "query": "astronaut floating space",
+      "pagina_origem": "https://pixabay.com/videos/id-133081/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_166505": {
+      "fonte": "pixabay",
+      "id": "166505",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-166505/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_218861": {
+      "fonte": "pixabay",
+      "id": "218861",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-218861/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_325510": {
+      "fonte": "pixabay",
+      "id": "325510",
+      "query": "moon craters space dark",
+      "pagina_origem": "https://pixabay.com/videos/id-325510/",
+      "usado_em": "2026-12-20T21:07:18.698947"
+    },
+    "pixabay_6960": {
+      "fonte": "pixabay",
+      "id": "6960",
+      "query": "milky way stars timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-6960/",
+      "usado_em": "2026-12-20T21:07:18.698947"
     }
   },
   "roteiros_usados": [
