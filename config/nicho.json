@@ -1,7 +1,8 @@
 {
   "canal": {
     "nome": "Subsolo Cósmico",
-    "nicho": "astronomia_real_fenomenos_extremos_do_universo_e_exploracao_espacial",
+    "handle": "@SubsoloCósmico1",
+    "nicho": "astronomia_real_documentarios_espaciais_e_fenomenos_extremos",
     "categoria_youtube": "28",
     "idioma": "pt-BR",
     "privacidade_padrao": "public"
@@ -12,143 +13,133 @@
   },
   "captura": {
     "fontes": [
-      "pexels",
-      "pixabay"
+      "nasa_library",
+      "esa_webb",
+      "esa_hubble",
+      "eso"
     ],
-    "queries_longo": [
-      "milky way stars night space",
-      "deep space galaxy nebula",
-      "planet earth from space orbit",
-      "astronaut spacewalk space",
-      "solar system planets space",
-      "rocket launch space shuttle",
-      "moon surface craters space",
-      "aurora borealis stars night",
-      "black hole cosmos stars",
-      "telescope observatory stars"
+    "nasa_api_base": "https://images-api.nasa.gov",
+    "queries_longo_padrao": [
+      "James Webb nebula",
+      "Sagittarius A black hole",
+      "Milky Way galactic center",
+      "Jupiter atmosphere Juno",
+      "Andromeda galaxy Hubble",
+      "neutron star supernova remnant",
+      "Saturn rings Cassini",
+      "pillars of creation JWST"
     ],
-    "queries_short": [
-      "galaxy nebula deep space",
-      "milky way stars timelapse",
-      "planet earth space orbit",
-      "moon craters space dark",
-      "aurora borealis night stars",
-      "astronaut floating space",
-      "stars cosmos universe dark",
-      "rocket launch space"
+    "queries_short_padrao": [
+      "James Webb deep field",
+      "Earth from space orbit",
+      "Moon surface Apollo",
+      "Jupiter Great Red Spot Juno",
+      "nebula Hubble space telescope",
+      "Solar flare SDO NASA"
     ],
-    "tags_obrigatorias": [
-      "space",
-      "galaxy",
-      "stars",
-      "universe",
-      "planet",
-      "earth",
-      "moon",
-      "nebula",
-      "cosmos",
-      "astronaut",
-      "milky way",
-      "aurora",
-      "telescope",
-      "rocket",
-      "solar system",
-      "astronomy"
+    "termos_bloqueados_titulo_midia": [
+      "logo",
+      "insignia",
+      "patch",
+      "diagram",
+      "chart",
+      "graph",
+      "infographic",
+      "press conference",
+      "portrait",
+      "award",
+      "meeting",
+      "ceremony",
+      "badge",
+      "seal"
     ],
-    "tags_bloqueadas_extras": [
-      "city",
-      "skyline",
-      "building",
-      "skyscraper",
-      "tower",
-      "street",
-      "bridge",
-      "mosque",
-      "minaret",
-      "bubbles",
-      "paint",
-      "alien cartoon",
-      "ufo fake",
-      "traffic"
-    ],
-    "duracao_min_clipe_seg": 5,
-    "largura_min_px": 720
+    "largura_min_px": 1080,
+    "timeout_http_seg": 25,
+    "max_tentativas": 3,
+    "historico_midia": "data/historico_midia.json"
   },
   "edicao": {
     "fps": 30,
-    "duracao_corte_longo_seg": 4.5,
-    "qtd_clipes_longo": 20,
-    "duracao_corte_short_seg": 3.5,
-    "qtd_clipes_short": 9,
-    "filtro_cor": "eq=contrast=1.16:brightness=-0.03:saturation=1.18",
-    "aplicar_vinheta": true,
-    "fator_velocidade": 1.01,
+    "resolucao_longo": [
+      1920,
+      1080
+    ],
+    "resolucao_short": [
+      1080,
+      1920
+    ],
+    "duracao_alvo_longo_seg": 720,
+    "faixa_longo_seg": [
+      600,
+      900
+    ],
+    "duracao_alvo_short_seg": 28,
+    "faixa_short_seg": [
+      20,
+      35
+    ],
+    "escala_anti_jitter_longo": 7680,
+    "escala_anti_jitter_short": 4320,
+    "zoom_max_ken_burns": 1.12,
+    "filtro_cor": "eq=contrast=1.10:brightness=-0.02:saturation=1.08",
+    "credito_obrigatorio_em_tela": true,
+    "mostrar_hud_capitulo": true,
     "marca_dagua": "assets/logo.png",
     "pasta_musicas": "assets/musicas",
     "volume_musica_com_voz": 0.12,
-    "volume_musica_sem_voz": 0.45
+    "volume_musica_sem_voz": 0.42
   },
   "narracao": {
     "ativar_edge_tts": true,
     "voz_edge_tts": "pt-BR-AntonioNeural",
+    "velocidade": "+0%",
+    "tom": "-2Hz",
     "pasta_roteiros": "content/roteiros"
   },
-  "legendas": {
-    "ativar": true,
-    "fonte": "DejaVu Sans",
-    "tamanho_short": 84,
-    "tamanho_longo": 56,
-    "max_palavras_short": 3,
-    "max_palavras_longo": 6,
-    "caixa_alta_short": true,
-    "karaoke_short": true,
-    "cor_primaria": "&H00FFFFFF",
-    "cor_destaque": "&H00FFE047",
-    "cor_contorno": "&H00000000",
-    "margem_inferior_short": 620,
-    "margem_inferior_longo": 90
-  },
   "thumbnail": {
+    "resolucao": [
+      1280,
+      720
+    ],
     "cor_destaque": "#47D7FF",
-    "selo": "SUBSOLO CÓSMICO"
+    "cor_texto": "#FFFFFF",
+    "cor_fundo_selo": "#0A1420",
+    "selo": "SUBSOLO CÓSMICO",
+    "max_palavras": 3
   },
   "roteiro": {
-    "diretrizes": "Fale de astronomia REAL, fascinante e cientificamente correta, usando comparações visuais fáceis de imaginar. Alterne entre 5 formatos sem repetir seguido: (1) sobrevivência extrema ('O que acontece com seu corpo em 1 segundo em...'), (2) escalas absurdas do cosmos (TON 618, UY Scuti, superaglomerados), (3) planetas reais bizarros (chuva de vidro em HD 189733b, oceanos de metano em Titã, diamantes em Netuno), (4) descobertas reais do James Webb, Voyager ou Hubble, (5) destino cósmico (colisão com Andrômeda, morte do Sol, estrelas de nêutrons). Nunca invente fake news ('NASA escondeu', 'Terra parou de girar'). Encerre com uma pergunta curta de curiosidade para gerar comentários (ex: 'Você teria coragem de viajar até lá? Comente').",
-    "exemplos_titulo": [
-      "Quanto Tempo Você Sobreviveria Sem Traje em Cada Planeta",
-      "HD 189733b: O Planeta Onde Chove Vidro a 8.700 km/h",
-      "TON 618: O Buraco Negro Onde Cabem 40 Sistemas Solares",
-      "O Que Acontece Quando a Via Láctea Colidir Com Andrômeda",
-      "A Foto Mais Assustadora Que a Sonda Voyager 1 Já Tirou"
-    ],
+    "diretrizes": "Produza documentários curtos e fascinantes de astronomia REAL, com rigor científico e linguagem acessível em PT-BR (estilo Astrum / Ciência Todo Dia / SpaceToday). Para vídeos longos: 6 a 8 capítulos somando 10 a 15 minutos (~1.400 a 2.000 palavras). Para Shorts: 20 a 35 segundos (~55 a 90 palavras), gancho direto nos 2 primeiros segundos e encerramento que conecte de volta ao início. Nunca use afirmações falsas ou teorias da conspiração (ex: 'NASA escondeu', 'superfície de Júpiter'). Preserve asteriscos em nomes astronômicos como 'Sagitário A*'.",
     "palavras_evitar_titulo": [
-      "oculto",
-      "oculta",
-      "secreto",
-      "secreta",
-      "segredo",
       "nasa escondeu",
-      "misterioso",
-      "silencioso",
-      "silenciosa"
+      "escondido pela nasa",
+      "superfície de júpiter",
+      "superficie de jupiter",
+      "terra parou de girar",
+      "segredo proibido",
+      "alienígena confirmado",
+      "alienigena confirmado",
+      "fim do mundo amanhã"
     ]
   },
   "metadados": {
-    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar fenômenos reais do universo, astronomia e as maiores descobertas da ciência espacial.",
+    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para documentários baseados em dados reais da NASA, ESA/Webb, ESA/Hubble e ESO.",
+    "aviso_licenca_padrao": "Imagens e vídeos espaciais de domínio público (NASA) ou sob licença CC BY 4.0 (ESA/Webb, ESA/Hubble, ESO) com crédito exibido em tela e listado abaixo.",
     "hashtags_shorts": [
       "#Shorts",
       "#astronomia",
       "#universo",
-      "#espaco"
+      "#espaco",
+      "#nasa"
     ],
     "tags_base": [
       "subsolo cosmico",
       "astronomia",
       "universo",
       "espaco",
-      "ciencia",
+      "james webb",
+      "nasa",
       "buraco negro",
-      "sistema solar"
+      "ciencia espacial"
     ]
   }
 }

@@ -1,244 +1,199 @@
+from __future__ import annotations
+
 import argparse
-import math
-import os
-import shutil
-from datetime import datetime
-from dotenv import load_dotenv
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
 
-from src.config_loader import carregar_config
-from src.database import (
-    contar_uploads_hoje,
-    listar_titulos_recentes,
-    registrar_clipes_usados,
-    registrar_roteiro_usado,
-    registrar_upload,
-    roteiro_ja_usado,
-    titulo_ja_usado,
+from src.capturador_nasa import (
+    MidiaEspacial,
+    buscar_midia_nasa,
+    criar_imagem_espacial_teste_offline,
+    formatar_bloco_creditos,
 )
-from src.capturador_midia import capturar_clipes
-from src.gerador_roteiro import gerar_roteiro_automatico
-from src.gerador_thumb import gerar_thumbnail_longo
-from src.legendador import _obter_duracao_audio, gerar_narracao_e_legenda
-from src.transformador_video import montar_video_unico
-from src.analisador_video import analisar_video
-from src.youtube_uploader import fazer_upload_youtube
+from src.gerador_roteiro_espacial import montar_capitulos_descricao, obter_roteiro
+from src.motor_visual_espacial import (
+    gerar_overlay_credito_cc_by,
+    gerar_overlay_hud_capitulo,
+    gerar_thumbnail_espacial,
+    renderizar_clipe_ken_burns,
+)
 
-load_dotenv()
-
-TEMP_DIR = "temp"
+MODOS_MOVIMENTO = ("zoom_in", "pan_lr", "zoom_out", "pan_rl")
 
 
-def limpar_pasta_temp():
-    if not os.path.exists(TEMP_DIR):
-        return
-    for nome in os.listdir(TEMP_DIR):
-        caminho = os.path.join(TEMP_DIR, nome)
-        try:
-            if os.path.isfile(caminho) or os.path.islink(caminho):
-                os.unlink(caminho)
-            elif os.path.isdir(caminho):
-                shutil.rmtree(caminho)
-        except Exception as e:
-            print(f"[AVISO] Não foi possível remover {caminho}: {e}")
+def carregar_config(caminho: Path = Path("config/nicho.json")) -> dict[str, Any]:
+    return json.loads(caminho.read_text(encoding="utf-8"))
 
 
-def _selecionar_roteiro_local(cfg: dict, formato: str) -> tuple[str | None, str | None, str | None]:
-    """Procura um roteiro .txt ainda não usado em content/roteiros/."""
-    pasta = cfg.get("narracao", {}).get("pasta_roteiros", "")
-    if not pasta or not os.path.isdir(pasta):
-        return None, None, None
-
-    prefixo = "short" if formato == "shorts" else "longo"
-    arquivos = sorted(f for f in os.listdir(pasta) if f.lower().endswith(".txt"))
-
-    candidatos = [f for f in arquivos if prefixo in f.lower()] or arquivos
-    for nome in candidatos:
-        if roteiro_ja_usado(nome):
-            continue
-        caminho = os.path.join(pasta, nome)
-        with open(caminho, "r", encoding="utf-8") as f:
-            linhas = [l.strip() for l in f.readlines() if l.strip()]
-        if len(linhas) >= 2:
-            return nome, linhas[0], " ".join(linhas[1:])
-
-    return None, None, None
-
-
-def _decidir_proximo_formato(cfg: dict, modo: str) -> str | None:
-    limites = cfg["limites"]
-    longos_hoje = contar_uploads_hoje(formato="longo")
-    shorts_hoje = contar_uploads_hoje(formato="shorts")
-
-    max_longos = int(limites.get("max_longos_dia", 1))
-    max_shorts = int(limites.get("max_shorts_dia", 2))
-
-    print(f"[COTA HOJE] Longos: {longos_hoje}/{max_longos} | Shorts: {shorts_hoje}/{max_shorts}")
-
-    if modo == "longo":
-        return "longo" if longos_hoje < max_longos else None
-    if modo == "short":
-        return "shorts" if shorts_hoje < max_shorts else None
-
-    if longos_hoje < max_longos:
-        return "longo"
-    if shorts_hoje < max_shorts:
-        return "shorts"
-    return None
+def concatenar_clipes(clipes: list[Path], saida_mp4: Path) -> Path:
+    saida_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if len(clipes) == 1:
+        saida_mp4.write_bytes(clipes[0].read_bytes())
+        return saida_mp4
+    lista_txt = saida_mp4.with_suffix(".concat.txt")
+    linhas = [f"file '{c.resolve()}'" for c in clipes]
+    lista_txt.write_text("\n".join(linhas), encoding="utf-8")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(lista_txt),
+            "-c",
+            "copy",
+            str(saida_mp4),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+    lista_txt.unlink(missing_ok=True)
+    return saida_mp4
 
 
-def executar_agente(modo: str = "auto", dry_run: bool = False):
+def executar_pipeline(modo: str, pasta_saida: Path, teste_offline: bool = False) -> dict[str, Any]:
     cfg = carregar_config()
-    canal_nome = cfg["canal"]["nome"]
-    print(f"[INÍCIO v2] Canal: {canal_nome} | Nicho: {cfg['canal']['nicho']} | Modo: {modo}")
+    cfg_cap = cfg.get("captura", {})
+    cfg_ed = cfg.get("edicao", {})
+    cfg_th = cfg.get("thumbnail", {})
 
-    formato = _decidir_proximo_formato(cfg, modo)
-    if not formato:
-        print("[LIMITE] Meta diária já atingida para o formato solicitado. Encerrando.")
-        return
+    eh_longo = modo == "longo"
+    res = cfg_ed.get("resolucao_longo" if eh_longo else "resolucao_short", [1920, 1080] if eh_longo else [1080, 1920])
+    largura, altura = int(res[0]), int(res[1])
+    fps = int(cfg_ed.get("fps", 30))
+    zoom_max = float(cfg_ed.get("zoom_max_ken_burns", 1.12))
+    escala_aj = int(cfg_ed.get("escala_anti_jitter_longo" if eh_longo else "escala_anti_jitter_short", 7680 if eh_longo else 4320))
+    filtro_cor = str(cfg_ed.get("filtro_cor", "eq=contrast=1.10:brightness=-0.02:saturation=1.08"))
 
-    try:
-        descricao_unica = None
-        texto_thumb = None
-        nome_roteiro, titulo, texto_narracao = _selecionar_roteiro_local(cfg, formato)
-        if not texto_narracao:
-            print(" -> Gerando título, descrição, texto de capa e roteiro únicos (Gemini + fallback Groq)...")
-            titulos_recentes = listar_titulos_recentes(limite=30)
-            for tentativa_uniq in range(2):
-                titulo, texto_narracao, descricao_unica, texto_thumb = gerar_roteiro_automatico(
-                    cfg, formato=formato, titulos_ja_usados=titulos_recentes
-                )
-                if titulo and not titulo_ja_usado(titulo):
-                    break
-                if titulo:
-                    print(f"    [AVISO] Título repetido detectado ('{titulo}'). Solicitando novo tema...")
-                    titulos_recentes.append(titulo)
-                    titulo = None
+    roteiro = obter_roteiro(modo, cfg, permitir_api=not teste_offline)
+    capitulos = list(roteiro.get("capitulos", []))
 
-        if not texto_narracao or not titulo:
-            print(
-                "[BLOQUEADO] Nenhum roteiro único disponível (verifique GEMINI_API_KEY / GROQ_API_KEY). "
-                "Upload cancelado para evitar vídeo mudo ou repetido."
-            )
-            return
+    pasta_tmp = pasta_saida / f"tmp_{modo}"
+    pasta_midia = pasta_tmp / "midia"
+    pasta_clipes = pasta_tmp / "clipes"
+    pasta_midia.mkdir(parents=True, exist_ok=True)
+    pasta_clipes.mkdir(parents=True, exist_ok=True)
 
-        if titulo_ja_usado(titulo):
-            print(f"[BLOQUEADO] Título '{titulo}' já foi publicado anteriormente. Upload cancelado.")
-            return
+    midias_usadas: list[MidiaEspacial] = []
+    clipes_mp4: list[Path] = []
+    duracao_cap = 3.0 if teste_offline else (
+        max(60.0, float(cfg_ed.get("duracao_alvo_longo_seg", 720)) / max(len(capitulos), 1))
+        if eh_longo
+        else float(cfg_ed.get("duracao_alvo_short_seg", 28))
+    )
 
-        print(f" -> Título definido: {titulo}")
-
-        os.makedirs(TEMP_DIR, exist_ok=True)
-        audio_tmp = os.path.join(TEMP_DIR, "narracao.mp3")
-        ass_tmp = os.path.join(TEMP_DIR, "legenda.ass")
-        voz = cfg.get("narracao", {}).get("voz_edge_tts", "pt-BR-AntonioNeural")
-        print(f" -> Gerando narração ({voz}) e legenda v2...")
-        caminho_narracao, caminho_legenda = gerar_narracao_e_legenda(
-            texto=texto_narracao,
-            caminho_audio=audio_tmp,
-            caminho_ass=ass_tmp,
-            cfg=cfg,
-            formato=formato,
-        )
-        if not caminho_narracao:
-            print("[ERRO] Falha ao gerar áudio da narração. Upload cancelado.")
-            return
-
-        duracao_audio = _obter_duracao_audio(caminho_narracao)
-        edicao = cfg["edicao"]
-        duracao_corte = float(
-            edicao["duracao_corte_short_seg"]
-            if formato == "shorts"
-            else edicao["duracao_corte_longo_seg"]
-        )
-        qtd_clipes_necessarios = max(4, math.ceil(duracao_audio / duracao_corte) + 1)
-        print(f" -> Duração da narração: {duracao_audio:.1f}s | Clipes necessários: {qtd_clipes_necessarios}")
-
-        clipes = capturar_clipes(cfg, formato=formato, qtd_desejada=qtd_clipes_necessarios)
-        if not clipes:
-            print("[ERRO] Nenhum clipe aprovado no filtro visual. Verifique PEXELS_API_KEY / PIXABAY_API_KEY.")
-            return
-
-        producao_id = f"{formato}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        saida_final = os.path.join(TEMP_DIR, f"{producao_id}.mp4")
-        print(f" -> Montando vídeo único ({formato.upper()}) com {len(clipes)} clipes...")
-        montar_video_unico(
-            clipes=clipes,
-            caminho_final=saida_final,
-            cfg=cfg,
-            formato=formato,
-            caminho_narracao=caminho_narracao,
-            caminho_legenda=caminho_legenda,
-        )
-
-        info_video = analisar_video(saida_final)
-        print(
-            f" -> Vídeo pronto: {info_video['duracao']}s "
-            f"({info_video['largura']}x{info_video['altura']}) | "
-            f"Formato detectado: {info_video['formato'].upper()}"
-        )
-
-        caminho_thumb = None
-        if not info_video["eh_short"] and clipes:
-            thumb_tmp = os.path.join(TEMP_DIR, f"{producao_id}_thumb.jpg")
-            caminho_thumb = gerar_thumbnail_longo(
-                caminho_clipe_base=clipes[0]["caminho_local"],
-                texto_thumb=texto_thumb or " ".join(titulo.split()[:3]),
-                caminho_saida=thumb_tmp,
-                cfg=cfg,
-            )
-            if caminho_thumb:
-                print(f" -> Thumbnail automática gerada: {caminho_thumb}")
-
-        meta_cfg = cfg["metadados"]
-        corpo_desc = descricao_unica if descricao_unica else titulo
-        rodape = meta_cfg.get("descricao_rodape", "").strip()
-        descricao = f"{corpo_desc}\n\n{rodape}".strip()
-        tags = list(meta_cfg.get("tags_base", []))
-
-        if dry_run:
-            print(f"[DRY-RUN] Vídeo gerado em {saida_final}. Upload no YouTube ignorado.")
-            return
-
-        yt_id = fazer_upload_youtube(
-            caminho_arquivo=saida_final,
-            titulo=titulo,
-            descricao=descricao,
-            tags=tags,
-            eh_short=info_video["eh_short"],
-            cfg=cfg,
-            caminho_thumb=caminho_thumb,
-        )
-
-        clipes_ids = [f"{c['fonte']}_{c['id']}" for c in clipes]
-        if yt_id:
-            registrar_clipes_usados(clipes)
-            if nome_roteiro:
-                registrar_roteiro_usado(nome_roteiro)
-            registrar_upload(
-                producao_id=producao_id,
-                formato=formato,
-                titulo=titulo,
-                status="postado",
-                youtube_id=yt_id,
-                clipes_ids=clipes_ids,
+    for idx, cap in enumerate(capitulos):
+        if teste_offline:
+            midia = criar_imagem_espacial_teste_offline(
+                pasta_midia / f"cap_{idx+1}.jpg",
+                largura=largura,
+                altura=altura,
+                semente=100 + idx,
+                titulo=str(cap.get("titulo", f"Cena {idx+1}")),
             )
         else:
-            registrar_upload(
-                producao_id=producao_id,
-                formato=formato,
-                titulo=titulo,
-                status="erro_upload",
-                clipes_ids=clipes_ids,
-            )
+            query = str(cap.get("query_nasa", "James Webb nebula"))
+            midia = buscar_midia_nasa(query, pasta_midia, cfg_cap)
+            if midia is None:
+                midia = criar_imagem_espacial_teste_offline(
+                    pasta_midia / f"fallback_{idx+1}.jpg",
+                    largura=largura,
+                    altura=altura,
+                    semente=200 + idx,
+                    titulo=str(cap.get("titulo", f"Cena {idx+1}")),
+                )
+        midias_usadas.append(midia)
 
-    finally:
-        if not dry_run:
-            limpar_pasta_temp()
+        ov_credito = gerar_overlay_credito_cc_by(
+            pasta_tmp / f"cred_{idx+1}.png",
+            largura,
+            altura,
+            midia.credito_texto,
+        )
+        ov_hud = gerar_overlay_hud_capitulo(
+            pasta_tmp / f"hud_{idx+1}.png",
+            largura,
+            altura,
+            capitulo_label=f"CAP. {idx+1:02d} · {cap.get('titulo', '')}" if eh_longo else str(cap.get("titulo", "DESTAQUE")),
+            metrica_label=str(cap.get("hud_metrica", "")),
+        )
+        mov = MODOS_MOVIMENTO[idx % len(MODOS_MOVIMENTO)]
+        clipe_out = pasta_clipes / f"clipe_{idx+1:02d}.mp4"
+        renderizar_clipe_ken_burns(
+            imagem_entrada=Path(midia.caminho_local),
+            saida_mp4=clipe_out,
+            duracao_seg=duracao_cap,
+            largura=largura,
+            altura=altura,
+            fps=fps,
+            zoom_max=zoom_max,
+            escala_anti_jitter=escala_aj if not teste_offline else max(largura * 2, 2160),
+            modo_movimento=mov,  # type: ignore[arg-type]
+            filtro_cor=filtro_cor,
+            overlay_credito_png=ov_credito,
+            overlay_hud_png=ov_hud,
+        )
+        clipes_mp4.append(clipe_out)
+
+    video_final = pasta_saida / f"subsolo_cosmico_{modo}.mp4"
+    concatenar_clipes(clipes_mp4, video_final)
+
+    thumb_final = pasta_saida / f"subsolo_cosmico_{modo}_thumb.jpg"
+    gerar_thumbnail_espacial(
+        imagem_base=Path(midias_usadas[0].caminho_local),
+        destino_jpg=thumb_final,
+        texto_curto=str(roteiro.get("thumbnail_texto", "UNIVERSO REAL")),
+        selo=str(cfg_th.get("selo", "SUBSOLO CÓSMICO")),
+        cor_destaque_hex=str(cfg_th.get("cor_destaque", "#47D7FF")),
+        credito_rodape=midias_usadas[0].credito_texto,
+    )
+
+    descricao_partes = [
+        str(roteiro.get("titulo", "")),
+        "",
+        str(cfg.get("metadados", {}).get("descricao_rodape", "")),
+    ]
+    if eh_longo:
+        descricao_partes.extend(["", montar_capitulos_descricao(capitulos, duracao_cap)])
+    descricao_partes.extend(["", formatar_bloco_creditos(midias_usadas)])
+
+    metadados = {
+        "modo": modo,
+        "titulo": roteiro.get("titulo"),
+        "thumbnail_texto": roteiro.get("thumbnail_texto"),
+        "video_final": str(video_final),
+        "thumbnail_final": str(thumb_final),
+        "descricao": "\n".join(descricao_partes),
+        "qtd_capitulos": len(capitulos),
+        "duracao_aprox_seg": round(duracao_cap * len(capitulos), 2),
+    }
+    meta_path = pasta_saida / f"subsolo_cosmico_{modo}_meta.json"
+    meta_path.write_text(json.dumps(metadados, ensure_ascii=False, indent=2), encoding="utf-8")
+    return metadados
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Motor v3 Espacial — Subsolo Cósmico")
+    parser.add_argument("--modo", choices=["longo", "short", "teste"], default="teste")
+    parser.add_argument("--saida", default="saida_v3", help="Pasta de saída.")
+    args = parser.parse_args()
+
+    pasta = Path(args.saida)
+    pasta.mkdir(parents=True, exist_ok=True)
+    if args.modo == "teste":
+        res_longo = executar_pipeline("longo", pasta, teste_offline=True)
+        res_short = executar_pipeline("short", pasta, teste_offline=True)
+        print(json.dumps({"longo": res_longo, "short": res_short}, ensure_ascii=False, indent=2))
+    else:
+        res = executar_pipeline(args.modo, pasta, teste_offline=False)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Agente autônomo v2 de canal dark para YouTube")
-    parser.add_argument("--modo", choices=["auto", "longo", "short"], default="auto")
-    parser.add_argument("--dry-run", action="store_true", help="Gera o vídeo local sem subir ao YouTube")
-    args = parser.parse_args()
-    executar_agente(modo=args.modo, dry_run=args.dry_run)
+    main()
