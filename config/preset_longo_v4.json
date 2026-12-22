@@ -1,0 +1,19 @@
+{
+  "selo": "SUBSOLO CÓSMICO",
+  "cor_destaque": "#47D7FF",
+  "cor_badge": "#0C2D48",
+  "voz": "pt-BR-AntonioNeural",
+  "rate_base": "-10%",
+  "pitch_base": "-4Hz",
+  "estilo_narrativo": "Documentário científico cinematográfico (estilo Astrum / Ciência Todo Dia): missões famosas como Voyager, Pálido Ponto Azul, Sinal Wow!, James Webb e buracos negros reais.",
+  "termos_bloqueados_visuais": [
+    "skateboard",
+    "city skyline",
+    "desert rock",
+    "horses",
+    "bubbles",
+    "pagoda"
+  ],
+  "canal_chave": "subsolo_cosmico",
+  "usar_serif_capa": false
+}
