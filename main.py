@@ -178,20 +178,68 @@ def executar_pipeline(modo: str, pasta_saida: Path, teste_offline: bool = False)
     return metadados
 
 
+def _resolver_modo_auto(cfg: dict[str, Any]) -> str:
+    """Resolve --modo auto respeitando limites diários sem depender de banco externo."""
+    import time
+
+    hoje = time.strftime("%Y-%m-%d", time.gmtime())
+    hist_path = Path("data/historico_execucao_v3.json")
+    hist: dict[str, Any] = {}
+    if hist_path.exists():
+        try:
+            dados = json.loads(hist_path.read_text(encoding="utf-8"))
+            if isinstance(dados, dict):
+                hist = dados
+        except (OSError, json.JSONDecodeError):
+            hist = {}
+
+    raw_dia = hist.get(hoje)
+    dia_info: dict[str, Any] = dict(raw_dia) if isinstance(raw_dia, dict) else {"longo": 0, "short": 0}
+    longos_hoje = int(dia_info.get("longo", 0))
+    shorts_hoje = int(dia_info.get("short", 0))
+
+    raw_limites = cfg.get("limites")
+    limites: dict[str, Any] = raw_limites if isinstance(raw_limites, dict) else {}
+    max_longos = int(limites.get("max_longos_dia", 1))
+    max_shorts = int(limites.get("max_shorts_dia", 2))
+
+    if longos_hoje < max_longos:
+        escolha = "longo"
+        dia_info["longo"] = longos_hoje + 1
+    elif shorts_hoje < max_shorts:
+        escolha = "short"
+        dia_info["short"] = shorts_hoje + 1
+    else:
+        escolha = "short"
+
+    hist[hoje] = dia_info
+    hist_path.parent.mkdir(parents=True, exist_ok=True)
+    hist_path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    return escolha
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Motor v3 Espacial — Subsolo Cósmico")
-    parser.add_argument("--modo", choices=["longo", "short", "teste"], default="teste")
+    parser.add_argument("--modo", choices=["auto", "longo", "short", "shorts", "teste"], default="auto")
     parser.add_argument("--saida", default="saida_v3", help="Pasta de saída.")
     args = parser.parse_args()
 
     pasta = Path(args.saida)
     pasta.mkdir(parents=True, exist_ok=True)
-    if args.modo == "teste":
+
+    modo = args.modo
+    if modo == "shorts":
+        modo = "short"
+    elif modo == "auto":
+        modo = _resolver_modo_auto(carregar_config())
+        print(f"[auto] Modo selecionado para esta execução: {modo}")
+
+    if modo == "teste":
         res_longo = executar_pipeline("longo", pasta, teste_offline=True)
         res_short = executar_pipeline("short", pasta, teste_offline=True)
         print(json.dumps({"longo": res_longo, "short": res_short}, ensure_ascii=False, indent=2))
     else:
-        res = executar_pipeline(args.modo, pasta, teste_offline=False)
+        res = executar_pipeline(modo, pasta, teste_offline=False)
         print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
