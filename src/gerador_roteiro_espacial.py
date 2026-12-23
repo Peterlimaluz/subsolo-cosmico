@@ -14,6 +14,7 @@ import json
 import os
 import random
 import re
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -475,3 +476,114 @@ def _gerar_via_llm(modo: str, titulos_ja_usados: list[str]) -> dict[str, Any] | 
     if any(_normalizar(titulo).startswith(p) for p in PREFIXOS_PROIBIDOS):
         return None
     return parsed
+
+
+CATALOGO_PAUTAS_FAMOSAS_LONGO: list[dict[str, Any]] = [
+    {
+        "titulo": "Voyager 1: A Jornada Solitária da Sonda Mais Distante da Humanidade",
+        "thumbnail_texto": "VOYAGER 1",
+        "hook_topo": "24 BILHÕES DE KM DA TERRA",
+        "tema": "voyager",
+        "capitulos": [
+            {
+                "titulo": "O Lançamento de 1977",
+                "query_nasa": "Voyager 1 Titan launch 1977",
+                "hud_metrica": "5 DE SETEMBRO DE 1977",
+                "narracao": (
+                    "Em setembro de 1977, aproveitando um alinhamento planetário que só acontece a cada 176 anos, "
+                    "a NASA lançou a Voyager 1. O objetivo inicial era visitar Júpiter e Saturno em cinco anos. "
+                    "Quase cinquenta anos depois, ela ainda está respondendo lá fora."
+                ),
+            },
+            {
+                "titulo": "O Encontro com Júpiter e Saturno",
+                "query_nasa": "Voyager Jupiter Saturn rings NASA",
+                "hud_metrica": "JÚPITER 1979 · SATURNO 1980",
+                "narracao": (
+                    "Ao passar por Júpiter, ela revelou vulcões ativos na lua Io e tempestades maiores que a Terra. "
+                    "Em Saturno, mostrou os anéis em detalhes jamais vistos e mergulhou na atmosfera densa de Titã."
+                ),
+            },
+            {
+                "titulo": "O Pálido Ponto Azul",
+                "query_nasa": "Pale Blue Dot Voyager 1",
+                "hud_metrica": "14 DE FEVEREIRO DE 1990 · 6 BI KM",
+                "narracao": (
+                    "Antes de desligar sua câmera para economizar energia, Carl Sagan convenceu a NASA a virar "
+                    "a Voyager para trás. A Terra apareceu como um ponto menor que um pixel suspenso num raio de sol."
+                ),
+            },
+            {
+                "titulo": "Cruzando a Heliopausa",
+                "query_nasa": "heliosphere interstellar space Voyager",
+                "hud_metrica": "2012 · ESPAÇO INTERESTELAR",
+                "narracao": (
+                    "Em 2012, a Voyager 1 cruzou a fronteira onde o vento solar perde força e se tornou o primeiro "
+                    "objeto feito por mãos humanas a entrar no espaço interestelar."
+                ),
+            },
+            {
+                "titulo": "O Silêncio Eterno",
+                "query_nasa": "Voyager Golden Record space",
+                "hud_metrica": "22 HORAS DE SINAL · DISCO DE OURO",
+                "narracao": (
+                    "Hoje cada comando de rádio leva mais de 22 horas para alcançá-la. Quando sua bateria nuclear "
+                    "se apagar, ela continuará vagando pela galáxia carregando o Disco de Ouro como o último rastro da humanidade."
+                ),
+            },
+        ],
+    }
+]
+
+
+def _formatar_timestamp(segundos: float) -> str:
+    total = max(0, int(segundos))
+    mins, secs = divmod(total, 60)
+    return f"{mins:02d}:{secs:02d}"
+
+
+def montar_capitulos_descricao(capitulos: list[dict[str, Any]], duracao_por_cap_seg: float) -> str:
+    linhas = ["Capítulos:"]
+    cursor = 0.0
+    for cap in capitulos:
+        ts = _formatar_timestamp(cursor)
+        titulo_cap = str(cap.get("titulo", "Capítulo"))
+        linhas.append(f"{ts} - {titulo_cap}")
+        cursor += float(duracao_por_cap_seg)
+    return "\n".join(linhas)
+
+
+def obter_roteiro(
+    modo: str,
+    config: dict[str, Any] | None = None,
+    permitir_api: bool = True,
+) -> dict[str, Any]:
+    """
+    Wrapper compatível com `main.py` do Subsolo Cósmico:
+    - No modo 'short': usa primeiro o catálogo viral (3 cenas NASA, 25-34s) evitando repetições,
+      e depois gera novos Shorts via Gemini/Groq na mesma fórmula.
+    - No modo 'longo': tenta gerar via Gemini/Groq (se `permitir_api=True`) e cai no catálogo longo curado.
+    """
+    titulos_ja_usados: list[str] = []
+    hist_path = Path("data") / "historico.json"
+    if hist_path.exists():
+        try:
+            raw_hist = json.loads(hist_path.read_text(encoding="utf-8"))
+            if isinstance(raw_hist, dict):
+                raw_t = raw_hist.get("titulos_usados") or raw_hist.get("titulos") or []
+                if isinstance(raw_t, list):
+                    titulos_ja_usados = [str(t) for t in raw_t]
+        except Exception:
+            pass
+
+    if modo == "longo":
+        if permitir_api:
+            gerado = _gerar_via_llm(modo="longo", titulos_ja_usados=titulos_ja_usados)
+            if gerado:
+                return gerado
+        return json.loads(json.dumps(random.choice(CATALOGO_PAUTAS_FAMOSAS_LONGO), ensure_ascii=False))
+
+    if not permitir_api:
+        return json.loads(json.dumps(random.choice(CATALOGO_PAUTAS_FAMOSAS_SHORT), ensure_ascii=False))
+
+    return gerar_roteiro_espacial(modo="short", titulos_ja_usados=titulos_ja_usados)
