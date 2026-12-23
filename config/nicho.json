@@ -1,145 +1,49 @@
 {
   "canal": {
     "nome": "Subsolo Cósmico",
-    "handle": "@SubsoloCósmico1",
-    "nicho": "astronomia_real_documentarios_espaciais_e_fenomenos_extremos",
+    "nicho": "astronomia_espaco_curiosidades_virais",
     "categoria_youtube": "28",
     "idioma": "pt-BR",
     "privacidade_padrao": "public"
   },
   "limites": {
     "max_longos_dia": 1,
-    "max_shorts_dia": 2
-  },
-  "captura": {
-    "fontes": [
-      "nasa_library",
-      "esa_webb",
-      "esa_hubble",
-      "eso"
-    ],
-    "nasa_api_base": "https://images-api.nasa.gov",
-    "queries_longo_padrao": [
-      "James Webb nebula",
-      "Sagittarius A black hole",
-      "Milky Way galactic center",
-      "Jupiter atmosphere Juno",
-      "Andromeda galaxy Hubble",
-      "neutron star supernova remnant",
-      "Saturn rings Cassini",
-      "pillars of creation JWST"
-    ],
-    "queries_short_padrao": [
-      "James Webb deep field",
-      "Earth from space orbit",
-      "Moon surface Apollo",
-      "Jupiter Great Red Spot Juno",
-      "nebula Hubble space telescope",
-      "Solar flare SDO NASA"
-    ],
-    "termos_bloqueados_titulo_midia": [
-      "logo",
-      "insignia",
-      "patch",
-      "diagram",
-      "chart",
-      "graph",
-      "infographic",
-      "press conference",
-      "portrait",
-      "award",
-      "meeting",
-      "ceremony",
-      "badge",
-      "seal"
-    ],
-    "largura_min_px": 1080,
-    "timeout_http_seg": 25,
-    "max_tentativas": 3,
-    "historico_midia": "data/historico_midia.json"
-  },
-  "edicao": {
-    "fps": 30,
-    "resolucao_longo": [
-      1920,
-      1080
-    ],
-    "resolucao_short": [
-      1080,
-      1920
-    ],
-    "duracao_alvo_longo_seg": 720,
-    "faixa_longo_seg": [
-      600,
-      900
-    ],
-    "duracao_alvo_short_seg": 28,
-    "faixa_short_seg": [
-      20,
-      35
-    ],
-    "escala_anti_jitter_longo": 7680,
-    "escala_anti_jitter_short": 4320,
-    "zoom_max_ken_burns": 1.12,
-    "filtro_cor": "eq=contrast=1.10:brightness=-0.02:saturation=1.08",
-    "credito_obrigatorio_em_tela": true,
-    "mostrar_hud_capitulo": true,
-    "marca_dagua": "assets/logo.png",
-    "pasta_musicas": "assets/musicas",
-    "volume_musica_com_voz": 0.12,
-    "volume_musica_sem_voz": 0.42
+    "max_shorts_dia": 2,
+    "max_uploads_por_execucao": 1
   },
   "narracao": {
     "ativar_edge_tts": true,
     "voz_edge_tts": "pt-BR-AntonioNeural",
-    "velocidade": "+0%",
-    "tom": "-2Hz",
-    "pasta_roteiros": "content/roteiros"
+    "rate_short": "+6%",
+    "rate_longo": "-8%",
+    "pitch_longo": "-3Hz"
   },
-  "thumbnail": {
-    "resolucao": [
-      1280,
-      720
-    ],
-    "cor_destaque": "#47D7FF",
-    "cor_texto": "#FFFFFF",
-    "cor_fundo_selo": "#0A1420",
-    "selo": "SUBSOLO CÓSMICO",
-    "max_palavras": 3
-  },
-  "roteiro": {
-    "diretrizes": "Produza documentários curtos e fascinantes de astronomia REAL, com rigor científico e linguagem acessível em PT-BR (estilo Astrum / Ciência Todo Dia / SpaceToday). Para vídeos longos: 6 a 8 capítulos somando 10 a 15 minutos (~1.400 a 2.000 palavras). Para Shorts: 20 a 35 segundos (~55 a 90 palavras), gancho direto nos 2 primeiros segundos e encerramento que conecte de volta ao início. Nunca use afirmações falsas ou teorias da conspiração (ex: 'NASA escondeu', 'superfície de Júpiter'). Preserve asteriscos em nomes astronômicos como 'Sagitário A*'.",
-    "palavras_evitar_titulo": [
-      "nasa escondeu",
-      "escondido pela nasa",
-      "superfície de júpiter",
-      "superficie de jupiter",
-      "terra parou de girar",
-      "segredo proibido",
-      "alienígena confirmado",
-      "alienigena confirmado",
-      "fim do mundo amanhã"
-    ]
+  "edicao": {
+    "fps": 30,
+    "duracao_alvo_short_seg": 30,
+    "pasta_musicas": "assets/musicas",
+    "volume_musica_com_voz": 0.13,
+    "mostrar_hook_topo_short_seg": 3.2
   },
   "metadados": {
-    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para documentários baseados em dados reais da NASA, ESA/Webb, ESA/Hubble e ESO.",
-    "aviso_licenca_padrao": "Imagens e vídeos espaciais de domínio público (NASA) ou sob licença CC BY 4.0 (ESA/Webb, ESA/Hubble, ESO) com crédito exibido em tela e listado abaixo.",
-    "hashtags_shorts": [
-      "#Shorts",
-      "#astronomia",
-      "#universo",
-      "#espaco",
-      "#nasa"
-    ],
+    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar os maiores mistérios, escalas e imagens reais do universo.\n\nImagens: NASA / ESA / STScI / Wikimedia Commons.\n#shorts #espaco #astronomia #universo #curiosidades",
     "tags_base": [
-      "subsolo cosmico",
       "astronomia",
+      "espaço",
       "universo",
-      "espaco",
-      "james webb",
       "nasa",
       "buraco negro",
-      "ciencia espacial"
+      "curiosidades do espaço",
+      "james webb",
+      "voyager",
+      "subsolo cósmico"
+    ],
+    "hashtags_shorts": [
+      "#shorts",
+      "#espaco",
+      "#astronomia",
+      "#universo",
+      "#curiosidades"
     ]
   }
 }

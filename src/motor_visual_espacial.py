@@ -296,3 +296,52 @@ def renderizar_clipe_ken_burns(
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     return saida_mp4
+
+
+def criar_overlay_hook_short(
+    texto_hook: str,
+    caminho_saida: str,
+    largura: int = 1080,
+    altura: int = 1920,
+) -> str:
+    """
+    Gera PNG transparente com headline de alto contraste no topo da tela
+    para os primeiros 3 segundos do Short (trava o dedo no feed).
+    """
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGBA", (largura, altura), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    fonte = None
+    for fpath in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ):
+        if Path(fpath).exists():
+            fonte = ImageFont.truetype(fpath, 64)
+            break
+    if fonte is None:
+        fonte = ImageFont.load_default()
+
+    txt = (texto_hook or "SEGREDO DO ESPAÇO").strip().upper()[:28]
+    bbox = draw.textbbox((0, 0), txt, font=fonte)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+
+    pad_x, pad_y = 44, 24
+    cx = largura // 2
+    y_top = 210
+    box = [cx - tw // 2 - pad_x, y_top, cx + tw // 2 + pad_x, y_top + th + pad_y * 2]
+
+    # Fundo escuro translúcido + borda ciano espacial
+    draw.rounded_rectangle(box, radius=22, fill=(7, 14, 28, 225), outline=(56, 189, 248, 255), width=5)
+    # Texto branco com sombra
+    tx = cx - tw // 2
+    ty = y_top + pad_y - 4
+    draw.text((tx + 3, ty + 3), txt, font=fonte, fill=(0, 0, 0, 220))
+    draw.text((tx, ty), txt, font=fonte, fill=(255, 255, 255, 255))
+
+    Path(caminho_saida).parent.mkdir(parents=True, exist_ok=True)
+    img.save(caminho_saida, "PNG")
+    return caminho_saida
