@@ -1,7 +1,7 @@
 {
   "canal": {
     "nome": "Subsolo Cósmico",
-    "nicho": "astronomia_espaco_curiosidades_virais",
+    "nicho": "astronomia_espaco_documentario_viral",
     "categoria_youtube": "28",
     "idioma": "pt-BR",
     "privacidade_padrao": "public"
@@ -11,32 +11,65 @@
     "max_shorts_dia": 2,
     "max_uploads_por_execucao": 1
   },
+  "captura": {
+    "idioma_busca": "en",
+    "timeout_seg": 25,
+    "largura_minima": 900
+  },
   "narracao": {
     "ativar_edge_tts": true,
     "voz_edge_tts": "pt-BR-AntonioNeural",
-    "rate_short": "+6%",
-    "rate_longo": "-8%",
-    "pitch_longo": "-3Hz"
+    "rate_short": "+10%",
+    "pitch_short": "+0Hz",
+    "rate_longo": "-4%",
+    "pitch_longo": "-2Hz"
+  },
+  "legendas": {
+    "ativar": true,
+    "destaque_palavra_ativa": true,
+    "cor_destaque": "#FFD400",
+    "cor_base": "#FFFFFF",
+    "palavras_por_linha_short": 4,
+    "palavras_por_linha_longo": 7
   },
   "edicao": {
     "fps": 30,
-    "duracao_alvo_short_seg": 30,
+    "resolucao_longo": [
+      1920,
+      1080
+    ],
+    "resolucao_short": [
+      1080,
+      1920
+    ],
+    "duracao_alvo_longo_seg": 420,
+    "duracao_alvo_short_seg": 44,
+    "zoom_max_ken_burns": 1.14,
+    "escala_anti_jitter_longo": 5760,
+    "escala_anti_jitter_short": 3240,
+    "filtro_cor": "eq=contrast=1.12:brightness=-0.01:saturation=1.14",
     "pasta_musicas": "assets/musicas",
     "volume_musica_com_voz": 0.13,
-    "mostrar_hook_topo_short_seg": 3.2
+    "volume_musica_sem_voz": 0.4,
+    "mostrar_hook_topo_short_seg": 3.4
+  },
+  "thumbnail": {
+    "selo_padrao": "DESCOBERTA NASA",
+    "cor_destaque": "#FFD400",
+    "cor_alerta": "#FF3B30"
   },
   "metadados": {
-    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para explorar os maiores mistérios, escalas e imagens reais do universo.\n\nImagens: NASA / ESA / STScI / Wikimedia Commons.\n#shorts #espaco #astronomia #universo #curiosidades",
+    "descricao_rodape": "Inscreva-se no Subsolo Cósmico para documentários e descobertas reais sobre buracos negros, exoplanetas, telescópio James Webb e os limites do universo.\n\nImagens e dados: NASA / ESA / STScI / ESO / Wikimedia Commons.",
     "tags_base": [
       "astronomia",
       "espaço",
       "universo",
-      "nasa",
       "buraco negro",
-      "curiosidades do espaço",
       "james webb",
-      "voyager",
-      "subsolo cósmico"
+      "nasa",
+      "curiosidades do espaço",
+      "documentario espaco",
+      "subsolo cosmico"
     ],
     "hashtags_shorts": [
       "#shorts",

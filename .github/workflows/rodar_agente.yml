@@ -1,12 +1,14 @@
-name: Agente Canal Dark YouTube
+name: Agente Subsolo Cósmico v5
 
 on:
+  schedule:
+    - cron: '0 14,19,23 * * *'
   workflow_dispatch:
     inputs:
       modo:
-        description: "Tipo de vídeo para gerar agora (auto, longo, short)"
+        description: 'Modo de execução (auto, longo, short)'
         required: false
-        default: "auto"
+        default: 'auto'
 
 permissions:
   contents: write
@@ -14,46 +16,46 @@ permissions:
 jobs:
   executar-agente:
     runs-on: ubuntu-latest
-
-    env:
-      TZ: America/Sao_Paulo
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      YT_PRIVACY_STATUS: "public"
-
+    concurrency:
+      group: subsolo-cosmico-execucao
+      cancel-in-progress: false
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
-      - name: Instalar dependências
+      - name: Instalar FFmpeg e fontes
         run: |
-          sudo apt-get update
+          sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
 
-      - name: Executar agente
+      - name: Instalar dependências Python
+        run: pip install -r requirements.txt
+
+      - name: Executar agente v5
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          YOUTUBE_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_TOKEN_PICKLE_B64 }}
         run: |
           MODO="${{ github.event.inputs.modo || 'auto' }}"
           python main.py --modo "$MODO"
 
-      - name: Salvar historico.json atualizado
+      - name: Salvar histórico sem conflito de rebase
+        if: always()
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/historico.json
-          if ! git diff --staged --quiet; then
-            git commit -m "Atualiza historico.json [skip ci]"
-            git pull --rebase origin main || true
-            git push
+          git add data/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza historico Subsolo Cosmico [skip ci]"
+            git pull --no-rebase -X ours origin main || true
+            git push origin HEAD:main
           fi

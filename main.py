@@ -1,7 +1,19 @@
+"""
+Motor v5 Espacial ("Abismo Cinematográfico & Retenção Viral") — Subsolo Cósmico.
+
+Novidades v5:
+- Legendas karaokê palavra-por-palavra (destaque amarelo ouro #FFD400) queimadas
+  em Shorts E Vídeos Longos via edge-tts WordBoundary + FFmpeg ASS.
+- Overlay de gancho de alto contraste nos 3,4s iniciais dos Shorts.
+- Múltiplas cenas reais NASA por capítulo nos Vídeos Longos (12+ cenas dinâmicas)
+  + Card Cinematográfico de Escala/Estatística no meio do documentário.
+- Thumbnail 1280x720 de Alto CTR (Astrum/Desvende style) com selo + badge numérico.
+- Proteção anti-corte: vídeo sempre >= duração real da narração (+0,35s).
+"""
+
 from __future__ import annotations
 
 import argparse
-import asyncio
 import importlib
 import json
 import random
@@ -17,7 +29,14 @@ from src.capturador_nasa import (
     formatar_bloco_creditos,
 )
 from src.gerador_roteiro_espacial import montar_capitulos_descricao, obter_roteiro
+from src.legendador_cosmico import (
+    gerar_arquivo_ass_karaoke,
+    gerar_palavras_estimadas,
+    sintetizar_narracao_com_palavras,
+)
 from src.motor_visual_espacial import (
+    criar_overlay_hook_short,
+    gerar_card_estatistica_espacial,
     gerar_overlay_credito_cc_by,
     gerar_overlay_hud_capitulo,
     gerar_thumbnail_espacial,
@@ -36,7 +55,7 @@ def carregar_config(caminho: Path = Path("config/nicho.json")) -> dict[str, Any]
     return _as_dict(dados)
 
 
-def _obter_duracao_audio(caminho_audio: Path) -> float:
+def _obter_duracao_midia(caminho: Path) -> float:
     cmd = [
         "ffprobe",
         "-v",
@@ -45,41 +64,10 @@ def _obter_duracao_audio(caminho_audio: Path) -> float:
         "format=duration",
         "-of",
         "default=noprint_wrappers=1:nokey=1",
-        str(caminho_audio),
+        str(caminho),
     ]
     res = subprocess.run(cmd, check=True, capture_output=True, text=True)
-    return max(float(res.stdout.strip()), 1.0)
-
-
-def _sintetizar_narracao_edge_tts(
-    texto: str,
-    saida_mp3: Path,
-    voz: str = "pt-BR-AntonioNeural",
-    velocidade: str = "+0%",
-    tom: str = "-2Hz",
-) -> float | None:
-    """Gera narração em PT-BR com edge-tts e retorna a duração real em segundos."""
-    texto_limpo = " ".join(texto.strip().split())
-    if not texto_limpo:
-        return None
-    saida_mp3.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        edge_tts = importlib.import_module("edge_tts")
-    except ImportError:
-        print("    [AVISO] edge-tts não instalado; seguindo sem narração.")
-        return None
-
-    async def _gerar() -> None:
-        com = edge_tts.Communicate(texto_limpo, voice=voz, rate=velocidade, pitch=tom)
-        await com.save(str(saida_mp3))
-
-    try:
-        asyncio.run(_gerar())
-        if saida_mp3.exists() and saida_mp3.stat().st_size > 1_000:
-            return _obter_duracao_audio(saida_mp3)
-    except Exception as exc:
-        print(f"    [AVISO] Falha ao gerar áudio edge-tts: {exc}")
-    return None
+    return max(float(res.stdout.strip()), 0.5)
 
 
 def _concatenar_arquivos(arquivos: list[Path], saida: Path, copiar_codec: bool = True) -> Path:
@@ -103,108 +91,86 @@ def _escolher_musica_fundo(pasta_musicas: Path) -> Path | None:
     if not pasta_musicas.exists() or not pasta_musicas.is_dir():
         return None
     candidatas = [
-        p for p in pasta_musicas.iterdir()
+        p
+        for p in pasta_musicas.iterdir()
         if p.is_file() and p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}
     ]
-    if not candidatas:
-        return None
-    return random.choice(candidatas)
+    return random.choice(candidatas) if candidatas else None
 
 
-def _mixar_audio_no_video(
+def _finalizar_video_com_audio_e_legenda(
     video_mudo: Path,
     video_saida: Path,
     narracao_mp3: Path | None,
     musica_fundo: Path | None,
-    volume_musica: float = 0.12,
+    arquivo_ass: Path | None,
+    volume_musica: float = 0.13,
 ) -> Path:
-    """Combina vídeo + narração + música royalty-free opcional."""
-    if not narracao_mp3 and not musica_fundo:
-        video_saida.write_bytes(video_mudo.read_bytes())
-        return video_saida
-
+    """
+    Combina vídeo + narração + música royalty-free + queima legendas karaokê ASS.
+    Aplica proteção anti-corte garantindo que o vídeo nunca encerre antes da voz.
+    """
     video_saida.parent.mkdir(parents=True, exist_ok=True)
-    if narracao_mp3 and musica_fundo:
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(video_mudo),
-            "-i",
-            str(narracao_mp3),
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(musica_fundo),
-            "-filter_complex",
-            f"[1:a]volume=1.0[voz];[2:a]volume={volume_musica:.2f}[bgm];[voz][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
-            "-map",
-            "0:v:0",
-            "-map",
-            "[aout]",
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-shortest",
-            "-movflags",
-            "+faststart",
-            str(video_saida),
-        ]
-    elif narracao_mp3:
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(video_mudo),
-            "-i",
-            str(narracao_mp3),
-            "-map",
-            "0:v:0",
-            "-map",
-            "1:a:0",
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-shortest",
-            "-movflags",
-            "+faststart",
-            str(video_saida),
-        ]
-    else:
-        assert musica_fundo is not None
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(video_mudo),
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(musica_fundo),
-            "-filter_complex",
-            f"[1:a]volume={volume_musica:.2f}[aout]",
-            "-map",
-            "0:v:0",
-            "-map",
-            "[aout]",
-            "-c:v",
-            "copy",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-shortest",
-            "-movflags",
-            "+faststart",
-            str(video_saida),
-        ]
 
+    dur_vid = _obter_duracao_midia(video_mudo)
+    dur_voz = _obter_duracao_midia(narracao_mp3) if (narracao_mp3 and narracao_mp3.exists()) else 0.0
+    extra_pad = max(0.0, (dur_voz + 0.35) - dur_vid)
+
+    filtros_v: list[str] = []
+    if extra_pad > 0.05:
+        filtros_v.append(f"tpad=stop_mode=clone:stop_duration={extra_pad:.2f}")
+    if arquivo_ass and arquivo_ass.exists():
+        caminho_esc = (
+            str(arquivo_ass.resolve())
+            .replace("\\", "/")
+            .replace(":", "\\:")
+            .replace("=", "\\=")
+            .replace("'", "\\'")
+        )
+        filtros_v.append(f"ass=filename='{caminho_esc}'")
+
+    precisa_reencode_v = bool(filtros_v)
+    cmd = ["ffmpeg", "-y", "-i", str(video_mudo)]
+    filter_parts: list[str] = []
+
+    if precisa_reencode_v:
+        filter_parts.append(f"[0:v]{','.join(filtros_v)}[vout]")
+        v_map = "[vout]"
+    else:
+        v_map = "0:v:0"
+
+    a_map: str | None = None
+    if narracao_mp3 and narracao_mp3.exists() and musica_fundo and musica_fundo.exists():
+        cmd.extend(["-i", str(narracao_mp3), "-stream_loop", "-1", "-i", str(musica_fundo)])
+        filter_parts.append(
+            f"[1:a]volume=1.0[voz];[2:a]volume={volume_musica:.2f}[bgm];"
+            f"[voz][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]"
+        )
+        a_map = "[aout]"
+    elif narracao_mp3 and narracao_mp3.exists():
+        cmd.extend(["-i", str(narracao_mp3)])
+        a_map = "1:a:0"
+    elif musica_fundo and musica_fundo.exists():
+        cmd.extend(["-stream_loop", "-1", "-i", str(musica_fundo)])
+        filter_parts.append(f"[1:a]volume={volume_musica:.2f}[aout]")
+        a_map = "[aout]"
+
+    if filter_parts:
+        cmd.extend(["-filter_complex", ";".join(filter_parts)])
+
+    cmd.extend(["-map", v_map])
+    if a_map:
+        cmd.extend(["-map", a_map])
+
+    if precisa_reencode_v:
+        cmd.extend(["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"])
+    else:
+        cmd.extend(["-c:v", "copy"])
+
+    if a_map:
+        cmd.extend(["-c:a", "aac", "-b:a", "192k", "-shortest"])
+
+    cmd.extend(["-movflags", "+faststart", str(video_saida)])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     return video_saida
 
@@ -218,7 +184,6 @@ def _publicar_no_youtube(
     eh_short: bool,
     cfg: dict[str, Any],
 ) -> str | None:
-    """Chama src.youtube_uploader.fazer_upload_youtube usando a assinatura padrão do repositório."""
     try:
         mod = importlib.import_module("src.youtube_uploader")
         uploader = getattr(mod, "fazer_upload_youtube", None)
@@ -252,6 +217,7 @@ def executar_pipeline(
     cfg_ed = _as_dict(cfg.get("edicao"))
     cfg_th = _as_dict(cfg.get("thumbnail"))
     cfg_nar = _as_dict(cfg.get("narracao"))
+    cfg_leg = _as_dict(cfg.get("legendas"))
     cfg_meta = _as_dict(cfg.get("metadados"))
 
     eh_longo = modo == "longo"
@@ -260,21 +226,29 @@ def executar_pipeline(
     res = raw_res if isinstance(raw_res, list) and len(raw_res) == 2 else res_padrao
     largura, altura = int(res[0]), int(res[1])
     fps = int(cfg_ed.get("fps", 30))
-    zoom_max = float(cfg_ed.get("zoom_max_ken_burns", 1.12))
+    zoom_max = float(cfg_ed.get("zoom_max_ken_burns", 1.14))
     escala_aj = int(
         cfg_ed.get(
             "escala_anti_jitter_longo" if eh_longo else "escala_anti_jitter_short",
-            7680 if eh_longo else 4320,
+            5760 if eh_longo else 3240,
         )
     )
-    filtro_cor = str(cfg_ed.get("filtro_cor", "eq=contrast=1.10:brightness=-0.02:saturation=1.08"))
+    filtro_cor = str(cfg_ed.get("filtro_cor", "eq=contrast=1.12:brightness=-0.01:saturation=1.14"))
+
     ativar_tts = bool(cfg_nar.get("ativar_edge_tts", True)) and not teste_offline
     voz_tts = str(cfg_nar.get("voz_edge_tts", "pt-BR-AntonioNeural"))
-    vel_tts = str(cfg_nar.get("velocidade", "+0%"))
-    tom_tts = str(cfg_nar.get("tom", "-2Hz"))
+    vel_tts = str(cfg_nar.get("rate_longo" if eh_longo else "rate_short", "-4%" if eh_longo else "+10%"))
+    tom_tts = str(cfg_nar.get("pitch_longo" if eh_longo else "pitch_short", "-2Hz" if eh_longo else "+0Hz"))
+
+    ativar_leg = bool(cfg_leg.get("ativar", True))
+    cor_leg = str(cfg_leg.get("cor_destaque", "#FFD400"))
+    cor_base_leg = str(cfg_leg.get("cor_base", "#FFFFFF"))
+    pal_por_linha = int(cfg_leg.get("palavras_por_linha_longo" if eh_longo else "palavras_por_linha_short", 7 if eh_longo else 4))
+
     pasta_musicas = Path(str(cfg_ed.get("pasta_musicas", "assets/musicas")))
-    vol_musica_voz = float(cfg_ed.get("volume_musica_com_voz", 0.12))
-    vol_musica_sem_voz = float(cfg_ed.get("volume_musica_sem_voz", 0.42))
+    vol_musica_voz = float(cfg_ed.get("volume_musica_com_voz", 0.13))
+    vol_musica_sem_voz = float(cfg_ed.get("volume_musica_sem_voz", 0.40))
+    hook_seg = float(cfg_ed.get("mostrar_hook_topo_short_seg", 3.4))
 
     roteiro = obter_roteiro(modo, cfg, permitir_api=not teste_offline)
     raw_caps = roteiro.get("capitulos")
@@ -291,83 +265,147 @@ def executar_pipeline(
     midias_usadas: list[MidiaEspacial] = []
     clipes_mp4: list[Path] = []
     audios_mp3: list[Path] = []
-    duracoes_reais: list[float] = []
+    duracoes_capitulos: list[float] = []
+    todas_palavras: list[dict[str, Any]] = []
 
-    duracao_padrao_cap = 3.0 if teste_offline else (
-        max(45.0, float(cfg_ed.get("duracao_alvo_longo_seg", 720)) / max(len(capitulos), 1))
+    overlay_hook_short: Path | None = None
+    if not eh_longo:
+        hook_txt = str(roteiro.get("hook_topo", roteiro.get("thumbnail_texto", "SEGREDO DO ESPAÇO")))
+        overlay_hook_short = criar_overlay_hook_short(
+            hook_txt,
+            pasta_tmp / "hook_topo_short.png",
+            largura=largura,
+            altura=altura,
+        )
+
+    tempo_global = 0.0
+    cena_contador = 0
+    duracao_padrao_cap = 2.6 if teste_offline else (
+        max(45.0, float(cfg_ed.get("duracao_alvo_longo_seg", 420)) / max(len(capitulos), 1))
         if eh_longo
-        else float(cfg_ed.get("duracao_alvo_short_seg", 28))
+        else max(7.0, float(cfg_ed.get("duracao_alvo_short_seg", 44)) / max(len(capitulos), 1))
     )
 
     for idx, cap in enumerate(capitulos):
-        # 1) Áudio primeiro para que a imagem fique 100% sincronizada com a fala
+        texto_cap = str(cap.get("narracao", "")).strip()
         duracao_cap = duracao_padrao_cap
-        if ativar_tts:
-            audio_cap = pasta_audios / f"cap_{idx+1:02d}.mp3"
-            dur_tts = _sintetizar_narracao_edge_tts(
-                str(cap.get("narracao", "")),
+        palavras_cap: list[dict[str, Any]] = []
+
+        if ativar_tts and texto_cap:
+            audio_cap = pasta_audios / f"cap_{idx + 1:02d}.mp3"
+            dur_tts, palavras_cap = sintetizar_narracao_com_palavras(
+                texto_cap,
                 audio_cap,
                 voz=voz_tts,
                 velocidade=vel_tts,
                 tom=tom_tts,
+                offset_global_seg=tempo_global,
             )
             if dur_tts is not None:
                 audios_mp3.append(audio_cap)
-                duracao_cap = dur_tts + 0.35
-        duracoes_reais.append(duracao_cap)
-
-        # 2) Mídia espacial real da NASA Image Library com query específica do capítulo
-        if teste_offline:
-            midia = criar_imagem_espacial_teste_offline(
-                pasta_midia / f"cap_{idx+1}.jpg",
-                largura=largura,
-                altura=altura,
-                semente=100 + idx,
-                titulo=str(cap.get("titulo", f"Cena {idx+1}")),
-            )
+                duracao_cap = dur_tts + 0.25
         else:
-            query = str(cap.get("query_nasa", "Pale Blue Dot Voyager 1"))
-            midia = buscar_midia_nasa(query, pasta_midia, cfg_cap)
-            if midia is None:
-                midia = criar_imagem_espacial_teste_offline(
-                    pasta_midia / f"fallback_{idx+1}.jpg",
-                    largura=largura,
-                    altura=altura,
-                    semente=200 + idx,
-                    titulo=str(cap.get("titulo", f"Cena {idx+1}")),
-                )
-        midias_usadas.append(midia)
+            palavras_cap = gerar_palavras_estimadas(texto_cap, duracao_cap, offset_inicial=tempo_global)
 
-        ov_credito = gerar_overlay_credito_cc_by(
-            pasta_tmp / f"cred_{idx+1}.png",
-            largura,
-            altura,
-            midia.credito_texto,
-        )
+        todas_palavras.extend(palavras_cap)
+        duracoes_capitulos.append(duracao_cap)
+        tempo_global += duracao_cap
+
+        # Suporte a múltiplas queries NASA por capítulo (ex.: 2 cenas em Vídeos Longos)
+        raw_queries = cap.get("queries_nasa")
+        if isinstance(raw_queries, list) and raw_queries:
+            queries_cap = [str(q) for q in raw_queries if str(q).strip()]
+        else:
+            q_unica = str(cap.get("query_nasa", "deep space nebula Hubble NASA")).strip()
+            queries_cap = [q_unica]
+
+        # No capítulo 2 de um vídeo longo, insere opcionalmente o Card de Escala Cinematográfico
+        card_est = _as_dict(roteiro.get("card_estatistica"))
+        inserir_card = eh_longo and idx == 1 and bool(card_est.get("numero"))
+        total_subcenas = len(queries_cap) + (1 if inserir_card else 0)
+        dur_subcena = duracao_cap / max(total_subcenas, 1)
+
         ov_hud = gerar_overlay_hud_capitulo(
-            pasta_tmp / f"hud_{idx+1}.png",
+            pasta_tmp / f"hud_{idx + 1}.png",
             largura,
             altura,
-            capitulo_label=f"CAP. {idx+1:02d} · {cap.get('titulo', '')}" if eh_longo else str(cap.get("titulo", "DESTAQUE")),
+            capitulo_label=f"CAP. {idx + 1:02d} · {cap.get('titulo', '')}" if eh_longo else str(cap.get("titulo", "DESTAQUE")),
             metrica_label=str(cap.get("hud_metrica", "")),
         )
-        mov = MODOS_MOVIMENTO[idx % len(MODOS_MOVIMENTO)]
-        clipe_out = pasta_clipes / f"clipe_{idx+1:02d}.mp4"
-        renderizar_clipe_ken_burns(
-            imagem_entrada=Path(midia.caminho_local),
-            saida_mp4=clipe_out,
-            duracao_seg=duracao_cap,
-            largura=largura,
-            altura=altura,
-            fps=fps,
-            zoom_max=zoom_max,
-            escala_anti_jitter=escala_aj if not teste_offline else max(largura * 2, 2160),
-            modo_movimento=mov,  # type: ignore[arg-type]
-            filtro_cor=filtro_cor,
-            overlay_credito_png=ov_credito,
-            overlay_hud_png=ov_hud,
-        )
-        clipes_mp4.append(clipe_out)
+
+        for sub_i, query in enumerate(queries_cap):
+            cena_contador += 1
+            if teste_offline:
+                midia = criar_imagem_espacial_teste_offline(
+                    pasta_midia / f"cena_{cena_contador:02d}.jpg",
+                    largura=largura,
+                    altura=altura,
+                    semente=100 + cena_contador,
+                    titulo=str(cap.get("titulo", f"Cena {cena_contador}")),
+                )
+            else:
+                midia = buscar_midia_nasa(query, pasta_midia, cfg_cap)
+                if midia is None:
+                    midia = criar_imagem_espacial_teste_offline(
+                        pasta_midia / f"fallback_{cena_contador:02d}.jpg",
+                        largura=largura,
+                        altura=altura,
+                        semente=200 + cena_contador,
+                        titulo=str(cap.get("titulo", f"Cena {cena_contador}")),
+                    )
+            midias_usadas.append(midia)
+
+            ov_credito = gerar_overlay_credito_cc_by(
+                pasta_tmp / f"cred_{cena_contador:02d}.png",
+                largura,
+                altura,
+                midia.credito_texto,
+            )
+            mov = MODOS_MOVIMENTO[(cena_contador - 1) % len(MODOS_MOVIMENTO)]
+            clipe_out = pasta_clipes / f"clipe_{cena_contador:02d}.mp4"
+            usar_hook = (not eh_longo) and (cena_contador == 1) and (overlay_hook_short is not None)
+            renderizar_clipe_ken_burns(
+                imagem_entrada=Path(midia.caminho_local),
+                saida_mp4=clipe_out,
+                duracao_seg=dur_subcena,
+                largura=largura,
+                altura=altura,
+                fps=fps,
+                zoom_max=zoom_max,
+                escala_anti_jitter=escala_aj if not teste_offline else max(largura * 2, 2160),
+                modo_movimento=mov,  # type: ignore[arg-type]
+                filtro_cor=filtro_cor,
+                overlay_credito_png=ov_credito,
+                overlay_hud_png=ov_hud,
+                overlay_hook_png=overlay_hook_short if usar_hook else None,
+                hook_duracao_seg=hook_seg,
+            )
+            clipes_mp4.append(clipe_out)
+
+            if inserir_card and sub_i == 0:
+                cena_contador += 1
+                card_jpg = gerar_card_estatistica_espacial(
+                    pasta_midia / f"card_escala_{cena_contador:02d}.jpg",
+                    numero_destaque=str(card_est.get("numero", "")),
+                    rotulo=str(card_est.get("rotulo", "")),
+                    comparacao=str(card_est.get("comparacao", "")),
+                    largura=largura,
+                    altura=altura,
+                )
+                clipe_card = pasta_clipes / f"clipe_{cena_contador:02d}.mp4"
+                renderizar_clipe_ken_burns(
+                    imagem_entrada=card_jpg,
+                    saida_mp4=clipe_card,
+                    duracao_seg=dur_subcena,
+                    largura=largura,
+                    altura=altura,
+                    fps=fps,
+                    zoom_max=1.06,
+                    escala_anti_jitter=max(largura * 2, 2160),
+                    modo_movimento="zoom_in",
+                    filtro_cor="eq=contrast=1.04:saturation=1.05",
+                )
+                clipes_mp4.append(clipe_card)
 
     video_mudo = pasta_tmp / f"subsolo_cosmico_{modo}_mudo.mp4"
     _concatenar_arquivos(clipes_mp4, video_mudo, copiar_codec=True)
@@ -377,13 +415,26 @@ def executar_pipeline(
         narracao_final = pasta_tmp / f"subsolo_cosmico_{modo}_voz.mp3"
         _concatenar_arquivos(audios_mp3, narracao_final, copiar_codec=True)
 
+    arquivo_ass: Path | None = None
+    if ativar_leg and todas_palavras:
+        arquivo_ass = gerar_arquivo_ass_karaoke(
+            palavras=todas_palavras,
+            destino_ass=pasta_tmp / f"legendas_{modo}.ass",
+            largura=largura,
+            altura=altura,
+            cor_destaque_hex=cor_leg,
+            cor_base_hex=cor_base_leg,
+            palavras_por_bloco=pal_por_linha,
+        )
+
     musica_fundo = None if teste_offline else _escolher_musica_fundo(pasta_musicas)
     video_final = pasta_saida / f"subsolo_cosmico_{modo}.mp4"
-    _mixar_audio_no_video(
+    _finalizar_video_com_audio_e_legenda(
         video_mudo=video_mudo,
         video_saida=video_final,
         narracao_mp3=narracao_final,
         musica_fundo=musica_fundo,
+        arquivo_ass=arquivo_ass,
         volume_musica=vol_musica_voz if narracao_final else vol_musica_sem_voz,
     )
 
@@ -391,10 +442,11 @@ def executar_pipeline(
     gerar_thumbnail_espacial(
         imagem_base=Path(midias_usadas[0].caminho_local),
         destino_jpg=thumb_final,
-        texto_curto=str(roteiro.get("thumbnail_texto", "UNIVERSO REAL")),
-        selo=str(cfg_th.get("selo", "SUBSOLO CÓSMICO")),
-        cor_destaque_hex=str(cfg_th.get("cor_destaque", "#47D7FF")),
+        texto_curto=str(roteiro.get("thumbnail_texto", "O LIMITE DO UNIVERSO")),
+        selo=str(roteiro.get("selo_thumb", cfg_th.get("selo_padrao", "DESCOBERTA NASA"))),
+        cor_destaque_hex=str(cfg_th.get("cor_destaque", "#FFD400")),
         credito_rodape=midias_usadas[0].credito_texto,
+        badge_escala=str(roteiro.get("badge_escala", "")),
     )
 
     titulo = str(roteiro.get("titulo", "Subsolo Cósmico"))
@@ -404,11 +456,13 @@ def executar_pipeline(
         str(cfg_meta.get("descricao_rodape", "")),
     ]
     if eh_longo:
-        dur_media = sum(duracoes_reais) / max(len(duracoes_reais), 1)
-        descricao_partes.extend(["", montar_capitulos_descricao(capitulos, dur_media)])
+        dur_media = sum(duracoes_capitulos) / max(len(duracoes_capitulos), 1)
+        descricao_partes.extend(
+            ["", montar_capitulos_descricao(capitulos, dur_media, duracoes_reais=duracoes_capitulos)]
+        )
     if not eh_longo:
         raw_hash = cfg_meta.get("hashtags_shorts")
-        hashtags = [str(h) for h in raw_hash] if isinstance(raw_hash, list) else ["#Shorts", "#astronomia"]
+        hashtags = [str(h) for h in raw_hash] if isinstance(raw_hash, list) else ["#shorts", "#espaco", "#astronomia"]
         descricao_partes.extend(["", " ".join(hashtags)])
     descricao_partes.extend(["", formatar_bloco_creditos(midias_usadas)])
     descricao = "\n".join(descricao_partes)
@@ -429,14 +483,18 @@ def executar_pipeline(
         )
 
     metadados: dict[str, Any] = {
+        "versao": "v5_abismo",
         "modo": modo,
         "titulo": titulo,
         "thumbnail_texto": roteiro.get("thumbnail_texto"),
+        "selo_thumb": roteiro.get("selo_thumb"),
         "video_final": str(video_final),
         "thumbnail_final": str(thumb_final),
-        "descricao": descricao,
         "qtd_capitulos": len(capitulos),
-        "duracao_aprox_seg": round(sum(duracoes_reais), 2),
+        "qtd_cenas_visuais": len(clipes_mp4),
+        "duracao_final_seg": round(_obter_duracao_midia(video_final), 2),
+        "com_legenda_karaoke": arquivo_ass is not None,
+        "com_hook_short": overlay_hook_short is not None,
         "com_narracao_tts": narracao_final is not None,
         "com_musica_fundo": musica_fundo is not None,
         "youtube_id": youtube_id,
@@ -447,7 +505,6 @@ def executar_pipeline(
 
 
 def _resolver_modo_auto(cfg: dict[str, Any]) -> str:
-    """Resolve --modo auto respeitando limites diários sem depender de banco externo."""
     hoje = time.strftime("%Y-%m-%d", time.gmtime())
     hist_path = Path("data/historico_execucao_v3.json")
     hist: dict[str, Any] = {}
@@ -484,9 +541,9 @@ def _resolver_modo_auto(cfg: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Motor v3 Espacial — Subsolo Cósmico")
+    parser = argparse.ArgumentParser(description="Motor v5 Abismo Cinematográfico — Subsolo Cósmico")
     parser.add_argument("--modo", choices=["auto", "longo", "short", "shorts", "teste"], default="auto")
-    parser.add_argument("--saida", default="saida_v3", help="Pasta de saída.")
+    parser.add_argument("--saida", default="saida_v5", help="Pasta de saída.")
     parser.add_argument("--sem-upload", action="store_true", help="Gera o vídeo sem publicar no YouTube.")
     args = parser.parse_args()
 

@@ -1,11 +1,14 @@
 """
-Gerador de Roteiros Espaciais v4 Viral — Subsolo Cósmico.
+Gerador de Roteiros Espaciais v5 ("Abismo Cinematográfico & Retenção Viral") — Subsolo Cósmico.
 
-Foco em quebrar o teto de 10 views nos Shorts (2026) + manter longos cinematográficos:
-- Shorts curtos e densos (25 a 34 segundos, 65-85 palavras) para maximizar retenção e replay.
-- Hook imediato nos primeiros 1,5s (zero intro lenta, zero códigos técnicos no início do título).
-- 3 cenas visuais reais por Short (NASA Images API + fallback Wikimedia) com headline de impacto nos 3s iniciais.
-- Trava anti-repetição de prefixos (nunca mais 3 Shorts seguidos começando com "O que acontece com seu corpo").
+Baseado em auditoria real dos maiores canais de espaço do Brasil (Desvende & Descubra,
+Astrum Brasil, Ciência Todo Dia, Abismo Silencioso, Ao Infinito e Além):
+- SHORTS (38-50s, 5 cenas rápidas): corte visual a cada 7-9s, hook imediato no 1º segundo,
+  overlay de topo, escala chocante e pergunta de fechamento para disparar comentários.
+- LONGOS (6-8 min, 6 capítulos × 2 cenas NASA + card de estatística): estrutura de
+  mini-documentário com capítulos reais, dados de 2026 (James Webb, NASA, Voyager, Phoenix A*)
+  e thumbnails de alto CTR com selo editorial e badge numérico.
+- Quarentena anti-repetição de 8 temas em data/historico_temas_cosmico.json.
 """
 
 from __future__ import annotations
@@ -19,571 +22,991 @@ from typing import Any
 
 import requests
 
-CATALOGO_PAUTAS_FAMOSAS_SHORT: list[dict[str, Any]] = [
+ARQUIVO_HISTORICO_TEMAS = Path("data/historico_temas_cosmico.json")
+
+# ---------------------------------------------------------------------------
+# CATÁLOGO DE SHORTS VIRAIS v5 (5 cenas rápidas por Short = ~40-48 segundos)
+# ---------------------------------------------------------------------------
+CATALOGO_SHORTS_V5: list[dict[str, Any]] = [
     {
-        "titulo": "A Foto a 6 Bilhões de km Que Fez o Mundo Silenciar 🌍 #shorts",
-        "thumbnail_texto": "6 BILHÕES DE KM",
-        "hook_topo": "ESSE PIXEL É A TERRA",
-        "tema": "voyager",
+        "tema": "phoenix_a_maior_buraco_negro",
+        "titulo": "Esse é o MAIOR Buraco Negro Já Encontrado no Universo ⚫😱 #shorts",
+        "thumbnail_texto": "100 BILHÕES DE SÓIS",
+        "selo_thumb": "NOVO RECORDE",
+        "badge_escala": "PHOENIX A* · 590 BI KM",
+        "hook_topo": "TON 618 PERDEU O TRONO",
         "capitulos": [
             {
-                "titulo": "O Pálido Ponto Azul",
-                "query_nasa": "Pale Blue Dot Voyager 1",
-                "hud_metrica": "VOYAGER 1 · 6 BI KM",
+                "titulo": "O novo monstro",
+                "query_nasa": "black hole accretion disk simulation NASA",
+                "hud_metrica": "PHOENIX A* · 100 BI SÓIS",
                 "narracao": (
-                    "Esse pontinho menor que um pixel é a Terra vista de 6 bilhões de quilômetros. "
-                    "Em 1990, a sonda Voyager 1 girou a câmera para trás pela última vez antes de desligar os olhos para sempre."
+                    "Se você achava que o TON 618 era o maior buraco negro do universo, ele acabou de perder o posto."
                 ),
             },
             {
-                "titulo": "Tudo o que existe",
-                "query_nasa": "Earth from space Apollo blue marble",
-                "hud_metrica": "CARL SAGAN · 1990",
+                "titulo": "Escala impossível",
+                "query_nasa": "Phoenix Cluster galaxy Chandra X-ray NASA",
+                "hud_metrica": "5,8 BILHÕES DE ANOS-LUZ",
                 "narracao": (
-                    "Toda guerra, todo império e todas as pessoas que você já amou viveram naquele grão de poeira suspenso num raio de sol."
+                    "No coração do Aglomerado de Phoenix existe um colosso chamado Phoenix A, com cem bilhões de vezes a massa do nosso Sol."
                 ),
             },
             {
-                "titulo": "Sonda no escuro",
-                "query_nasa": "Voyager spacecraft interstellar space",
-                "hud_metrica": "24 BI KM HOJE",
+                "titulo": "Engole o Sistema Solar",
+                "query_nasa": "Solar System planets scale NASA",
+                "hud_metrica": "DIÂMETRO: 590 BILHÕES KM",
                 "narracao": (
-                    "Hoje a Voyager está quatro vezes mais longe, viajando sozinha no escuro eterno. Isso te dá paz ou arrepio? Comenta abaixo."
+                    "O horizonte de eventos dele tem quinhentos e noventa bilhões de quilômetros. "
+                    "Nosso Sistema Solar inteiro, até além de Plutão, caberia lá dentro mais de cem vezes seguidas."
+                ),
+            },
+            {
+                "titulo": "Fábrica de estrelas",
+                "query_nasa": "supermassive black hole jet galaxy Hubble",
+                "hud_metrica": "CRESCE 60 SÓIS POR ANO",
+                "narracao": (
+                    "E o mais assustador: ele ainda está crescendo, devorando o equivalente a sessenta sóis por ano."
+                ),
+            },
+            {
+                "titulo": "Você encarava?",
+                "query_nasa": "deep space galaxies James Webb",
+                "hud_metrica": "SUBSOLO CÓSMICO",
+                "narracao": (
+                    "Se um monstro desses existisse na nossa galáxia, a Via Láctea inteira giraria sob o comando dele. "
+                    "Isso te fascina ou te dá arrepio? Comenta aqui."
                 ),
             },
         ],
     },
     {
-        "titulo": "O Planeta Onde Chove VIDRO a 8.700 km/h 🪐😱 #shorts",
-        "thumbnail_texto": "CHOVE VIDRO!",
-        "hook_topo": "CHOVE VIDRO DE LADO",
-        "tema": "exoplaneta",
+        "tema": "james_webb_tres_buracos_negros_2026",
+        "titulo": "O James Webb Acabou de Flagrar 3 Buracos Negros Prestes a Colidir 🔭 #shorts",
+        "thumbnail_texto": "3 BURACOS NEGROS",
+        "selo_thumb": "JAMES WEBB 2026",
+        "badge_escala": "COLISÃO CÓSMICA REAL",
+        "hook_topo": "FLAGRA DO JAMES WEBB",
         "capitulos": [
             {
-                "titulo": "Parece a Terra",
-                "query_nasa": "HD 189733b blue exoplanet",
-                "hud_metrica": "64 ANOS-LUZ · AZUL MORTAL",
+                "titulo": "O impossível aconteceu",
+                "query_nasa": "James Webb Space Telescope deep field galaxies",
+                "hud_metrica": "JWST · DESCOBERTA 2026",
                 "narracao": (
-                    "De longe esse planeta azul parece a Terra, mas pisar lá significa ser fatiado em menos de um segundo."
+                    "O Telescópio James Webb apontou para o universo primordial e flagrou algo que os astrônomos achavam quase impossível."
                 ),
             },
             {
-                "titulo": "Ventos de 8.700 km/h",
-                "query_nasa": "exoplanet storm atmosphere Hubble",
+                "titulo": "Trio supermassivo",
+                "query_nasa": "merging galaxies black holes Hubble NASA",
+                "hud_metrica": "ATÉ 80 MILHÕES DE SÓIS",
+                "narracao": (
+                    "Uma única galáxia abrigando três buracos negros supermassivos ao mesmo tempo, sendo que o maior tem oitenta milhões de vezes a massa do Sol."
+                ),
+            },
+            {
+                "titulo": "Dança da morte",
+                "query_nasa": "binary black holes gravitational waves NASA",
+                "hud_metrica": "FUSÃO IMINENTE",
+                "narracao": (
+                    "Dois deles estão tão colados que já iniciaram a dança final antes de se fundir, "
+                    "enquanto o terceiro observa pronto para entrar na colisão."
+                ),
+            },
+            {
+                "titulo": "Quebrando a teoria",
+                "query_nasa": "early universe quasars James Webb",
+                "hud_metrica": "UNIVERSO PRIMORDIAL",
+                "narracao": (
+                    "O choque é que o Webb está achando muito mais gigantes jovens do que nossos modelos conseguiam explicar."
+                ),
+            },
+            {
+                "titulo": "O que vem aí?",
+                "query_nasa": "Milky Way Andromeda collision NASA",
+                "hud_metrica": "COMENTA ABAIXO",
+                "narracao": (
+                    "Quando esses monstros colidem, eles fazem o próprio espaço-tempo tremer. "
+                    "Você acha que o James Webb ainda vai encontrar vida fora da Terra? Comenta."
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "buraco_negro_moeda_terra",
+        "titulo": "E Se Um Buraco Negro do Tamanho de Uma Moeda Nascesse na Terra? 🪙⚫ #shorts",
+        "thumbnail_texto": "TAMANHO DE MOEDA",
+        "selo_thumb": "SIMULAÇÃO REAL",
+        "badge_escala": "MASSA DA TERRA EM 1,8 CM",
+        "hook_topo": "1,8 CM QUE ENGOLIRIA TUDO",
+        "capitulos": [
+            {
+                "titulo": "A moeda mortal",
+                "query_nasa": "black hole gravity warp light NASA",
+                "hud_metrica": "RAIO DE SCHWARZSCHILD",
+                "narracao": (
+                    "Se você espremesse a Terra inteira até ela caber numa moeda de um real, ela viraria um buraco negro."
+                ),
+            },
+            {
+                "titulo": "O primeiro segundo",
+                "query_nasa": "Earth from space night lights ISS NASA",
+                "hud_metrica": "SEGUNDO 01 · QUEDA LIVRE",
+                "narracao": (
+                    "Se essa moedinha aparecesse na sua mão, ela não ficaria parada. "
+                    "Pela densidade absurda, atravessaria o chão instantaneamente como ferro quente na manteiga."
+                ),
+            },
+            {
+                "titulo": "Comendo o núcleo",
+                "query_nasa": "Earth core magma tectonic NASA",
+                "hud_metrica": "DEVORANDO O NÚCLEO",
+                "narracao": (
+                    "Ela cairia até o centro da Terra, voltaria para o outro lado e ficaria oscilando, "
+                    "arrancando toneladas de rocha e magma a cada passagem."
+                ),
+            },
+            {
+                "titulo": "O fim dos oceanos",
+                "query_nasa": "asteroid impact Earth atmosphere NASA",
+                "hud_metrica": "CROSTA EM COLAPSO",
+                "narracao": (
+                    "A radiação gerada pela matéria sendo triturada aqueceria o planeta por dentro, "
+                    "provocando megaterremotos e evaporando os oceanos."
+                ),
+            },
+            {
+                "titulo": "O que sobraria?",
+                "query_nasa": "Moon orbiting Earth space NASA",
+                "hud_metrica": "A LUA NEM SENTIRIA",
+                "narracao": (
+                    "No final, sobraria uma bolinha invisível no vazio. E o detalhe mais bizarro: "
+                    "a Lua continuaria orbitando exatamente igual. Qual cenário é pior: isso ou um asteroide?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "venus_destruiu_sondas_127_min",
+        "titulo": "Por Que Nenhuma Sonda Sobrevive Mais de 2 Horas em Vênus 🔥🪐 #shorts",
+        "thumbnail_texto": "127 MINUTOS DE VIDA",
+        "selo_thumb": "PLANETA LETAL",
+        "badge_escala": "465 °C · 92 ATM",
+        "hook_topo": "DERRETE CHUMBO NA HORA",
+        "capitulos": [
+            {
+                "titulo": "O gêmeo infernal",
+                "query_nasa": "Venus planet clouds Mariner Akatsuki NASA",
+                "hud_metrica": "VÊNUS · 465 °C",
+                "narracao": (
+                    "Vênus é quase do mesmo tamanho da Terra, mas pousar lá é assinar uma sentença de morte instantânea."
+                ),
+            },
+            {
+                "titulo": "Pressão de abismo",
+                "query_nasa": "Venus surface radar Magellan NASA",
+                "hud_metrica": "PRESSÃO: 92 VEZES A TERRA",
+                "narracao": (
+                    "A atmosfera é tão densa que a pressão no chão equivale a estar quase um quilômetro abaixo do oceano, "
+                    "esmagando metal como se fosse lata de refrigerante."
+                ),
+            },
+            {
+                "titulo": "Chuva de ácido",
+                "query_nasa": "Venus atmosphere sulfuric acid clouds NASA",
+                "hud_metrica": "ÁCIDO SULFÚRICO",
+                "narracao": (
+                    "Lá em cima chove ácido sulfúrico, mas o calor de quatrocentos e sessenta e cinco graus é tão brutal "
+                    "que a chuva evapora antes mesmo de tocar o solo."
+                ),
+            },
+            {
+                "titulo": "O recorde da Venera 13",
+                "query_nasa": "Venera Venus surface Soviet probe",
+                "hud_metrica": "RECORDE: 127 MINUTOS",
+                "narracao": (
+                    "Em 1982, a sonda blindada Venera 13 conseguiu mandar as únicas fotos coloridas do chão de Vênus. "
+                    "Ela durou exatos cento e vinte e sete minutos antes de derreter."
+                ),
+            },
+            {
+                "titulo": "Vida nas nuvens?",
+                "query_nasa": "Venus clouds ultraviolet NASA",
+                "hud_metrica": "50 KM DE ALTITUDE",
+                "narracao": (
+                    "Hoje cientistas estudam se micróbios poderiam flutuar nas nuvens mais frias de Vênus. "
+                    "Você acha que existe vida lá em cima? Comenta SIM ou NÃO."
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "planetas_bebes_james_webb_2026",
+        "titulo": "James Webb Flagra Planetas-Bebês Disparando Explosões Como Estrelas 🌠 #shorts",
+        "thumbnail_texto": "PLANETAS EXPLOSIVOS",
+        "selo_thumb": "DEZEMBRO 2026",
+        "badge_escala": "DESCOBERTA INÉDITA JWST",
+        "hook_topo": "NUNCA VISTO ANTES",
+        "capitulos": [
+            {
+                "titulo": "Flagra inédito",
+                "query_nasa": "Orion Nebula protoplanetary disk James Webb",
+                "hud_metrica": "JWST · DEZEMBRO 2026",
+                "narracao": (
+                    "Em dezembro de 2026, astrônomos usando o James Webb flagraram planetas recém-nascidos fazendo algo que só estrelas deveriam fazer."
+                ),
+            },
+            {
+                "titulo": "Erupções colossais",
+                "query_nasa": "solar flare coronal mass ejection NASA SDO",
+                "hud_metrica": "ERUPÇÕES ENERGÉTICAS",
+                "narracao": (
+                    "Esses mundos bebês estavam disparando explosões luminosas violentas de energia, "
+                    "muito parecidas com tempestades solares."
+                ),
+            },
+            {
+                "titulo": "Berçário cósmico",
+                "query_nasa": "Carina Nebula star forming region James Webb",
+                "hud_metrica": "PLANETAS EM FORMAÇÃO",
+                "narracao": (
+                    "Nenhuma teoria previa que objetos com massa de planeta pudessem liberar clarões tão poderosos enquanto ainda estão se formando."
+                ),
+            },
+            {
+                "titulo": "Pistas de exoluas",
+                "query_nasa": "exoplanet moon rings artist concept NASA",
+                "hud_metrica": "3 POSSÍVEIS EXOLUAS",
+                "narracao": (
+                    "O mesmo monitoramento já levantou pistas de três possíveis luas fora do Sistema Solar nascendo no meio desse caos."
+                ),
+            },
+            {
+                "titulo": "A Terra já foi assim?",
+                "query_nasa": "early Earth formation volcanic NASA",
+                "hud_metrica": "SUBSOLO CÓSMICO",
+                "narracao": (
+                    "Olhar para esses planetas bebês é como assistir a um filme de quatro bilhões de anos atrás sobre o nosso próprio nascimento. "
+                    "Qual descoberta do Webb mais te impressionou até hoje?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "som_real_buraco_negro_perseu",
+        "titulo": "O Som Real de Um Buraco Negro Que a NASA Conseguiu Gravar 🔊⚫ #shorts",
+        "thumbnail_texto": "O SOM DO ABISMO",
+        "selo_thumb": "ÁUDIO REAL NASA",
+        "badge_escala": "240 MILHÕES ANOS-LUZ",
+        "hook_topo": "O ESPAÇO NÃO É MUDO",
+        "capitulos": [
+            {
+                "titulo": "O mito do silêncio",
+                "query_nasa": "Perseus galaxy cluster black hole sound NASA Chandra",
+                "hud_metrica": "AGLOMERADO DE PERSEU",
+                "narracao": (
+                    "Todo mundo aprende na escola que não existe som no espaço. Mas a NASA provou que isso não é totalmente verdade."
+                ),
+            },
+            {
+                "titulo": "Ondas no gás quente",
+                "query_nasa": "Chandra X-ray galaxy cluster gas ripples",
+                "hud_metrica": "240 MILHÕES ANOS-LUZ",
+                "narracao": (
+                    "No Aglomerado de Perseu, um buraco negro gigante está cercado por tanto gás quente que suas erupções criam ondas de pressão reais."
+                ),
+            },
+            {
+                "titulo": "A nota mais grave",
+                "query_nasa": "black hole M87 Event Horizon Telescope",
+                "hud_metrica": "57 OITAVAS ABAIXO DO DÓ",
+                "narracao": (
+                    "Essas ondas formam uma nota musical cinquenta e sete oitavas abaixo do dó central. "
+                    "Um som tão grave que nenhum ouvido humano jamais conseguiria escutar."
+                ),
+            },
+            {
+                "titulo": "Tradução da NASA",
+                "query_nasa": "deep space nebula dark eerie Hubble",
+                "hud_metrica": "SONIFICAÇÃO NASA",
+                "narracao": (
+                    "Quando os engenheiros aceleraram a frequência milhões de vezes para ficarem audíveis, "
+                    "o resultado pareceu o lamento profundo de um filme de terror cósmico."
+                ),
+            },
+            {
+                "titulo": "O universo canta",
+                "query_nasa": "pulsar neutron star beams NASA",
+                "hud_metrica": "COMENTA ABAIXO",
+                "narracao": (
+                    "O espaço pode ser silencioso perto de nós, mas em escala galáctica ele vibra o tempo todo. "
+                    "Você teria coragem de ouvir esse som no escuro com fone de ouvido?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "voyager_muro_de_fogo_24_bi_km",
+        "titulo": "A Barreira de 30.000 °C Que a Voyager Encontrou na Borda do Sistema Solar 🚀 #shorts",
+        "thumbnail_texto": "MURO DE 30.000 °C",
+        "selo_thumb": "FRONTEIRA REAL",
+        "badge_escala": "VOYAGER · 24 BI KM",
+        "hook_topo": "A BORDA DO SISTEMA SOLAR",
+        "capitulos": [
+            {
+                "titulo": "O muro invisível",
+                "query_nasa": "Voyager heliopause solar system boundary NASA",
+                "hud_metrica": "HELIOPAUSA · 18 BI KM",
+                "narracao": (
+                    "Quando a sonda Voyager 2 atravessou a fronteira final do Sistema Solar, os sensores registraram algo bizarro: uma parede de plasma a trinta mil graus."
+                ),
+            },
+            {
+                "titulo": "Por que não derreteu?",
+                "query_nasa": "Voyager spacecraft deep space artist NASA",
+                "hud_metrica": "PLASMA EXTREMAMENTE RARO",
+                "narracao": (
+                    "Mesmo mais quente que a superfície do Sol, a sonda passou intacta. "
+                    "O segredo é que as partículas ali são tão espalhadas que quase não encostam no metal para transferir calor."
+                ),
+            },
+            {
+                "titulo": "Além do Sol",
+                "query_nasa": "interstellar medium stars Milky Way Hubble",
+                "hud_metrica": "ESPAÇO INTERESTELAR",
+                "narracao": (
+                    "Aquele muro marca o ponto exato onde o vento do nosso Sol perde força e o vento de outras estrelas mortas assume o controle."
+                ),
+            },
+            {
+                "titulo": "Quase sem bateria",
+                "query_nasa": "Voyager Golden Record NASA",
+                "hud_metrica": "49 ANOS VOANDO",
+                "narracao": (
+                    "Lançadas em 1977, as Voyagers já estão a mais de vinte e quatro bilhões de quilômetros "
+                    "e um simples comando da Terra leva quase um dia inteiro para chegar."
+                ),
+            },
+            {
+                "titulo": "O silêncio eterno",
+                "query_nasa": "Pale Blue Dot Voyager 1",
+                "hud_metrica": "SUBSOLO CÓSMICO",
+                "narracao": (
+                    "Em poucos anos a bateria nuclear vai acabar, e elas vão vagar mudas pela galáxia por bilhões de anos. "
+                    "Você acha que alguém vai encontrar o Disco de Ouro um dia?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "planeta_chove_vidro_8700kmh",
+        "titulo": "O Planeta Azul Onde Chove VIDRO Derretido a 8.700 km/h 🪐😱 #shorts",
+        "thumbnail_texto": "CHOVE VIDRO A 8.700 KM/H",
+        "selo_thumb": "EXOPLANETA LETAL",
+        "badge_escala": "7X A VELOCIDADE DO SOM",
+        "hook_topo": "PARECE A TERRA, MAS MATA",
+        "capitulos": [
+            {
+                "titulo": "Ilusão azul",
+                "query_nasa": "HD 189733b blue exoplanet NASA",
+                "hud_metrica": "64 ANOS-LUZ DA TERRA",
+                "narracao": (
+                    "De longe esse planeta azul-cobalto parece um paraíso oceânico igual à Terra. "
+                    "Mas chegar perto significa ser triturado em segundos."
+                ),
+            },
+            {
+                "titulo": "Furacão supersônico",
+                "query_nasa": "hot Jupiter exoplanet storm NASA",
                 "hud_metrica": "VENTOS: 8.700 KM/H",
                 "narracao": (
-                    "Na atmosfera dele, silicato derretido condensa em cacos de vidro e cai de lado em ventos sete vezes mais rápidos que o som."
+                    "Os ventos lá sopram a oito mil e setecentos quilômetros por hora, sete vezes mais rápidos que a velocidade do som."
                 ),
             },
             {
-                "titulo": "Calor extremo",
-                "query_nasa": "hot Jupiter exoplanet star close",
+                "titulo": "Chuva horizontal",
+                "query_nasa": "exoplanet atmosphere Hubble Spitzer NASA",
+                "hud_metrica": "CHUVA DE SILICATO",
+                "narracao": (
+                    "E o pior não é o vento: a atmosfera é cheia de partículas de silicato que condensam em lâminas de vidro derretido voando na horizontal."
+                ),
+            },
+            {
+                "titulo": "Calor de fornalha",
+                "query_nasa": "exoplanet close to star artist concept NASA",
                 "hud_metrica": "TEMPERATURA: 1.000 °C",
                 "narracao": (
-                    "A cor azul não é oceano: é uma tempestade infinita de vidro a mil graus. Você encararia ver isso de uma nave? Comenta SIM ou NÃO."
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "O Sinal de 72 Segundos Que o Espaço Nunca Repetiu 📡 #shorts",
-        "thumbnail_texto": "SINAL WOW!",
-        "hook_topo": "72 SEGUNDOS SEM EXPLICAÇÃO",
-        "tema": "sinal_wow",
-        "capitulos": [
-            {
-                "titulo": "15 de agosto de 1977",
-                "query_nasa": "Deep Space Network radio telescope dish",
-                "hud_metrica": "1977 · 1420 MHz",
-                "narracao": (
-                    "Durante exatos 72 segundos em 1977, um radiotelescópio captou um sinal 30 vezes mais forte que o ruído do espaço."
+                    "Ele orbita tão colado na própria estrela que completa um ano em apenas dois dias terrestres, sob mil graus de calor constante."
                 ),
             },
             {
-                "titulo": "A frequência do hidrogênio",
-                "query_nasa": "Sagittarius constellation Milky Way center",
-                "hud_metrica": "CONSTELAÇÃO DE SAGITÁRIO",
+                "titulo": "Enganado pela cor",
+                "query_nasa": "Earth blue marble space NASA",
+                "hud_metrica": "COMENTA ABAIXO",
                 "narracao": (
-                    "Ele veio na frequência exata que cientistas diziam que uma civilização usaria para chamar atenção. O astrônomo só escreveu 'Wow!' na folha."
-                ),
-            },
-            {
-                "titulo": "Silêncio eterno",
-                "query_nasa": "radio observatory night sky stars",
-                "hud_metrica": "49 ANOS DE SILÊNCIO",
-                "narracao": (
-                    "Apontaram telescópios para o mesmo ponto dezenas de vezes depois, mas o espaço nunca respondeu de novo. Era natural ou artificial? Comenta."
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "E Se o Sol Apagasse AGORA? Os 8 Minutos de Ilusão ☀️😱 #shorts",
-        "thumbnail_texto": "SEM SOL!",
-        "hook_topo": "VOCÊ SÓ SABERIA EM 8 MIN",
-        "tema": "sol",
-        "capitulos": [
-            {
-                "titulo": "8 minutos e 20 segundos",
-                "query_nasa": "Sun solar flare SDO",
-                "hud_metrica": "VELOCIDADE DA LUZ · 8m20s",
-                "narracao": (
-                    "Se o Sol simplesmente desaparecesse agora, você só descobriria oito minutos e vinte segundos depois."
-                ),
-            },
-            {
-                "titulo": "Terra à deriva",
-                "query_nasa": "Earth night city lights space ISS",
-                "hud_metrica": "ÓRBITA PERDIDA · 107.000 KM/H",
-                "narracao": (
-                    "No mesmo instante em que o céu ficasse preto, a gravidade sumiria e a Terra sairia disparada em linha reta pelo espaço."
-                ),
-            },
-            {
-                "titulo": "Congelamento",
-                "query_nasa": "frozen planet ice Europa space",
-                "hud_metrica": "7 DIAS: 0 °C · 1 ANO: -73 °C",
-                "narracao": (
-                    "Em uma semana a média global cairia abaixo de zero, mas oceanos profundos ainda manteriam vida por bilhões de anos. Quanto tempo você acha que a humanidade duraria?"
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "O Lugar Mais Frio do Universo: -272 °C 🥶🌌 #shorts",
-        "thumbnail_texto": "-272 °C!",
-        "hook_topo": "MAIS FRIO QUE O VÁCUO",
-        "tema": "nebulosa",
-        "capitulos": [
-            {
-                "titulo": "Nebulosa do Bumerangue",
-                "query_nasa": "Boomerang Nebula Hubble",
-                "hud_metrica": "NEBULOSA DO BUMERANGUE · -272 °C",
-                "narracao": (
-                    "Existe um lugar no espaço mais frio do que o próprio vazio do universo: a Nebulosa do Bumerangue, a apenas 1 grau do zero absoluto."
-                ),
-            },
-            {
-                "titulo": "Geladeira cósmica",
-                "query_nasa": "planetary nebula gas Hubble",
-                "hud_metrica": "5.000 ANOS-LUZ · CENTAURO",
-                "narracao": (
-                    "Uma estrela morrendo sopra gás a 500 mil quilômetros por hora. Ao se expandir tão rápido, o gás congela tudo ao redor como um spray gigante."
-                ),
-            },
-            {
-                "titulo": "Mais frio que o Big Bang",
-                "query_nasa": "deep space nebula stars JWST",
-                "hud_metrica": "1 KELVIN · RECORDE CÓSMICO",
-                "narracao": (
-                    "É o único lugar natural conhecido mais gelado que o brilho que sobrou do Big Bang. Você já conhecia essa nebulosa? Comenta SIM ou NÃO."
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "O Buraco Negro Que Engole 1 SOL Por Dia 🕳️😱 #shorts",
-        "thumbnail_texto": "1 SOL POR DIA",
-        "hook_topo": "ENGOLE 1 SOL TODO DIA",
-        "tema": "buraco_negro",
-        "capitulos": [
-            {
-                "titulo": "Monstro cósmico",
-                "query_nasa": "black hole accretion disk simulation",
-                "hud_metrica": "QUASAR J0529 · 17 BI DE SÓIS",
-                "narracao": (
-                    "Astrônomos encontraram o buraco negro que cresce mais rápido no universo: ele devora o equivalente a um Sol inteiro todos os dias."
-                ),
-            },
-            {
-                "titulo": "Brilho cegante",
-                "query_nasa": "quasar galaxy core Hubble",
-                "hud_metrica": "500 TRILHÕES DE VEZES O SOL",
-                "narracao": (
-                    "O disco de gás girando ao redor dele tem sete anos-luz de largura e brilha 500 trilhões de vezes mais forte que o nosso Sol."
-                ),
-            },
-            {
-                "titulo": "Distância segura",
-                "query_nasa": "deep field galaxies James Webb",
-                "hud_metrica": "12 BILHÕES DE ANOS-LUZ",
-                "narracao": (
-                    "A sorte é que ele está a 12 bilhões de anos-luz daqui — estamos vendo o monstro como ele era na infância do universo. Assustador ou incrível?"
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "O Asteroide Que Vai Passar Mais Perto Que Satélites em 2029 ☄️ #shorts",
-        "thumbnail_texto": "APOPHIS 2029",
-        "hook_topo": "13 DE ABRIL DE 2029",
-        "tema": "asteroide",
-        "capitulos": [
-            {
-                "titulo": "Sexta-feira 13",
-                "query_nasa": "asteroid near Earth NASA",
-                "hud_metrica": "APOPHIS · 340 METROS",
-                "narracao": (
-                    "Em uma sexta-feira 13 de abril de 2029, um asteroide de 340 metros vai raspar a Terra mais perto do que nossos satélites de TV."
-                ),
-            },
-            {
-                "titulo": "Visível a olho nu",
-                "query_nasa": "Earth orbit satellite view space",
-                "hud_metrica": "DISTÂNCIA: 32.000 KM",
-                "narracao": (
-                    "O Apophis vai passar a apenas 32 mil quilômetros de altitude e poderá ser visto cruzando o céu a olho nu por bilhões de pessoas."
-                ),
-            },
-            {
-                "titulo": "Sem colisão",
-                "query_nasa": "OSIRIS-REx asteroid spacecraft",
-                "hud_metrica": "IMPACTO DESCARTADO POR 100 ANOS",
-                "narracao": (
-                    "A NASA confirmou que ele não vai nos atingir neste século, mas já desviou uma sonda para filmá-lo de perto. Você vai olhar para o céu em 2029?"
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "A Lua Está Fugindo da Terra Todo Ano 🌕😱 #shorts",
-        "thumbnail_texto": "LUA FUGINDO",
-        "hook_topo": "3,8 CM MAIS LONGE POR ANO",
-        "tema": "lua",
-        "capitulos": [
-            {
-                "titulo": "Medido a laser",
-                "query_nasa": "Moon surface Apollo Earthrise",
-                "hud_metrica": "AFASTAMENTO: 3,8 CM / ANO",
-                "narracao": (
-                    "A Lua está se afastando da Terra quase quatro centímetros todos os anos — na mesma velocidade em que suas unhas crescem."
-                ),
-            },
-            {
-                "titulo": "Espelhos da Apollo",
-                "query_nasa": "Apollo 11 lunar retroreflector Moon",
-                "hud_metrica": "ESPELHOS APOLLO · 1969",
-                "narracao": (
-                    "Sabemos isso com precisão milimétrica disparando lasers da Terra contra espelhos deixados lá pelos astronautas da Apollo."
-                ),
-            },
-            {
-                "titulo": "Fim dos eclipses totais",
-                "query_nasa": "total solar eclipse corona NASA",
-                "hud_metrica": "DAQUI A 600 MILHÕES DE ANOS",
-                "narracao": (
-                    "No futuro distante, a Lua ficará pequena demais no céu para cobrir o Sol — e os eclipses solares totais vão deixar de existir. Já viu um eclipse?"
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "Planetas Órfãos: Mundos Vagando Sem Nenhum Sol 🌑 #shorts",
-        "thumbnail_texto": "SEM NENHUM SOL",
-        "hook_topo": "NOITE ETERNA NO ESPAÇO",
-        "tema": "planeta_orfao",
-        "capitulos": [
-            {
-                "titulo": "Expulsos de casa",
-                "query_nasa": "rogue planet dark space",
-                "hud_metrica": "BILHÕES NA VIA LÁCTEA",
-                "narracao": (
-                    "Existem bilhões de planetas vagando sozinhos pela Via Láctea sem nenhuma estrela para iluminar ou aquecer o céu."
-                ),
-            },
-            {
-                "titulo": "Detectados pelo Webb",
-                "query_nasa": "Orion Nebula James Webb",
-                "hud_metrica": "JAMES WEBB · NEBULOSA DE ÓRION",
-                "narracao": (
-                    "O telescópio James Webb descobriu dezenas desses mundos errantes flutuando livres no escuro absoluto, alguns até em pares."
-                ),
-            },
-            {
-                "titulo": "Oceanos escondidos",
-                "query_nasa": "icy moon subsurface ocean space",
-                "hud_metrica": "CALOR INTERNO · VIDA POSSÍVEL?",
-                "narracao": (
-                    "Mesmo sem Sol, o calor interno pode manter oceanos líquidos sob o gelo. Você acha que pode existir vida num mundo sem estrela? Comenta."
-                ),
-            },
-        ],
-    },
-    {
-        "titulo": "O Disco de Ouro Que Vai Sobreviver à Humanidade 📀🌌 #shorts",
-        "thumbnail_texto": "DISCO DE OURO",
-        "hook_topo": "FEITO PARA 1 BILHÃO DE ANOS",
-        "tema": "voyager",
-        "capitulos": [
-            {
-                "titulo": "Mensagem eterna",
-                "query_nasa": "Voyager Golden Record cover NASA",
-                "hud_metrica": "VOYAGER 1 E 2 · 1977",
-                "narracao": (
-                    "Preso na lateral das sondas Voyager existe um disco de ouro projetado para durar um bilhão de anos no espaço interestelar."
-                ),
-            },
-            {
-                "titulo": "Saudações em português",
-                "query_nasa": "Voyager Golden Record diagram",
-                "hud_metrica": "55 IDIOMAS · 115 IMAGENS",
-                "narracao": (
-                    "Ele leva 115 fotos da Terra, som de chuva, batimentos cardíacos, música clássica e saudações em 55 idiomas — inclusive português."
-                ),
-            },
-            {
-                "titulo": "Último rastro",
-                "query_nasa": "Milky Way galaxy stars night",
-                "hud_metrica": "FORA DO SISTEMA SOLAR",
-                "narracao": (
-                    "Mesmo muito depois de o Sol morrer, esse disco continuará flutuando intacto pela galáxia. Que música você colocaria nele?"
+                    "No universo, nem tudo que é azul tem água. Às vezes é só uma tempestade infinita de vidro. "
+                    "Você toparia ver esse planeta de uma nave blindada?"
                 ),
             },
         ],
     },
 ]
 
-PREFIXOS_PROIBIDOS = (
-    "o que acontece com seu corpo",
-    "o que acontece com você na",
-    "hd 189733b:",
-)
+# ---------------------------------------------------------------------------
+# CATÁLOGO DE LONGOS CINEMATOGRÁFICOS v5 (6 capítulos × 2 cenas NASA = 12 cenas + card)
+# Duração real com AntonioNeural (-4%): ~5 a 7 minutos (alto Watch Time!)
+# ---------------------------------------------------------------------------
+CATALOGO_LONGOS_V5: list[dict[str, Any]] = [
+    {
+        "tema": "longo_phoenix_a_monstros_cosmicos",
+        "titulo": "Phoenix A*: O Monstro de 100 Bilhões de Sóis Que Quebrou a Astronomia",
+        "thumbnail_texto": "100 BILHÕES DE SÓIS",
+        "selo_thumb": "ESCALA REAL",
+        "badge_escala": "MAIOR BURACO NEGRO",
+        "card_estatistica": {
+            "numero": "100 BILHÕES",
+            "rotulo": "MASSAS SOLARES EM UM ÚNICO OBJETO",
+            "comparacao": "25.000x maior que o buraco negro da Via Láctea",
+        },
+        "capitulos": [
+            {
+                "titulo": "O Trono Que Caiu",
+                "hud_metrica": "PHOENIX A* · 5,8 BI ANOS-LUZ",
+                "queries_nasa": [
+                    "black hole accretion disk simulation NASA",
+                    "Phoenix Cluster Chandra X-ray Hubble NASA",
+                ],
+                "narracao": (
+                    "Durante anos, sempre que alguém perguntava qual era o maior buraco negro já descoberto no universo, "
+                    "a resposta vinha na ponta da língua: TON 618. Com cerca de sessenta e seis bilhões de massas solares, "
+                    "ele parecia estar no limite físico do que a natureza era capaz de construir. "
+                    "Mas a astronomia moderna tem o hábito de humilhar qualquer limite que tentamos impor ao cosmos. "
+                    "A cinco vírgula oito bilhões de anos-luz da Terra, no coração de um dos aglomerados de galáxias mais energéticos já observados, "
+                    "esconde-se um objeto tão desproporcional que redefine tudo o que sabíamos sobre gravidade extrema: Phoenix A estrela. "
+                    "Neste documentário do Subsolo Cósmico, vamos cruzar a escala real desse colosso, entender como ele chegou a cem bilhões de sóis "
+                    "e descobrir o que aconteceria com a nossa galáxia se ele estivesse aqui do lado."
+                ),
+            },
+            {
+                "titulo": "A Escala Que o Cérebro Não Processa",
+                "hud_metrica": "DIÂMETRO: 590 BILHÕES KM",
+                "queries_nasa": [
+                    "Solar System planets scale NASA",
+                    "Sagittarius A black hole Event Horizon Telescope",
+                ],
+                "narracao": (
+                    "Para começar a sentir o tamanho de Phoenix A, precisamos de uma régua que conhecemos. "
+                    "No centro da nossa Via Láctea existe Sagitário A estrela, um buraco negro supermassivo com quatro milhões de vezes a massa do Sol. "
+                    "Parece gigantesco, certo? Agora compare: Phoenix A é vinte e cinco mil vezes mais massivo que o monstro do nosso próprio quintal. "
+                    "Ele sozinho carrega quase dez por cento da massa de todas as estrelas da Via Láctea somadas. "
+                    "O diâmetro do seu horizonte de eventos chega a impressionantes quinhentos e noventa bilhões de quilômetros. "
+                    "Se você disparasse um feixe de luz de uma ponta à outra dessa sombra cósmica, a luz — a coisa mais rápida do universo — "
+                    "levaria cerca de vinte e três dias inteiros só para atravessar o diâmetro dele. "
+                    "Nosso Sistema Solar inteiro, incluindo a órbita distante de Plutão, caberia ali dentro mais de cem vezes lado a lado."
+                ),
+            },
+            {
+                "titulo": "Como Nasce Um Colosso Impossível",
+                "hud_metrica": "CRESCIMENTO: 60 SÓIS/ANO",
+                "queries_nasa": [
+                    "colliding galaxies Hubble NASA",
+                    "quasar active galactic nucleus NASA",
+                ],
+                "narracao": (
+                    "A pergunta que tirou o sono dos astrofísicos foi imediata: como um buraco negro fica tão grande se o universo tem menos de quatorze bilhões de anos? "
+                    "Buracos negros normais nascem quando estrelas massivas morrem em supernovas, deixando sementes de apenas dez a cem massas solares. "
+                    "Mesmo engolindo matéria sem parar, uma semente pequena simplesmente não teria tempo suficiente para virar cem bilhões de sóis. "
+                    "A explicação mais aceita envolve um banquete violento no universo primordial: fusões em cascata de galáxias inteiras dentro de um aglomerado superdenso, "
+                    "somadas ao colapso direto de nuvens colossais de gás frio antes mesmo de formarem estrelas. "
+                    "E o mais impressionante é que Phoenix A não parou de comer. "
+                    "Enquanto a maioria dos buracos negros gigantes adormece porque seus jatos de radiação espantam o gás ao redor, "
+                    "no Aglomerado de Phoenix o gás esfria rápido demais e despenca em direção ao centro, alimentando o gigante com cerca de sessenta massas solares todo santo ano."
+                ),
+            },
+            {
+                "titulo": "O Paradoxo de Cair Lá Dentro",
+                "hud_metrica": "GRAVIDADE DE MARÉ SUAVE",
+                "queries_nasa": [
+                    "black hole gravitational lensing NASA",
+                    "astronaut spacewalk deep space NASA",
+                ],
+                "narracao": (
+                    "Aqui entra um dos paradoxos mais fascinantes da relatividade geral de Einstein. "
+                    "Se você caísse em um buraco negro pequeno, com dez vezes a massa do Sol, morreria muito antes de encostar no horizonte de eventos. "
+                    "A gravidade puxaria seus pés com muito mais violência do que a sua cabeça, esticando seu corpo em um fio de átomos — a famosa espaguetificação. "
+                    "Mas em Phoenix A acontece o exato oposto. Como o horizonte de eventos está a centenas de bilhões de quilômetros da singularidade central, "
+                    "a diferença de gravidade entre sua cabeça e seus pés na borda é praticamente imperceptível. "
+                    "Você cruzaria o ponto sem retorno sem sentir nenhum puxão imediato, sem aviso, sem barulho. "
+                    "Você só descobriria que cruzou a fronteira tarde demais, quando percebesse que toda direção possível no espaço agora aponta inevitavelmente para o futuro no centro."
+                ),
+            },
+            {
+                "titulo": "O Limite Teórico da Física",
+                "hud_metrica": "LIMITE DE 50 A 100 BI SÓIS",
+                "queries_nasa": [
+                    "James Webb Space Telescope deep field",
+                    "supermassive black hole jet M87 NASA",
+                ],
+                "narracao": (
+                    "Durante muito tempo, cálculos teóricos sugeriam que um buraco negro que cresce apenas puxando gás não deveria passar de cinquenta bilhões de massas solares. "
+                    "Acima disso, o disco de acreção em volta dele se tornaria instável e se fragmentaria em estrelas antes de cair para dentro. "
+                    "Phoenix A opera justamente nessa fronteira proibida, provando que fusões entre buracos negros já gigantescos conseguem furar esse teto. "
+                    "E em 2026, com os olhos infravermelhos do Telescópio Espacial James Webb enxergando cada vez mais fundo no passado cósmico, "
+                    "astrônomos já começam a desconfiar que monstros da classe de Phoenix A podem não ser tão solitários quanto imaginávamos."
+                ),
+            },
+            {
+                "titulo": "O Fim Lento do Maior Gigante",
+                "hud_metrica": "RADIAÇÃO HAWKING",
+                "queries_nasa": [
+                    "deep space stars dark cosmos Hubble",
+                    "Milky Way night sky cosmos NASA",
+                ],
+                "narracao": (
+                    "Mesmo o objeto mais imponente do universo conhecido tem data de validade. "
+                    "Segundo a radiação Hawking, buracos negros perdem energia lentamente ao longo de escalas de tempo quase inconcebíveis. "
+                    "Quando todas as estrelas do universo já tiverem se apagado há trilhões de anos, "
+                    "Phoenix A ainda estará lá, reinando em absoluta escuridão por um número de anos com mais de cem zeros. "
+                    "Ele é um lembrete silencioso de que a nossa noção humana de grandeza não chega nem perto do que o cosmos constrói no escuro. "
+                    "Se você curtiu essa viagem pela escala real do universo, inscreva-se no Subsolo Cósmico e conta nos comentários: "
+                    "qual objeto extremo do espaço você quer ver dissecado no próximo documentário?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "longo_venus_planeta_mais_mortal",
+        "titulo": "Vênus: Por Que Nosso Vizinho Destruiu Todas as Sondas em Menos de 2 Horas",
+        "thumbnail_texto": "O PLANETA MAIS MORTAL",
+        "selo_thumb": "ALERTA CÓSMICO",
+        "badge_escala": "465 °C · CHUVA ÁCIDA",
+        "card_estatistica": {
+            "numero": "127 MIN",
+            "rotulo": "RECORDE DE SOBREVIVÊNCIA NA SUPERFÍCIE",
+            "comparacao": "Venera 13 (1982) sob 465 °C e 92 atm de pressão",
+        },
+        "capitulos": [
+            {
+                "titulo": "O Engano da Estrela D'Alva",
+                "hud_metrica": "VÊNUS · 40 MILHÕES KM",
+                "queries_nasa": [
+                    "Venus planet clouds Mariner NASA",
+                    "Venus Earth size comparison NASA",
+                ],
+                "narracao": (
+                    "Olhando da Terra ao amanhecer, Vênus parece o astro mais sereno do céu. "
+                    "Ele brilha mais forte que qualquer estrela, tem quase o mesmo diâmetro do nosso planeta, massa semelhante e gravidade parecida. "
+                    "Por séculos, astrônomos e escritores juravam que sob aquele véu branco espesso existiam selvas tropicais, oceanos quentes e talvez até vida avançada. "
+                    "Foi só na Era Espacial, quando enviamos as primeiras sondas para mergulhar naquelas nuvens, que a ilusão virou pesadelo. "
+                    "Vênus não é um paraíso irmão da Terra: ele é o ambiente planetário mais hostil de todo o Sistema Solar. "
+                    "Hoje no Subsolo Cósmico vamos reviver a batalha da engenharia contra o inferno venusiano e descobrir por que a ciência quer voltar lá."
+                ),
+            },
+            {
+                "titulo": "A Armadilha do Efeito Estufa Descontrolado",
+                "hud_metrica": "465 °C DIA E NOITE",
+                "queries_nasa": [
+                    "Venus atmosphere Akatsuki ultraviolet NASA",
+                    "Sun flare solar radiation NASA",
+                ],
+                "narracao": (
+                    "Mercúrio fica muito mais perto do Sol, mas Vênus é ainda mais quente. "
+                    "O motivo está na sua atmosfera sufocante, composta por mais de noventa e seis por cento de dióxido de carbono. "
+                    "Ela age como um cobertor de chumbo térmico: deixa parte da radiação solar entrar, mas impede que o calor escape de volta para o espaço. "
+                    "O resultado é uma fornalha uniforme de quatrocentos e sessenta e cinco graus Celsius — quente o suficiente para derreter chumbo e zinco "
+                    "tanto ao meio-dia quanto na meia-noite polar. "
+                    "Não existe sombra fresca em Vênus. Não existe inverno. A atmosfera inteira circula calor como um forno industrial pressurizado."
+                ),
+            },
+            {
+                "titulo": "A Guerra das Sondas Venera",
+                "hud_metrica": "VENERA 7 A 13 · 1970-1982",
+                "queries_nasa": [
+                    "Venus surface radar Magellan NASA",
+                    "spacecraft landing probe concept NASA",
+                ],
+                "narracao": (
+                    "Nas décadas de sessenta e setenta, a União Soviética travou uma das batalhas de engenharia mais teimosas da história humana. "
+                    "As primeiras sondas enviadas a Vênus foram literalmente esmagadas no ar antes mesmo de enxergar o chão, "
+                    "porque ninguém imaginava que a pressão na superfície era noventa e duas vezes maior que a da Terra — "
+                    "o equivalente a mergulhar novecentos metros abaixo do nível do mar. "
+                    "Os engenheiros tiveram que redesenhar as cápsulas como submarinos blindados de titânio, pré-resfriados a menos dez graus antes de entrar na atmosfera. "
+                    "Em 1982, a lendária Venera 13 finalmente pousou, abriu a tampa da câmera e transmitiu as únicas imagens coloridas panorâmicas da superfície de Vênus. "
+                    "Ela registrou rochas vulcânicas alaranjadas sob um céu cor de enxofre e resistiu por exatos cento e vinte e sete minutos antes que seus circuitos derretessem para sempre."
+                ),
+            },
+            {
+                "titulo": "Chuva Que Nunca Toca o Chão",
+                "hud_metrica": "NUVENS DE ÁCIDO SULFÚRICO",
+                "queries_nasa": [
+                    "Venus clouds atmosphere NASA",
+                    "volcano lava planetary surface NASA",
+                ],
+                "narracao": (
+                    "Enquanto um vento furioso gira ao redor do planeta em apenas quatro dias terrestres, "
+                    "camadas densas de nuvens despejam chuva constante de ácido sulfúrico. "
+                    "Mas existe um fenômeno chamado virga: o ar perto da superfície é tão escaldante que as gotas de ácido evaporam a vinte e cinco quilômetros de altura, "
+                    "sem nunca conseguir molhar as planícies vulcânicas lá embaixo. "
+                    "E por falar em vulcões, reanálises recentes dos dados de radar da sonda Magalhães da NASA confirmaram que Vênus não está geologicamente morto: "
+                    "há aberturas vulcânicas mudando de formato e derramando lava fresca na superfície ainda hoje."
+                ),
+            },
+            {
+                "titulo": "O Passado Habitável Perdido",
+                "hud_metrica": "HÁ 3 BILHÕES DE ANOS",
+                "queries_nasa": [
+                    "early Earth ocean planet NASA",
+                    "exoplanet habitable zone NASA",
+                ],
+                "narracao": (
+                    "O detalhe mais perturbador sobre Vênus é que ele provavelmente nem sempre foi esse inferno. "
+                    "Modelos climáticos da NASA indicam que, durante os primeiros dois ou três bilhões de anos do Sistema Solar, "
+                    "quando o Sol era mais jovem e menos luminoso, Vênus pode ter tido temperaturas amenas e oceanos líquidos rasos. "
+                    "Em algum ponto catastrófico — talvez uma erupção vulcânica global que liberou bilhões de toneladas de gás carbônico — "
+                    "os oceanos ferveram, o vapor amplificou o calor e o planeta entrou em um ciclo irreversível. "
+                    "Estudar Vênus é olhar para um espelho sombrio do que pode acontecer com um planeta rochoso quando o equilíbrio climático se rompe."
+                ),
+            },
+            {
+                "titulo": "O Retorno da Humanidade a Vênus",
+                "hud_metrica": "DAVINCI · VERITAS · ENVISION",
+                "queries_nasa": [
+                    "DAVINCI Venus probe NASA",
+                    "Venus solar system space NASA",
+                ],
+                "narracao": (
+                    "Depois de décadas focando quase exclusivamente em Marte, as agências espaciais voltaram os olhos para nosso vizinho esquecido. "
+                    "A missão DAVINCI da NASA foi projetada para mergulhar uma sonda química pelas nuvens venusianas medindo cada camada da atmosfera, "
+                    "enquanto a VERITAS e a europeia EnVision vão mapear o relevo e os vulcões ativos em altíssima resolução. "
+                    "E a cinquenta quilômetros de altitude, onde a pressão e a temperatura são surpreendentemente parecidas com as da Terra, "
+                    "cientistas ainda debatem se bolhas de nuvens poderiam abrigar vida microbiana extrema. "
+                    "Inscreva-se no Subsolo Cósmico e deixa nos comentários: você acha que vale mais investir em Marte ou desvendar os segredos de Vênus?"
+                ),
+            },
+        ],
+    },
+    {
+        "tema": "longo_fronteira_silenciosa_voyager",
+        "titulo": "A Fronteira Silenciosa: O Ponto Mais Distante Que a Humanidade Já Alcançou",
+        "thumbnail_texto": "O LIMITE HUMANO",
+        "selo_thumb": "24 BILHÕES DE KM",
+        "badge_escala": "VOYAGER 1 NO ESCURO",
+        "card_estatistica": {
+            "numero": "24,9 BI KM",
+            "rotulo": "DISTÂNCIA DA VOYAGER 1 ATÉ A TERRA",
+            "comparacao": "Um sinal de rádio leva mais de 22 horas só para ir",
+        },
+        "capitulos": [
+            {
+                "titulo": "Um Sinal Que Leva Um Dia",
+                "hud_metrica": "VOYAGER 1 · 1977-2026",
+                "queries_nasa": [
+                    "Voyager spacecraft interstellar space NASA",
+                    "Deep Space Network antenna dish NASA",
+                ],
+                "narracao": (
+                    "Neste exato momento, enquanto você assiste a este vídeo, existe uma máquina construída por mãos humanas "
+                    "viajando a mais de sessenta mil quilômetros por hora em um vazio onde o Sol não passa de uma estrela um pouco mais brilhante no escuro. "
+                    "A Voyager 1 já ultrapassou a marca de vinte e quatro bilhões de quilômetros de distância. "
+                    "Quando os engenheiros da NASA enviam um comando de rádio na velocidade da luz, "
+                    "o sinal atravessa o espaço por quase vinte e três horas até alcançar a antena da sonda — e leva outras vinte e três horas para a resposta voltar. "
+                    "Essa é a história da fronteira mais distante que a nossa espécie já tocou."
+                ),
+            },
+            {
+                "titulo": "O Alinhamento Que Só Acontece a Cada 176 Anos",
+                "hud_metrica": "GRANDE TOUR · 1977",
+                "queries_nasa": [
+                    "Jupiter Voyager 1 NASA",
+                    "Saturn rings Voyager NASA",
+                ],
+                "narracao": (
+                    "O programa Voyager nasceu de uma coincidência orbital rara. "
+                    "No final dos anos setenta, Júpiter, Saturno, Urano e Netuno se alinharam de tal forma que uma única nave "
+                    "poderia usar a gravidade de um planeta como estilingue para saltar até o próximo, economizando décadas de viagem. "
+                    "Esse alinhamento só acontece uma vez a cada cento e setenta e seis anos. "
+                    "Construídas com computadores menos potentes que o controle remoto de um carro moderno, "
+                    "as gêmeas Voyager 1 e 2 revelaram vulcões ativos em Io, oceanos ocultos sob o gelo de Europa e tempestades supersônicas em Netuno."
+                ),
+            },
+            {
+                "titulo": "A Última Foto da Casa",
+                "hud_metrica": "PÁLIDO PONTO AZUL · 1990",
+                "queries_nasa": [
+                    "Pale Blue Dot Voyager 1",
+                    "Earth from space Apollo NASA",
+                ],
+                "narracao": (
+                    "Em quatorze de fevereiro de 1990, já a seis bilhões de quilômetros de casa, a missão principal havia terminado. "
+                    "Os engenheiros precisavam desligar as câmeras para economizar energia e memória. "
+                    "Mas o astrônomo Carl Sagan insistiu em um último gesto poético: girar a Voyager 1 para trás e fotografar o Sistema Solar pela última vez. "
+                    "Na imagem granulada atravessada por um raio de luz solar, a Terra apareceu como um ponto solitário menor que um único pixel. "
+                    "Aquele retrato ficou conhecido como o Pálido Ponto Azul e mudou para sempre a forma como enxergamos nossa fragilidade no cosmos."
+                ),
+            },
+            {
+                "titulo": "Atravessando o Muro de Plasma",
+                "hud_metrica": "HELIOPAUSA · 30.000 °C",
+                "queries_nasa": [
+                    "heliosphere solar wind interstellar NASA",
+                    "Voyager 2 heliopause NASA",
+                ],
+                "narracao": (
+                    "O Sol sopra continuamente um vento de partículas carregadas que cria uma bolha protetora gigantesca ao redor dos planetas, chamada heliosfera. "
+                    "Em 2012, a Voyager 1 cruzou a parede dessa bolha — a heliopausa — e entrou oficialmente no espaço interestelar. "
+                    "Seis anos depois, a Voyager 2 fez o mesmo e confirmou a existência de uma barreira de plasma com temperaturas entre trinta mil e cinquenta mil graus. "
+                    "Mesmo assim, as sondas não derreteram porque a densidade de matéria ali é quase nula. "
+                    "Do outro lado da bolha, a radiação cósmica vinda de estrelas mortas disparou, provando o quanto a bolha do Sol protege a vida na Terra."
+                ),
+            },
+            {
+                "titulo": "O Milagre da Engenharia à Distância",
+                "hud_metrica": "PLUTÔNIO EM QUEDA",
+                "queries_nasa": [
+                    "Voyager Golden Record NASA",
+                    "NASA JPL mission control space",
+                ],
+                "narracao": (
+                    "Manter essas naves vivas quase cinquenta anos depois do lançamento é um feito de paciência extrema. "
+                    "Os geradores de plutônio perdem cerca de quatro watts de potência por ano, obrigando a equipe da NASA a desligar instrumentos um por um "
+                    "para manter os aquecedores e o transmissor ligados. "
+                    "Em 2024, quando um chip de memória corrompido fez a Voyager 1 enviar apenas código ilegível por meses, "
+                    "os engenheiros reescreveram o software em blocos minúsculos e resgataram a nave a vinte e quatro bilhões de quilômetros de distância."
+                ),
+            },
+            {
+                "titulo": "A Mensagem Que Sobreviverá à Terra",
+                "hud_metrica": "SILÊNCIO APÓS 2030",
+                "queries_nasa": [
+                    "Milky Way galaxy stars NASA",
+                    "deep space stars nebula Hubble",
+                ],
+                "narracao": (
+                    "Na próxima década, o último watt de energia vai se apagar e as Voyagers entrarão em silêncio definitivo. "
+                    "Mas a viagem delas estará apenas começando. "
+                    "Preso à lateral de cada nave existe um disco de cobre banhado a ouro contendo músicas, saudações em cinquenta e cinco idiomas — incluindo o português — "
+                    "batimentos cardíacos e um mapa apontando onde fica o nosso Sol. "
+                    "Daqui a quarenta mil anos, a Voyager 1 passará perto de outra estrela, e esses discos podem continuar vagando intactos pela Via Láctea "
+                    "mesmo bilhões de anos depois que a Terra deixar de existir. "
+                    "Inscreva-se no Subsolo Cósmico e conta nos comentários: se você pudesse colocar um único som humano no Disco de Ouro, qual escolheria?"
+                ),
+            },
+        ],
+    },
+]
 
 
-def _normalizar(texto: str) -> str:
-    return re.sub(r"\s+", " ", (texto or "").strip().lower())
-
-
-def _extrair_json(texto: str) -> dict[str, Any]:
-    limpo = (texto or "").strip()
-    limpo = re.sub(r"^```(?:json)?\s*", "", limpo)
-    limpo = re.sub(r"\s*```$", "", limpo)
+def _carregar_historico_temas() -> list[str]:
+    if not ARQUIVO_HISTORICO_TEMAS.exists():
+        return []
     try:
-        obj = json.loads(limpo)
-        return obj if isinstance(obj, dict) else {}
-    except Exception:
-        m = re.search(r"\{[\s\S]*\}", limpo)
-        if not m:
-            return {}
-        try:
-            obj = json.loads(m.group(0))
-            return obj if isinstance(obj, dict) else {}
-        except Exception:
-            return {}
+        dados = json.loads(ARQUIVO_HISTORICO_TEMAS.read_text(encoding="utf-8"))
+        if isinstance(dados, list):
+            return [str(x) for x in dados][-20:]
+    except (OSError, json.JSONDecodeError):
+        pass
+    return []
 
 
-def gerar_roteiro_espacial(
-    modo: str = "short",
-    titulos_ja_usados: list[str] | None = None,
-) -> dict[str, Any]:
-    """
-    Gera pacote estruturado de roteiro espacial:
-    - No modo 'short': prioriza o catálogo viral (25-34s, 3 cenas reais NASA, hook no topo)
-      antes de acionar Gemini/Groq com a mesma fórmula viral.
-    - No modo 'longo': gera documentário em 5 capítulos via Gemini/Groq com fallback curado.
-    """
-    usados_norm = {_normalizar(t) for t in (titulos_ja_usados or []) if t}
-
-    if modo == "short":
-        disponiveis = [
-            p for p in CATALOGO_PAUTAS_FAMOSAS_SHORT
-            if _normalizar(p["titulo"]) not in usados_norm
-        ]
-        if disponiveis:
-            escolhido = random.choice(disponiveis)
-            return json.loads(json.dumps(escolhido, ensure_ascii=False))
-
-    # Tenta gerar via Gemini / Groq com a fórmula viral de 2026
-    gerado = _gerar_via_llm(modo=modo, titulos_ja_usados=titulos_ja_usados or [])
-    if gerado:
-        return gerado
-
-    # Fallback garantido do catálogo
-    return json.loads(json.dumps(random.choice(CATALOGO_PAUTAS_FAMOSAS_SHORT), ensure_ascii=False))
-
-
-def _gerar_via_llm(modo: str, titulos_ja_usados: list[str]) -> dict[str, Any] | None:
-    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    if not gemini_key and not groq_key:
-        return None
-
-    evitar = "\n".join(f"- {t}" for t in titulos_ja_usados[-20:])
-    if modo == "short":
-        regras = (
-            "Crie um YouTube Short de astronomia ALTAMENTE VIRAL (25 a 34 segundos no total, 65 a 85 palavras somando todos os capítulos).\n"
-            "Divida em EXATAMENTE 3 capítulos curtos (cada um com 20 a 30 palavras e uma query_nasa real diferente em inglês).\n"
-            "PROIBIDO começar título com 'O que acontece com seu corpo' ou códigos técnicos como 'HD 189733b:'.\n"
-            "Use um destes 4 formatos comprovados: (1) Recorde extremo sensorial, (2) 'E se...' com escala humana, "
-            "(3) Missão/Mistério real da NASA/ESA, (4) Comparação de escala chocante.\n"
-            "O campo 'hook_topo' deve ter 3 a 5 palavras em MAIÚSCULAS para aparecer no topo da tela nos primeiros 3 segundos.\n"
-            "Termine o 3º capítulo com uma pergunta curta de 1 palavra para comentários ('Comenta SIM ou NÃO')."
-        )
-    else:
-        regras = (
-            "Crie um mini-documentário espacial envolvente de 5 capítulos (total 650 a 900 palavras).\n"
-            "Cada capítulo deve ter uma 'query_nasa' específica em inglês para fotos reais da NASA/ESA/JWST.\n"
-            "Tema famoso e pesquisável (ex.: Voyager, Buraco Negro Sagitário A*, James Webb, Europa, Titan, Apophis, Apollo)."
-        )
-
-    prompt = (
-        f"Você é roteirista viral de astronomia em Português do Brasil para o canal Subsolo Cósmico.\n"
-        f"{regras}\n"
-        f"NÃO repita estes títulos:\n{evitar}\n\n"
-        f"Responda APENAS com JSON válido neste formato:\n"
-        f'{{"titulo": "...", "thumbnail_texto": "ATÉ 3 PALAVRAS", "hook_topo": "3 A 5 PALAVRAS", "tema": "espaco", '
-        f'"capitulos": [{{"titulo": "...", "query_nasa": "english NASA photo query", "hud_metrica": "DADO REAL", "narracao": "..."}}]}}'
+def _registrar_tema_usado(tema: str) -> None:
+    hist = _carregar_historico_temas()
+    hist.append(tema)
+    ARQUIVO_HISTORICO_TEMAS.parent.mkdir(parents=True, exist_ok=True)
+    ARQUIVO_HISTORICO_TEMAS.write_text(
+        json.dumps(hist[-20:], ensure_ascii=False, indent=2),
+        encoding="utf-8",
     )
 
-    raw = ""
-    if gemini_key:
-        for modelo in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"):
-            try:
-                resp = requests.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
-                    params={"key": gemini_key},
-                    json={
-                        "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": 0.85, "responseMimeType": "application/json"},
-                    },
-                    timeout=40,
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    raw = str(data["candidates"][0]["content"]["parts"][0]["text"])
-                    break
-            except Exception:
-                continue
 
-    if not raw and groq_key:
-        try:
-            resp = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                json={"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.85},
-                timeout=40,
-            )
-            if resp.status_code == 200:
-                raw = str(resp.json()["choices"][0]["message"]["content"])
-        except Exception:
-            pass
+def _selecionar_do_catalogo(catalogo: list[dict[str, Any]]) -> dict[str, Any]:
+    hist = set(_carregar_historico_temas()[-8:])
+    candidatos = [item for item in catalogo if str(item.get("tema", "")) not in hist]
+    if not candidatos:
+        candidatos = list(catalogo)
+    escolhido = random.choice(candidatos)
+    _registrar_tema_usado(str(escolhido.get("tema", "")))
+    return escolhido
 
-    parsed = _extrair_json(raw)
-    titulo = str(parsed.get("titulo", "")).strip()
-    caps = parsed.get("capitulos", [])
-    if not titulo or not isinstance(caps, list) or not caps:
+
+def _extrair_json_resposta(texto: str) -> dict[str, Any] | None:
+    bruto = texto.strip()
+    m = re.search(r"\{[\s\S]*\}", bruto)
+    if not m:
         return None
-    if any(_normalizar(titulo).startswith(p) for p in PREFIXOS_PROIBIDOS):
+    try:
+        obj = json.loads(m.group(0))
+        return obj if isinstance(obj, dict) else None
+    except json.JSONDecodeError:
         return None
-    return parsed
 
 
-CATALOGO_PAUTAS_FAMOSAS_LONGO: list[dict[str, Any]] = [
-    {
-        "titulo": "Voyager 1: A Jornada Solitária da Sonda Mais Distante da Humanidade",
-        "thumbnail_texto": "VOYAGER 1",
-        "hook_topo": "24 BILHÕES DE KM DA TERRA",
-        "tema": "voyager",
-        "capitulos": [
-            {
-                "titulo": "O Lançamento de 1977",
-                "query_nasa": "Voyager 1 Titan launch 1977",
-                "hud_metrica": "5 DE SETEMBRO DE 1977",
-                "narracao": (
-                    "Em setembro de 1977, aproveitando um alinhamento planetário que só acontece a cada 176 anos, "
-                    "a NASA lançou a Voyager 1. O objetivo inicial era visitar Júpiter e Saturno em cinco anos. "
-                    "Quase cinquenta anos depois, ela ainda está respondendo lá fora."
-                ),
-            },
-            {
-                "titulo": "O Encontro com Júpiter e Saturno",
-                "query_nasa": "Voyager Jupiter Saturn rings NASA",
-                "hud_metrica": "JÚPITER 1979 · SATURNO 1980",
-                "narracao": (
-                    "Ao passar por Júpiter, ela revelou vulcões ativos na lua Io e tempestades maiores que a Terra. "
-                    "Em Saturno, mostrou os anéis em detalhes jamais vistos e mergulhou na atmosfera densa de Titã."
-                ),
-            },
-            {
-                "titulo": "O Pálido Ponto Azul",
-                "query_nasa": "Pale Blue Dot Voyager 1",
-                "hud_metrica": "14 DE FEVEREIRO DE 1990 · 6 BI KM",
-                "narracao": (
-                    "Antes de desligar sua câmera para economizar energia, Carl Sagan convenceu a NASA a virar "
-                    "a Voyager para trás. A Terra apareceu como um ponto menor que um pixel suspenso num raio de sol."
-                ),
-            },
-            {
-                "titulo": "Cruzando a Heliopausa",
-                "query_nasa": "heliosphere interstellar space Voyager",
-                "hud_metrica": "2012 · ESPAÇO INTERESTELAR",
-                "narracao": (
-                    "Em 2012, a Voyager 1 cruzou a fronteira onde o vento solar perde força e se tornou o primeiro "
-                    "objeto feito por mãos humanas a entrar no espaço interestelar."
-                ),
-            },
-            {
-                "titulo": "O Silêncio Eterno",
-                "query_nasa": "Voyager Golden Record space",
-                "hud_metrica": "22 HORAS DE SINAL · DISCO DE OURO",
-                "narracao": (
-                    "Hoje cada comando de rádio leva mais de 22 horas para alcançá-la. Quando sua bateria nuclear "
-                    "se apagar, ela continuará vagando pela galáxia carregando o Disco de Ouro como o último rastro da humanidade."
-                ),
-            },
-        ],
-    }
+def _prompt_short_v5(tema_sorteado: str) -> str:
+    return (
+        "Você é roteirista sênior do canal brasileiro 'Subsolo Cósmico' (estilo Ciência Todo Dia + Abismo + Astrum Brasil). "
+        f"Crie UM roteiro de YouTube Short (38 a 48 segundos, ~110 palavras no total) sobre o tema: {tema_sorteado}.\n"
+        "REGRAS OBRIGATÓRIAS:\n"
+        "1. Título chamativo em PT-BR (máx 68 chars) com 1 emoji + #shorts. PROIBIDO começar com 'O que acontece com seu corpo' ou códigos técnicos (ex: HD 189733b).\n"
+        "2. Exatamente 5 capítulos/cenas curtas (~20-25 palavras cada) para corte visual rápido a cada 8 segundos.\n"
+        "3. Cena 1 DEVE ser um gancho brutal nos primeiros 2 segundos (quebra de expectativa ou recorde real).\n"
+        "4. Cena 5 DEVE terminar com uma pergunta direta para gerar comentários.\n"
+        "5. Cada cena tem 'query_nasa' em INGLÊS simples para buscar foto real na NASA Images API.\n"
+        "Retorne APENAS JSON válido no formato:\n"
+        "{\n"
+        '  "tema": "slug_unico",\n'
+        '  "titulo": "...",\n'
+        '  "thumbnail_texto": "MAX 4 PALAVRAS",\n'
+        '  "selo_thumb": "MAX 2 PALAVRAS",\n'
+        '  "badge_escala": "DADO CHOCANTE",\n'
+        '  "hook_topo": "MAX 4 PALAVRAS TOPO",\n'
+        '  "capitulos": [\n'
+        '    {"titulo": "...", "query_nasa": "english nasa query", "hud_metrica": "DADO CURTO", "narracao": "..."}\n'
+        "  ]\n"
+        "}"
+    )
+
+
+def _prompt_longo_v5(tema_sorteado: str) -> str:
+    return (
+        "Você é roteirista de documentários do canal brasileiro 'Subsolo Cósmico' (estilo Astrum Brasil + Desvende & Descubra). "
+        f"Crie UM roteiro de vídeo longo cinematográfico (6 a 7 minutos, ~950 palavras no total) sobre: {tema_sorteado}.\n"
+        "REGRAS OBRIGATÓRIAS:\n"
+        "1. Título magnético em PT-BR (máx 75 chars) com curiosidade real e escala (sem clickbait falso).\n"
+        "2. Exatamente 6 capítulos profundos (~140-170 palavras cada).\n"
+        "3. Cada capítulo tem 'queries_nasa' com EXATAMENTE 2 buscas distintas em INGLÊS para a NASA Images API.\n"
+        "4. Inclua 'card_estatistica' com numero, rotulo e comparacao real para o card de impacto no meio do vídeo.\n"
+        "Retorne APENAS JSON válido no formato:\n"
+        "{\n"
+        '  "tema": "slug_unico",\n'
+        '  "titulo": "...",\n'
+        '  "thumbnail_texto": "MAX 4 PALAVRAS",\n'
+        '  "selo_thumb": "EX: ESCALA REAL",\n'
+        '  "badge_escala": "EX: 100 BILHÕES DE SÓIS",\n'
+        '  "card_estatistica": {"numero": "...", "rotulo": "...", "comparacao": "..."},\n'
+        '  "capitulos": [\n'
+        '    {"titulo": "...", "hud_metrica": "...", "queries_nasa": ["query 1", "query 2"], "narracao": "..."}\n'
+        "  ]\n"
+        "}"
+    )
+
+
+TEMAS_DINAMICOS_IA_SHORT = [
+    "O maior vazio do universo (Vazio de Boötes) onde quase não existem galáxias",
+    "O planeta de diamante 55 Cancri e que vale trilhões de vezes a economia da Terra",
+    "Por que a Lua está se afastando 3,8 cm da Terra todos os anos e o que muda",
+    "O ponto mais frio conhecido do universo: a Nebulosa do Bumerangue a -272 °C",
+    "O objeto interestelar que cruzou o Sistema Solar e intrigou astrônomos",
+    "Por que o Sol na verdade é branco e não amarelo visto do espaço",
+    "O exoplaneta WASP-76b onde chove ferro derretido toda noite",
+    "Como uma colher de chá de estrela de nêutrons pesa mais que o Monte Everest",
+]
+
+TEMAS_DINAMICOS_IA_LONGO = [
+    "O Grande Atrator e o fluxo misterioso que está puxando a Via Láctea inteira",
+    "Os exoplanetas mais bizarros e mortais já confirmados pela NASA e James Webb",
+    "O que realmente acontece nos últimos segundos de vida de uma estrela gigante",
+    "Os 5 maiores mitos sobre o espaço que quase todo mundo ainda acredita",
+    "Marte já teve oceanos: o mistério de como o planeta vermelho perdeu sua atmosfera",
+    "A jornada impossível até a estrela mais próxima do Sol: Proxima Centauri",
 ]
 
 
-def _formatar_timestamp(segundos: float) -> str:
-    total = max(0, int(segundos))
-    mins, secs = divmod(total, 60)
-    return f"{mins:02d}:{secs:02d}"
+def _chamar_gemini(prompt: str) -> dict[str, Any] | None:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+    for modelo in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.85, "responseMimeType": "application/json"},
+        }
+        try:
+            resp = requests.post(url, json=payload, timeout=35)
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            cands = data.get("candidates")
+            if isinstance(cands, list) and cands:
+                parts = cands[0].get("content", {}).get("parts", [])
+                if isinstance(parts, list) and parts:
+                    parsed = _extrair_json_resposta(str(parts[0].get("text", "")))
+                    if parsed and isinstance(parsed.get("capitulos"), list) and len(parsed["capitulos"]) >= 4:
+                        return parsed
+        except Exception:
+            continue
+    return None
 
 
-def montar_capitulos_descricao(capitulos: list[dict[str, Any]], duracao_por_cap_seg: float) -> str:
-    linhas = ["Capítulos:"]
-    cursor = 0.0
-    for cap in capitulos:
-        ts = _formatar_timestamp(cursor)
-        titulo_cap = str(cap.get("titulo", "Capítulo"))
-        linhas.append(f"{ts} - {titulo_cap}")
-        cursor += float(duracao_por_cap_seg)
-    return "\n".join(linhas)
+def _chamar_groq(prompt: str) -> dict[str, Any] | None:
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        return None
+    try:
+        resp = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={
+                "model": "llama-3.3-70b-versatile",
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.8,
+            },
+            timeout=35,
+        )
+        if resp.status_code == 200:
+            content = resp.json()["choices"][0]["message"]["content"]
+            parsed = _extrair_json_resposta(str(content))
+            if parsed and isinstance(parsed.get("capitulos"), list) and len(parsed["capitulos"]) >= 4:
+                return parsed
+    except Exception:
+        pass
+    return None
 
 
 def obter_roteiro(
     modo: str,
-    config: dict[str, Any] | None = None,
+    cfg: dict[str, Any] | None = None,
     permitir_api: bool = True,
 ) -> dict[str, Any]:
     """
-    Wrapper compatível com `main.py` do Subsolo Cósmico:
-    - No modo 'short': usa primeiro o catálogo viral (3 cenas NASA, 25-34s) evitando repetições,
-      e depois gera novos Shorts via Gemini/Groq na mesma fórmula.
-    - No modo 'longo': tenta gerar via Gemini/Groq (se `permitir_api=True`) e cai no catálogo longo curado.
+    Retorna roteiro v5 completo (longo ou short).
+    Alterna inteligentemente entre o catálogo curado de altíssima retenção (70%)
+    e geração dinâmica via Gemini/Groq (30% ou quando o catálogo estiver em quarentena).
     """
-    titulos_ja_usados: list[str] = []
-    hist_path = Path("data") / "historico.json"
-    if hist_path.exists():
-        try:
-            raw_hist = json.loads(hist_path.read_text(encoding="utf-8"))
-            if isinstance(raw_hist, dict):
-                raw_t = raw_hist.get("titulos_usados") or raw_hist.get("titulos") or []
-                if isinstance(raw_t, list):
-                    titulos_ja_usados = [str(t) for t in raw_t]
-        except Exception:
-            pass
+    _ = cfg
+    eh_longo = modo == "longo"
+    catalogo = CATALOGO_LONGOS_V5 if eh_longo else CATALOGO_SHORTS_V5
 
-    if modo == "longo":
-        if permitir_api:
-            gerado = _gerar_via_llm(modo="longo", titulos_ja_usados=titulos_ja_usados)
-            if gerado:
-                return gerado
-        return json.loads(json.dumps(random.choice(CATALOGO_PAUTAS_FAMOSAS_LONGO), ensure_ascii=False))
+    hist = set(_carregar_historico_temas()[-8:])
+    livres_catalogo = [item for item in catalogo if str(item.get("tema", "")) not in hist]
 
-    if not permitir_api:
-        return json.loads(json.dumps(random.choice(CATALOGO_PAUTAS_FAMOSAS_SHORT), ensure_ascii=False))
+    usar_ia = permitir_api and (not livres_catalogo or random.random() < 0.35)
+    if usar_ia:
+        lista_temas = TEMAS_DINAMICOS_IA_LONGO if eh_longo else TEMAS_DINAMICOS_IA_SHORT
+        tema_escolhido = random.choice(lista_temas)
+        prompt = _prompt_longo_v5(tema_escolhido) if eh_longo else _prompt_short_v5(tema_escolhido)
+        roteiro_ia = _chamar_gemini(prompt) or _chamar_groq(prompt)
+        if roteiro_ia:
+            _registrar_tema_usado(str(roteiro_ia.get("tema", tema_escolhido[:32])))
+            return roteiro_ia
 
-    return gerar_roteiro_espacial(modo="short", titulos_ja_usados=titulos_ja_usados)
+    return _selecionar_do_catalogo(catalogo)
+
+
+def montar_capitulos_descricao(
+    capitulos: list[dict[str, Any]],
+    duracao_media_seg: float = 60.0,
+    duracoes_reais: list[float] | None = None,
+) -> str:
+    """Formata timestamps de capítulos clicáveis para a descrição do YouTube."""
+    linhas = ["CAPÍTULOS:"]
+    tempo_acum = 0.0
+    for idx, cap in enumerate(capitulos):
+        minutos = int(tempo_acum // 60)
+        segundos = int(tempo_acum % 60)
+        titulo_cap = str(cap.get("titulo", f"Capítulo {idx + 1}")).strip()
+        linhas.append(f"{minutos:02d}:{segundos:02d} - {titulo_cap}")
+        if duracoes_reais and idx < len(duracoes_reais):
+            tempo_acum += max(float(duracoes_reais[idx]), 5.0)
+        else:
+            tempo_acum += max(float(duracao_media_seg), 5.0)
+    return "\n".join(linhas)
