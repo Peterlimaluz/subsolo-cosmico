@@ -1,5 +1,9 @@
+from __future__ import annotations
+
 import os
 import re
+from typing import Any
+
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -15,7 +19,7 @@ def _sanitizar_texto(texto: str) -> str:
     return limpo.strip()
 
 
-def _obter_servico_youtube():
+def _obter_servico_youtube() -> Any:
     client_id = os.getenv("YT_CLIENT_ID")
     client_secret = os.getenv("YT_CLIENT_SECRET")
     refresh_token = os.getenv("YT_REFRESH_TOKEN")
@@ -42,8 +46,8 @@ def formatar_metadados(
     descricao: str,
     tags: list[str],
     eh_short: bool,
-    cfg: dict | None = None,
-) -> dict:
+    cfg: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     canal_cfg = (cfg or {}).get("canal", {})
     meta_cfg = (cfg or {}).get("metadados", {})
 
@@ -65,7 +69,7 @@ def formatar_metadados(
 
     privacidade = os.getenv(
         "YT_PRIVACY_STATUS",
-        canal_cfg.get("privacidade_padrao", "public"),
+        str(canal_cfg.get("privacidade_padrao", "public")),
     )
 
     return {
@@ -73,8 +77,8 @@ def formatar_metadados(
             "title": titulo_limpo,
             "description": descricao_limpa[:5000],
             "tags": tags_limpas[:15],
-            "categoryId": str(canal_cfg.get("categoria_youtube", "22")),
-            "defaultLanguage": canal_cfg.get("idioma", "pt-BR"),
+            "categoryId": str(canal_cfg.get("categoria_youtube", "28")),
+            "defaultLanguage": str(canal_cfg.get("idioma", "pt-BR")),
         },
         "status": {
             "privacyStatus": privacidade,
@@ -109,12 +113,10 @@ def fazer_upload_youtube(
     descricao: str = "",
     tags: list[str] | None = None,
     eh_short: bool = True,
-    cfg: dict | None = None,
+    cfg: dict[str, Any] | None = None,
     caminho_thumb: str | None = None,
 ) -> str | None:
-    """
-    Envia o vídeo para o YouTube via upload resumível e aplica a thumbnail (se longo).
-    """
+    """Envia o vídeo para o YouTube via upload resumível e aplica a thumbnail (se longo)."""
     youtube = _obter_servico_youtube()
     body = formatar_metadados(titulo, descricao, tags or [], eh_short, cfg=cfg)
 
@@ -138,13 +140,17 @@ def fazer_upload_youtube(
             if status:
                 print(f"    Upload: {int(status.progress() * 100)}%")
 
-        video_id = response.get("id")
+        video_id = response.get("id") if isinstance(response, dict) else None
+        if not video_id:
+            print("    [AVISO] Upload concluído sem retorno de video_id.")
+            return None
+
         print(f"    Publicado com sucesso! https://youtu.be/{video_id}")
 
         if not eh_short and caminho_thumb:
-            enviar_thumbnail_youtube(video_id, caminho_thumb)
+            enviar_thumbnail_youtube(str(video_id), caminho_thumb)
 
-        return video_id
+        return str(video_id)
 
     except HttpError as e:
         erro_str = str(e)

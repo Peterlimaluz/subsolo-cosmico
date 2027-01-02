@@ -190,8 +190,8 @@ def _publicar_no_youtube(
         if not callable(uploader):
             print("    [AVISO] fazer_upload_youtube não encontrada em src.youtube_uploader.")
             return None
-    except ImportError:
-        print("    [AVISO] src.youtube_uploader ausente neste ambiente; pulando upload.")
+    except ImportError as exc:
+        print(f"    [ERRO] Falha ao importar src.youtube_uploader ({exc}); verifique requirements.txt.")
         return None
 
     yt_id = uploader(
@@ -504,17 +504,20 @@ def executar_pipeline(
     return metadados
 
 
-def _resolver_modo_auto(cfg: dict[str, Any]) -> str:
-    hoje = time.strftime("%Y-%m-%d", time.gmtime())
+def _carregar_historico_diario(hist_path: Path) -> dict[str, Any]:
+    if not hist_path.exists():
+        return {}
+    try:
+        dados = json.loads(hist_path.read_text(encoding="utf-8"))
+        return dados if isinstance(dados, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _resolver_modo_auto(cfg: dict[str, Any]) -> str | None:
+    hoje = time.strftime("%Y-%m-%d", time.localtime())
     hist_path = Path("data/historico_execucao_v3.json")
-    hist: dict[str, Any] = {}
-    if hist_path.exists():
-        try:
-            dados = json.loads(hist_path.read_text(encoding="utf-8"))
-            if isinstance(dados, dict):
-                hist = dados
-        except (OSError, json.JSONDecodeError):
-            hist = {}
+    hist = _carregar_historico_diario(hist_path)
 
     raw_dia = hist.get(hoje)
     dia_info: dict[str, Any] = dict(raw_dia) if isinstance(raw_dia, dict) else {"longo": 0, "short": 0}
@@ -525,19 +528,27 @@ def _resolver_modo_auto(cfg: dict[str, Any]) -> str:
     max_longos = int(limites.get("max_longos_dia", 1))
     max_shorts = int(limites.get("max_shorts_dia", 2))
 
-    if longos_hoje < max_longos:
-        escolha = "longo"
-        dia_info["longo"] = longos_hoje + 1
-    elif shorts_hoje < max_shorts:
-        escolha = "short"
-        dia_info["short"] = shorts_hoje + 1
-    else:
-        escolha = "short"
+    print(f"[COTA HOJE {hoje}] Longos: {longos_hoje}/{max_longos} | Shorts: {shorts_hoje}/{max_shorts}")
 
+    if longos_hoje < max_longos:
+        return "longo"
+    if shorts_hoje < max_shorts:
+        return "short"
+    return None
+
+
+def _registrar_upload_dia(modo: str) -> None:
+    if modo not in ("longo", "short"):
+        return
+    hoje = time.strftime("%Y-%m-%d", time.localtime())
+    hist_path = Path("data/historico_execucao_v3.json")
+    hist = _carregar_historico_diario(hist_path)
+    raw_dia = hist.get(hoje)
+    dia_info: dict[str, Any] = dict(raw_dia) if isinstance(raw_dia, dict) else {"longo": 0, "short": 0}
+    dia_info[modo] = int(dia_info.get(modo, 0)) + 1
     hist[hoje] = dia_info
     hist_path.parent.mkdir(parents=True, exist_ok=True)
     hist_path.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
-    return escolha
 
 
 def main() -> None:
@@ -550,19 +561,24 @@ def main() -> None:
     pasta = Path(args.saida)
     pasta.mkdir(parents=True, exist_ok=True)
 
-    modo = str(args.modo)
-    if modo == "shorts":
-        modo = "short"
-    elif modo == "auto":
-        modo = _resolver_modo_auto(carregar_config())
-        print(f"[auto] Modo selecionado para esta execução: {modo}")
+    modo_escolhido: str | None = str(args.modo)
+    if modo_escolhido == "shorts":
+        modo_escolhido = "short"
+    elif modo_escolhido == "auto":
+        modo_escolhido = _resolver_modo_auto(carregar_config())
+        if modo_escolhido is None:
+            print("[auto] Cota diária já concluída (1 longo + 2 shorts). Encerrando sem duplicar.")
+            return
+        print(f"[auto] Modo selecionado para esta execução: {modo_escolhido}")
 
-    if modo == "teste":
+    if modo_escolhido == "teste":
         res_longo = executar_pipeline("longo", pasta, teste_offline=True, publicar=False)
         res_short = executar_pipeline("short", pasta, teste_offline=True, publicar=False)
         print(json.dumps({"longo": res_longo, "short": res_short}, ensure_ascii=False, indent=2))
     else:
-        res = executar_pipeline(modo, pasta, teste_offline=False, publicar=not args.sem_upload)
+        res = executar_pipeline(modo_escolhido, pasta, teste_offline=False, publicar=not args.sem_upload)
+        if res.get("youtube_id"):
+            _registrar_upload_dia(modo_escolhido)
         print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
